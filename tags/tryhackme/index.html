@@ -1,0 +1,176 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><meta content="light dark" name="color-scheme"><title>TryHackMe • l4in · Welsh Muhuri</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="/favicon.ico" sizes="any" rel="icon"><link href="/favicon-16x16.png" sizes="16x16" type="image/png" rel="icon"><link href="/favicon-32x32.png" sizes="32x32" type="image/png" rel="icon"><link href="/icons/apple-touch-icon.png" sizes="180x180" rel="apple-touch-icon"><meta content="#1f242b" name="theme-color"><link href="/manifest.webmanifest" rel="manifest"><link href="https://1wakur4.github.io/tags/tryhackme/" rel="canonical"><meta content="TryHackMe • l4in · Welsh Muhuri" name="title"><meta content="Rooms walked through with the detection and defense angle included." name="description"><meta content="Welsh Muhuri" name="author"><meta content="website" property="og:type"><meta content="TryHackMe" property="og:title"><meta content="Rooms walked through with the detection and defense angle included." property="og:description"><meta content="https://1wakur4.github.io/tags/tryhackme/" property="og:url"><meta content="l4in · Welsh Muhuri" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="https://1wakur4.github.io/og-default.png" property="og:image"><meta content="1200" property="og:image:width"><meta content="630" property="og:image:height"><meta content="summary_large_image" property="twitter:card"><meta content="https://1wakur4.github.io/tags/tryhackme/" property="twitter:url"><meta content="TryHackMe" property="twitter:title"><meta content="Rooms walked through with the detection and defense angle included." property="twitter:description"><meta content="https://1wakur4.github.io/og-default.png" property="twitter:image"><link href="/sitemap-index.xml" rel="sitemap"><link href="/rss.xml" title="Blog" rel="alternate" type="application/rss+xml"><meta content="Astro v7.0.3" name="generator"><script type="application/ld+json">
+	{JSON.stringify(jsonLd)}
+</script><link rel="stylesheet" href="/_astro/Base.gQ3iA6h2.css"></head><body class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-4xl flex-col px-3 pb-16 font-sans text-base font-normal antialiased sm:px-8 sm:pb-0"><script>
+	const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
+
+	function getUserPref() {
+		const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
+		return storedTheme || (lightModePref.matches ? "light" : "dark");
+	}
+
+	function setTheme(newTheme) {
+		if (newTheme !== "light" && newTheme !== "dark") {
+			return console.warn(
+				`Invalid theme value '${newTheme}' received. Expected 'light' or 'dark'.`,
+			);
+		}
+
+		const root = document.documentElement;
+
+		// root already set to newTheme, exit early
+		if (newTheme === root.getAttribute("data-theme")) {
+			return;
+		}
+
+		root.setAttribute("data-theme", newTheme);
+
+		if (typeof localStorage !== "undefined") {
+			localStorage.setItem("theme", newTheme);
+		}
+	}
+
+	// initial setup
+	setTheme(getUserPref());
+
+	// View Transitions hook to restore theme
+	document.addEventListener("astro:after-swap", () => setTheme(getUserPref()));
+
+	// listen for theme-change custom event, fired in src/components/ThemeToggle.astro
+	document.addEventListener("theme-change", (e) => {
+		setTheme(e.detail.theme);
+	});
+
+	// listen for prefers-color-scheme change.
+	lightModePref.addEventListener("change", (e) => setTheme(e.matches ? "light" : "dark"));
+</script><script>
+console.log(`
+ ██████╗ ██╗  ██╗     ██╗    ██╗███████╗██╗     ███████╗██╗  ██╗
+██╔═████╗╚██╗██╔╝     ██║    ██║██╔════╝██║     ██╔════╝██║  ██║
+██║██╔██║ ╚███╔╝█████╗██║ █╗ ██║█████╗  ██║     ███████╗███████║
+████╔╝██║ ██╔██╗╚════╝██║███╗██║██╔══╝  ██║     ╚════██║██╔══██║
+╚██████╔╝██╔╝ ██╗     ╚███╔███╔╝███████╗███████╗███████║██║  ██║
+ ╚═════╝ ╚═╝  ╚═╝      ╚══╝╚══╝ ╚══════╝╚══════╝╚══════╝╚═╝  ╚═╝
+
+Low-level Programmer (C/Assembly)
+Interested in collaboration? Check out the About page!
+Tools: Ghidra | IDA Pro | x64dbg | Radare2
+Specialties: Binary Analysis | Malware Research | CTF Writeups
+
+Tip: Press F12 to explore the code behind this site!
+Easter egg: Try the Konami code... ↑↑↓↓←→←→BA
+`);
+
+console.log('%cWelcome to the lab, systems engineer.', 'color: #ff6b6b; font-size: 16px; font-weight: bold;');
+
+if (!localStorage.getItem('visitor:name')) {
+  console.log('%cWho are you? Run: identify("your name")', 'color: #888; font-size: 12px;');
+}
+
+window.identify = (name) => {
+  if (typeof name === 'string' && name.trim()) {
+    localStorage.setItem('visitor:name', name.trim().slice(0, 60));
+    console.log(`%cIdentity saved: ${name.trim()}`, 'color: #4ade80; font-size: 13px;');
+  }
+};
+</script><a class="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5" href="#main">skip to content</a><header class="site-header group sticky top-0 z-50 border-b border-surface-border bg-global-bg/95 backdrop-blur-md" id="main-header"><div class="w-full px-4 sm:px-12"><div class="flex h-16 items-center justify-between text-sm font-medium"><!-- Logo --><a href="/" class="flex items-center gap-2 sm:gap-3"><div class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm overflow-hidden"><img src="/logo.png" alt="Logo" class="w-full h-full object-cover"></div><span class="font-bold text-global-text tracking-tight">Welsh</span></a><!-- Desktop Navigation --><nav aria-label="Main menu" class="hidden lg:flex items-center gap-8"><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/">Home</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/services/">Services</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/projects/">Projects</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/writeups/">Writeups</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/about/">About</a></nav><!-- Right: Actions --><div class="flex items-center gap-2 sm:gap-4"><site-search class="ms-auto" id="search"><button class="hover:text-accent flex h-9 w-9 cursor-pointer items-center justify-center rounded-md" aria-keyshortcuts="Control+K Meta+K" data-open-modal disabled><svg aria-hidden="true" class="h-7 w-7" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" stroke="none"></path><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6"></path></svg><span class="sr-only">Open Search</span></button><dialog aria-label="search" class="bg-global-bg h-full max-h-full w-full max-w-full border border-zinc-400 shadow-sm backdrop:backdrop-blur-sm open:flex sm:mx-auto sm:mt-16 sm:mb-auto sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md"><div class="dialog-frame flex grow flex-col gap-4 p-6 pt-12 sm:pt-6"><button class="ms-auto cursor-pointer rounded-md bg-zinc-200 p-2 font-semibold dark:bg-zinc-700" data-close-modal>Close</button><div class="search-container"><div id="cactus__search"></div></div></div></dialog></site-search><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.B55qYRUo.js"></script><theme-toggle class="ms-2 sm:ms-4"><button class="hover:text-accent relative h-9 w-9 cursor-pointer rounded-md p-2" type="button"><span class="sr-only">Dark Theme</span><svg aria-hidden="true" class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-100 opacity-100 transition-all dark:scale-0 dark:opacity-0" fill="none" focusable="false" id="sun-svg" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 12L23 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 2V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 23V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 20L19 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 4L19 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 20L5 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 4L5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M1 12L2 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg aria-hidden="true" class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all dark:scale-100 dark:opacity-100" fill="none" focusable="false" id="moon-svg" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none" stroke="none"></path><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path><path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"></path><path d="M19 11h2m-1 -1v2"></path></svg></button></theme-toggle><script type="module">function e(){return document.documentElement.getAttribute(`data-theme`)===`dark`}var t=class extends HTMLElement{constructor(){super();let t=this.querySelector(`button`);t?(t.setAttribute(`role`,`switch`),t.setAttribute(`aria-checked`,String(e())),t.addEventListener(`click`,()=>{let n=new CustomEvent(`theme-change`,{detail:{theme:e()?`light`:`dark`}});document.dispatchEvent(n),t.setAttribute(`aria-checked`,String(e()))})):console.warn(`Theme Toggle: No button found`)}};customElements.define(`theme-toggle`,t);</script><!-- Mobile hamburger --><button id="mobile-menu-btn" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-md text-global-text/70 hover:text-global-text hover:bg-surface-muted transition-colors" aria-label="Toggle menu" type="button"><svg id="menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg><svg id="menu-icon-close" class="h-5 w-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></button></div></div></div><!-- Mobile Menu Panel --><div id="mobile-menu-panel" class="lg:hidden fixed inset-x-0 top-16 z-50 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-surface-border bg-global-bg/98 backdrop-blur-lg hidden"><nav class="flex flex-col px-4 py-4 space-y-1"><a href="/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Home</a><a href="/services/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Services</a><a href="/projects/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Projects</a><a href="/writeups/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Writeups</a><a href="/about/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">About</a><a href="/contact/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Contact</a></nav></div></header><script type="module">var e=document.getElementById(`mobile-menu-btn`),t=document.getElementById(`mobile-menu-panel`),n=document.getElementById(`menu-icon-open`),r=document.getElementById(`menu-icon-close`);e?.addEventListener(`click`,()=>{t?.classList.toggle(`hidden`),n?.classList.toggle(`hidden`),r?.classList.toggle(`hidden`)}),t?.querySelectorAll(`a`).forEach(e=>{e.addEventListener(`click`,()=>{t.classList.add(`hidden`),n?.classList.remove(`hidden`),r?.classList.add(`hidden`)})});</script><main id="main" class="pt-5 sm:pt-8"><div class="mb-5"><a href="/" class="inline-flex items-center gap-2 rounded-md border border-surface-border bg-global-bg px-3 py-1.5 text-sm font-medium text-global-text/80 transition hover:text-accent"><span aria-hidden="true">←</span>Back to Home</a></div><nav class="mb-8" aria-label="Breadcrumbs"><ul class="flex items-center"><li class="flex items-center"><a class="text-accent" href="/tags/">Tags</a><svg width="1em" height="1em" aria-hidden="true" class="mx-1.5" data-icon="mdi:chevron-right"><symbol id="ai:mdi:chevron-right" viewBox="0 0 24 24"><path fill="currentColor" d="M8.59 16.58L13.17 12L8.59 7.41L10 6l6 6l-6 6z"/></symbol><use href="#ai:mdi:chevron-right"></use></svg></li><li aria-current="page" class=""><span aria-hidden="true">#</span>tryhackme</li></ul></nav><h1 class="title capitalize">TryHackMe</h1><div class="prose prose-sm prose-cactus mb-16 max-w-none"><p>Rooms walked through with the detection and defense angle included.</p></div><ul class="space-y-4"><li class="grid gap-1 sm:grid-cols-[auto_1fr]"><div class="flex flex-col gap-2"><div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400"><time datetime="2026-05-10T00:00:00.000Z" title="2026-05-10T00:00:00.000Z">May 10, 2026</time><span>•</span><span>9 min read</span><span>•</span><div class="flex gap-1"><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">os-internals</span><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">vulnerability-research</span></div></div><h2 class="font-medium"><a class="cactus-link hover:text-accent text-lg transition-colors" href="/posts/cve-2026-31431-copy-fail/">Copy Fail: CVE-2026-31431 (TryHackMe)</a></h2><p class="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">Exploit copy-fail, a kernel LPE that corrupts any file&#39;s page cache to gain root in seconds.</p></div></li><li class="grid gap-1 sm:grid-cols-[auto_1fr]"><div class="flex flex-col gap-2"><div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400"><time datetime="2026-01-30T00:00:00.000Z" title="2026-01-30T00:00:00.000Z">Jan 30, 2026</time><span>•</span><span>6 min read</span><span>•</span><div class="flex gap-1"><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">cloud-security</span><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">detection-engineering</span></div></div><h2 class="font-medium"><a class="cactus-link hover:text-accent text-lg transition-colors" href="/posts/tryhackme-cloud-security-pitfalls-writeup/">Cloud Security Pitfalls - TryHackMe Writeup</a></h2><p class="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">A friendly, SOC-focused walkthrough of cloud migration risks, shared responsibility, logging challenges, and practical monitoring takeaways.</p></div></li><li class="grid gap-1 sm:grid-cols-[auto_1fr]"><div class="flex flex-col gap-2"><div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400"><time datetime="2026-01-27T00:00:00.000Z" title="2026-01-27T00:00:00.000Z">Jan 27, 2026</time><span>•</span><span>3 min read</span><span>•</span><div class="flex gap-1"><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">malware-analysis</span><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">detection-engineering</span></div></div><h2 class="font-medium"><a class="cactus-link hover:text-accent text-lg transition-colors" href="/posts/tryhackme-first-shift-ctf-probably-just-fine/">Probably Just Fine - TryHackMe First Shift CTF Writeup</a></h2><p class="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">A step-by-step SOC investigation through TryHackMe&#39;s First Shift CTF scenario, covering threat intel lookups, file hash analysis, and report-driven attribution insights.</p></div></li><li class="grid gap-1 sm:grid-cols-[auto_1fr]"><div class="flex flex-col gap-2"><div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400"><time datetime="2026-01-01T00:00:00.000Z" title="2026-01-01T00:00:00.000Z">Jan 1, 2026</time><span>•</span><span>9 min read</span><span>•</span><div class="flex gap-1"><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">reverse-engineering</span><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">malware-analysis</span></div></div><h2 class="font-medium"><a class="cactus-link hover:text-accent text-lg transition-colors" href="/posts/tryhackme-x86-architecture-overview-writeup/">x86 Architecture for Malware Analysis - TryHackMe Writeup</a></h2><p class="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">A comprehensive guide to x86 CPU architecture fundamentals essential for malware reverse engineering. Learn about registers, memory layout, and stack operations that form the foundation of system exploitation.</p></div></li><li class="grid gap-1 sm:grid-cols-[auto_1fr]"><div class="flex flex-col gap-2"><div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400"><time datetime="2025-12-31T00:00:00.000Z" title="2025-12-31T00:00:00.000Z">Dec 31, 2025</time><span>•</span><span>10 min read</span><span>•</span><div class="flex gap-1"><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">reverse-engineering</span><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">malware-analysis</span></div></div><h2 class="font-medium"><a class="cactus-link hover:text-accent text-lg transition-colors" href="/posts/tryhackme-obfuscation-principles-writeup/">Mastering Obfuscation Principles - TryHackMe Writeup</a></h2><p class="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">A comprehensive guide to understanding obfuscation techniques for malware evasion, from basic concatenation to advanced control flow manipulation. Learn how attackers hide their code and how defenders can spot these techniques.</p></div></li><li class="grid gap-1 sm:grid-cols-[auto_1fr]"><div class="flex flex-col gap-2"><div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400"><time datetime="2025-12-28T00:00:00.000Z" title="2025-12-28T00:00:00.000Z">Dec 28, 2025</time><span>•</span><span>13 min read</span><span>•</span><div class="flex gap-1"><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">recon</span><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">detection-engineering</span></div></div><h2 class="font-medium"><a class="cactus-link hover:text-accent text-lg transition-colors" href="/posts/tryhackme-cyber-kill-chain-writeup/">Understanding the Cyber Kill Chain - TryHackMe Writeup</a></h2><p class="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">A comprehensive walkthrough of TryHackMe&#39;s Cyber Kill Chain room, exploring each phase of cyber attacks from reconnaissance to actions on objectives, plus a real-world analysis of the Target data breach.</p></div></li><li class="grid gap-1 sm:grid-cols-[auto_1fr]"><div class="flex flex-col gap-2"><div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400"><time datetime="2025-12-26T00:00:00.000Z" title="2025-12-26T00:00:00.000Z">Dec 26, 2025</time><span>•</span><span>5 min read</span><span>•</span><div class="flex gap-1"><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">tooling</span><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">web-security</span></div></div><h2 class="font-medium"><a class="cactus-link hover:text-accent text-lg transition-colors" href="/posts/tryhackme-exploitation-with-curl-hoperation-eggsploit/">cURL Exploitation - Hoperation Eggsploit TryHackMe</a></h2><p class="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">A hands-on walkthrough of TryHackMe&#39;s cURL exploitation room - learning HTTP requests, POST data, cookies, sessions, and brute force attacks from the command line.</p></div></li><li class="grid gap-1 sm:grid-cols-[auto_1fr]"><div class="flex flex-col gap-2"><div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400"><time datetime="2025-12-21T00:00:00.000Z" title="2025-12-21T00:00:00.000Z">Dec 21, 2025</time><span>•</span><span>4 min read</span><span>•</span><div class="flex gap-1"><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">vulnerability-research</span><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">web-security</span></div></div><h2 class="font-medium"><a class="cactus-link hover:text-accent text-lg transition-colors" href="/posts/tryhackme-django-cve-2025-64459/">Django CVE-2025-64459: ORM Query Injection Explained</a></h2><p class="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">A friendly walkthrough of Django CVE-2025-64459 - understanding and exploiting ORM query parameter injection vulnerabilities in web applications.</p></div></li><li class="grid gap-1 sm:grid-cols-[auto_1fr]"><div class="flex flex-col gap-2"><div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400"><time datetime="2025-12-16T00:00:00.000Z" title="2025-12-16T00:00:00.000Z">Dec 16, 2025</time><span>•</span><span>5 min read</span><span>•</span><div class="flex gap-1"><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">web-security</span><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">forensics</span></div></div><h2 class="font-medium"><a class="cactus-link hover:text-accent text-lg transition-colors" href="/posts/tryhackme-web-attack-forensics-drone-alone/">TryHackMe: Web Attack Forensics - Drone Alone</a></h2><p class="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">A comprehensive blue team investigation walkthrough of the TryHackMe Web Attack Forensics room, analyzing malicious web activity and command injection attacks using Splunk.</p></div></li><li class="grid gap-1 sm:grid-cols-[auto_1fr]"><div class="flex flex-col gap-2"><div class="flex items-center gap-4 text-sm text-gray-600 dark:text-gray-400"><time datetime="2025-12-15T00:00:00.000Z" title="2025-12-15T00:00:00.000Z">Dec 15, 2025</time><span>•</span><span>5 min read</span><span>•</span><div class="flex gap-1"><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">cryptography</span><span class="bg-accent/10 text-accent rounded px-2 py-0.5 text-xs">password-security</span></div></div><h2 class="font-medium"><a class="cactus-link hover:text-accent text-lg transition-colors" href="/posts/tryhackme-passwords-cracking-christmas/">TryHackMe: Passwords - A Cracking Christmas</a></h2><p class="line-clamp-2 text-sm leading-relaxed text-gray-700 dark:text-gray-300">A comprehensive walkthrough of the TryHackMe Passwords room, exploring password-based encryption attacks and defensive strategies during the holiday season.</p></div></li></ul></main><nav class="mobile-quicknav fixed inset-x-0 bottom-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-gray-200/70 bg-gradient-to-r from-white/95 via-white/80 to-white/95 px-4 py-2 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.7)] backdrop-blur ring-1 ring-white/70 lg:hidden dark:border-gray-800 dark:from-black/70 dark:via-black/50 dark:to-black/70 dark:ring-white/10"><div class="flex items-center justify-between text-xs font-medium text-gray-600 dark:text-gray-300"><button class="mobile-quicknav-item flex flex-1 items-center justify-center gap-2 rounded-xl py-2 hover:bg-accent/10" data-mobile-search type="button"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Search</span></button><div class="mobile-quicknav-divider mx-2 h-6 w-px bg-gray-200 dark:bg-gray-800"></div><a class="mobile-quicknav-item flex flex-1 items-center justify-center gap-2 rounded-xl py-2 hover:bg-accent/10" href="/writeups/"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 5h12a2 2 0 0 1 2 2v12H8a2 2 0 0 0-2 2V7a2 2 0 0 0-2-2z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 5v14" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Writeups</span></a></div></nav><script type="module">var e=document.querySelector(`[data-mobile-search]`),t=document.querySelector(`site-search button[data-open-modal]`);e?.addEventListener(`click`,()=>{t?.click()});</script><footer class="mt-auto py-8"><div class="border-surface-border mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 border-t pt-8 sm:flex-row sm:px-8"><div class="text-global-text/60 text-sm">&copy; 2026Welsh Muhuri. All rights reserved.</div><nav class="flex flex-wrap items-center justify-center gap-4 sm:justify-end"><a href="/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Home</a><a href="/services/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Services</a><a href="/projects/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Projects</a><a href="/writeups/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Writeups</a><a href="/about/" class="text-global-text/70 hover:text-accent text-sm transition-colors">About</a><a href="/contact/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Contact</a></nav></div></footer><div id="konami-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center" data-astro-cid-v7mwg25w><div class="text-center p-8 max-w-2xl" data-astro-cid-v7mwg25w><pre class="text-accent text-xs sm:text-sm mb-6 font-mono" data-astro-cid-v7mwg25w>
+  _____ _                            _   _             _ 
+ |_   _| |__   ___    ___ ___   __| | | |__   __ _  __| |
+   | | | '_ \ / _ \  / __/ _ \ / _` | | '_ \ / _` |/ _` |
+   | | | | | |  __/ | (_| (_) | (_| | | | | | (_| | (_| |
+   |_| |_| |_|\___|  \___\___/ \__,_| |_| |_|\__,_|\__,_|
+                                                          
+    </pre><h2 class="text-2xl sm:text-4xl font-bold text-accent mb-4" data-astro-cid-v7mwg25w>Achievement Unlocked!</h2><p class="text-white text-lg mb-6" data-astro-cid-v7mwg25w>You found the secret! True hacker spirit detected.</p><div class="bg-accent/10 border border-accent/30 rounded-lg p-4 mb-6" data-astro-cid-v7mwg25w><p class="text-accent font-mono text-sm" data-astro-cid-v7mwg25w>> Analyzing binary...<br data-astro-cid-v7mwg25w>> Signature detected: ELITE_HACKER<br data-astro-cid-v7mwg25w>> Access level: MAXIMUM<br data-astro-cid-v7mwg25w>> Status: PWNED 🔓</p></div><button id="close-konami" class="px-6 py-3 bg-accent text-white rounded-lg hover:bg-accent/80 transition-colors font-semibold" data-astro-cid-v7mwg25w>Close [ESC]</button></div></div><script type="module">var e=[`ArrowUp`,`ArrowUp`,`ArrowDown`,`ArrowDown`,`ArrowLeft`,`ArrowRight`,`ArrowLeft`,`ArrowRight`,`b`,`a`],t=0;document.addEventListener(`keydown`,n=>{if((n.key.toLowerCase()===`b`||n.key.toLowerCase()===`a`?n.key.toLowerCase():n.key)===e[t]){if(t++,t===e.length){let e=document.getElementById(`konami-modal`);e?.classList.remove(`hidden`),e?.classList.add(`show`),t=0,console.log(`%cKONAMI CODE ACTIVATED!`,`color: #00ff00; font-size: 20px; font-weight: bold;`)}}else t=0}),document.getElementById(`close-konami`)?.addEventListener(`click`,()=>{let e=document.getElementById(`konami-modal`);e?.classList.add(`hidden`),e?.classList.remove(`show`)}),document.addEventListener(`keydown`,e=>{if(e.key===`Escape`){let e=document.getElementById(`konami-modal`);e?.classList.add(`hidden`),e?.classList.remove(`show`)}});</script><script>
+			const revealTargets = Array.from(
+				document.querySelectorAll(".animate-on-scroll, .stagger-reveal"),
+			);
+			if ("IntersectionObserver" in window) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add("visible");
+								observer.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.15 },
+				);
+				revealTargets.forEach((target) => observer.observe(target));
+			} else {
+				revealTargets.forEach((target) => target.classList.add("visible"));
+			}
+		</script><script type="speculationrules">
+			{
+				"prefetch": [
+					{
+						"where": {
+							"href_matches": "/*"
+						},
+						"eagerness": "immediate"
+					}
+				],
+				"prerender": [
+					{
+						"where": {
+							"href_matches": "/*"
+						},
+						"eagerness": "moderate"
+					}
+				]
+			}
+		</script><script>
+			try {
+				const sessKey = "visit:sid";
+				let sessionId = window.sessionStorage.getItem(sessKey);
+				if (!sessionId) {
+					sessionId = crypto.randomUUID
+						? crypto.randomUUID()
+						: Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+					window.sessionStorage.setItem(sessKey, sessionId);
+				}
+
+				const sentKey = "visit:sent";
+				const lastSent = Number(window.sessionStorage.getItem(sentKey) || "0");
+				const cooldown = 5 * 60 * 1000;
+				const path = window.location.pathname + window.location.search;
+				const now = Date.now();
+				const isHot = path.startsWith("/services") || path.startsWith("/contact");
+
+				if (!lastSent || now - lastSent > cooldown || isHot) {
+					window.sessionStorage.setItem(sentKey, String(now));
+					const body = {
+						path,
+						referrer: document.referrer || "",
+						sessionId,
+						language: navigator.language || "",
+						timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+					};
+					navigator.sendBeacon?.("/api/visit-alert", JSON.stringify(body));
+				}
+			} catch {
+				// Silently fail - don't break page rendering.
+			}
+		</script><button class="fixed end-4 bottom-24 z-50 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-all duration-300 data-visible=" true":translate-y-0 data-visible="true" :opacity-100 sm:end-8 sm:bottom-8 sm:h-12 sm:w-12 dark:bg-zinc-700" id="to-top-btn"><span class="sr-only">Back to top</span><svg aria-hidden="true" class="h-6 w-6" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 15.75l7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><script>
+			{
+				const btn = document.getElementById("to-top-btn") as HTMLButtonElement;
+				if (btn) {
+					btn.addEventListener("click", () => {
+						document.documentElement.scrollTo({ behavior: "smooth", top: 0 });
+					});
+					let ticking = false;
+					addEventListener(
+						"scroll",
+						() => {
+							if (!ticking) {
+								requestAnimationFrame(() => {
+									btn.toggleAttribute("data-visible", scrollY > 300);
+									ticking = false;
+								});
+								ticking = true;
+							}
+						},
+						{ passive: true },
+					);
+				}
+			}
+		</script></body></html>

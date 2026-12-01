@@ -1,0 +1,223 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><meta content="light dark" name="color-scheme"><title>Writeups • l4in · Welsh Muhuri</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="/favicon.ico" sizes="any" rel="icon"><link href="/favicon-16x16.png" sizes="16x16" type="image/png" rel="icon"><link href="/favicon-32x32.png" sizes="32x32" type="image/png" rel="icon"><link href="/icons/apple-touch-icon.png" sizes="180x180" rel="apple-touch-icon"><meta content="#1f242b" name="theme-color"><link href="/manifest.webmanifest" rel="manifest"><link href="https://1wakur4.github.io/writeups/" rel="canonical"><meta content="Writeups • l4in · Welsh Muhuri" name="title"><meta content="Technical research, malware analysis, and vulnerability reports." name="description"><meta content="Welsh Muhuri" name="author"><meta content="website" property="og:type"><meta content="Writeups" property="og:title"><meta content="Technical research, malware analysis, and vulnerability reports." property="og:description"><meta content="https://1wakur4.github.io/writeups/" property="og:url"><meta content="l4in · Welsh Muhuri" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="https://1wakur4.github.io/og-default.png" property="og:image"><meta content="1200" property="og:image:width"><meta content="630" property="og:image:height"><meta content="summary_large_image" property="twitter:card"><meta content="https://1wakur4.github.io/writeups/" property="twitter:url"><meta content="Writeups" property="twitter:title"><meta content="Technical research, malware analysis, and vulnerability reports." property="twitter:description"><meta content="https://1wakur4.github.io/og-default.png" property="twitter:image"><link href="/sitemap-index.xml" rel="sitemap"><link href="/rss.xml" title="Blog" rel="alternate" type="application/rss+xml"><meta content="Astro v7.0.3" name="generator"><script type="application/ld+json">
+	{JSON.stringify(jsonLd)}
+</script><link rel="stylesheet" href="/_astro/Base.gQ3iA6h2.css"></head><body class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-4xl flex-col px-3 pb-16 font-sans text-base font-normal antialiased sm:px-8 sm:pb-0"><script>
+	const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
+
+	function getUserPref() {
+		const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
+		return storedTheme || (lightModePref.matches ? "light" : "dark");
+	}
+
+	function setTheme(newTheme) {
+		if (newTheme !== "light" && newTheme !== "dark") {
+			return console.warn(
+				`Invalid theme value '${newTheme}' received. Expected 'light' or 'dark'.`,
+			);
+		}
+
+		const root = document.documentElement;
+
+		// root already set to newTheme, exit early
+		if (newTheme === root.getAttribute("data-theme")) {
+			return;
+		}
+
+		root.setAttribute("data-theme", newTheme);
+
+		if (typeof localStorage !== "undefined") {
+			localStorage.setItem("theme", newTheme);
+		}
+	}
+
+	// initial setup
+	setTheme(getUserPref());
+
+	// View Transitions hook to restore theme
+	document.addEventListener("astro:after-swap", () => setTheme(getUserPref()));
+
+	// listen for theme-change custom event, fired in src/components/ThemeToggle.astro
+	document.addEventListener("theme-change", (e) => {
+		setTheme(e.detail.theme);
+	});
+
+	// listen for prefers-color-scheme change.
+	lightModePref.addEventListener("change", (e) => setTheme(e.matches ? "light" : "dark"));
+</script><script>
+console.log(`
+ ██████╗ ██╗  ██╗     ██╗    ██╗███████╗██╗     ███████╗██╗  ██╗
+██╔═████╗╚██╗██╔╝     ██║    ██║██╔════╝██║     ██╔════╝██║  ██║
+██║██╔██║ ╚███╔╝█████╗██║ █╗ ██║█████╗  ██║     ███████╗███████║
+████╔╝██║ ██╔██╗╚════╝██║███╗██║██╔══╝  ██║     ╚════██║██╔══██║
+╚██████╔╝██╔╝ ██╗     ╚███╔███╔╝███████╗███████╗███████║██║  ██║
+ ╚═════╝ ╚═╝  ╚═╝      ╚══╝╚══╝ ╚══════╝╚══════╝╚══════╝╚═╝  ╚═╝
+
+Low-level Programmer (C/Assembly)
+Interested in collaboration? Check out the About page!
+Tools: Ghidra | IDA Pro | x64dbg | Radare2
+Specialties: Binary Analysis | Malware Research | CTF Writeups
+
+Tip: Press F12 to explore the code behind this site!
+Easter egg: Try the Konami code... ↑↑↓↓←→←→BA
+`);
+
+console.log('%cWelcome to the lab, systems engineer.', 'color: #ff6b6b; font-size: 16px; font-weight: bold;');
+
+if (!localStorage.getItem('visitor:name')) {
+  console.log('%cWho are you? Run: identify("your name")', 'color: #888; font-size: 12px;');
+}
+
+window.identify = (name) => {
+  if (typeof name === 'string' && name.trim()) {
+    localStorage.setItem('visitor:name', name.trim().slice(0, 60));
+    console.log(`%cIdentity saved: ${name.trim()}`, 'color: #4ade80; font-size: 13px;');
+  }
+};
+</script><a class="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5" href="#main">skip to content</a><header class="site-header group sticky top-0 z-50 border-b border-surface-border bg-global-bg/95 backdrop-blur-md" id="main-header"><div class="w-full px-4 sm:px-12"><div class="flex h-16 items-center justify-between text-sm font-medium"><!-- Logo --><a href="/" class="flex items-center gap-2 sm:gap-3"><div class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm overflow-hidden"><img src="/logo.png" alt="Logo" class="w-full h-full object-cover"></div><span class="font-bold text-global-text tracking-tight">Welsh</span></a><!-- Desktop Navigation --><nav aria-label="Main menu" class="hidden lg:flex items-center gap-8"><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/">Home</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/services/">Services</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/projects/">Projects</a><a aria-current="page" class="relative py-1 transition-all text-accent font-semibold" href="/writeups/">Writeups<div class="absolute -bottom-1 left-0 h-0.5 w-full bg-accent rounded-t-sm"></div></a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/about/">About</a></nav><!-- Right: Actions --><div class="flex items-center gap-2 sm:gap-4"><site-search class="ms-auto" id="search"><button class="hover:text-accent flex h-9 w-9 cursor-pointer items-center justify-center rounded-md" aria-keyshortcuts="Control+K Meta+K" data-open-modal disabled><svg aria-hidden="true" class="h-7 w-7" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" stroke="none"></path><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6"></path></svg><span class="sr-only">Open Search</span></button><dialog aria-label="search" class="bg-global-bg h-full max-h-full w-full max-w-full border border-zinc-400 shadow-sm backdrop:backdrop-blur-sm open:flex sm:mx-auto sm:mt-16 sm:mb-auto sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md"><div class="dialog-frame flex grow flex-col gap-4 p-6 pt-12 sm:pt-6"><button class="ms-auto cursor-pointer rounded-md bg-zinc-200 p-2 font-semibold dark:bg-zinc-700" data-close-modal>Close</button><div class="search-container"><div id="cactus__search"></div></div></div></dialog></site-search><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.B55qYRUo.js"></script><theme-toggle class="ms-2 sm:ms-4"><button class="hover:text-accent relative h-9 w-9 cursor-pointer rounded-md p-2" type="button"><span class="sr-only">Dark Theme</span><svg aria-hidden="true" class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-100 opacity-100 transition-all dark:scale-0 dark:opacity-0" fill="none" focusable="false" id="sun-svg" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 12L23 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 2V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 23V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 20L19 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 4L19 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 20L5 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 4L5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M1 12L2 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg aria-hidden="true" class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all dark:scale-100 dark:opacity-100" fill="none" focusable="false" id="moon-svg" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none" stroke="none"></path><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path><path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"></path><path d="M19 11h2m-1 -1v2"></path></svg></button></theme-toggle><script type="module">function e(){return document.documentElement.getAttribute(`data-theme`)===`dark`}var t=class extends HTMLElement{constructor(){super();let t=this.querySelector(`button`);t?(t.setAttribute(`role`,`switch`),t.setAttribute(`aria-checked`,String(e())),t.addEventListener(`click`,()=>{let n=new CustomEvent(`theme-change`,{detail:{theme:e()?`light`:`dark`}});document.dispatchEvent(n),t.setAttribute(`aria-checked`,String(e()))})):console.warn(`Theme Toggle: No button found`)}};customElements.define(`theme-toggle`,t);</script><!-- Mobile hamburger --><button id="mobile-menu-btn" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-md text-global-text/70 hover:text-global-text hover:bg-surface-muted transition-colors" aria-label="Toggle menu" type="button"><svg id="menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg><svg id="menu-icon-close" class="h-5 w-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></button></div></div></div><!-- Mobile Menu Panel --><div id="mobile-menu-panel" class="lg:hidden fixed inset-x-0 top-16 z-50 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-surface-border bg-global-bg/98 backdrop-blur-lg hidden"><nav class="flex flex-col px-4 py-4 space-y-1"><a href="/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Home</a><a href="/services/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Services</a><a href="/projects/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Projects</a><a href="/writeups/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors bg-accent/10 text-accent font-semibold">Writeups</a><a href="/about/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">About</a><a href="/contact/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Contact</a></nav></div></header><script type="module">var e=document.getElementById(`mobile-menu-btn`),t=document.getElementById(`mobile-menu-panel`),n=document.getElementById(`menu-icon-open`),r=document.getElementById(`menu-icon-close`);e?.addEventListener(`click`,()=>{t?.classList.toggle(`hidden`),n?.classList.toggle(`hidden`),r?.classList.toggle(`hidden`)}),t?.querySelectorAll(`a`).forEach(e=>{e.addEventListener(`click`,()=>{t.classList.add(`hidden`),n?.classList.remove(`hidden`),r?.classList.add(`hidden`)})});</script><main id="main" class="pt-5 sm:pt-8"><div class="mb-5"><a href="/" class="inline-flex items-center gap-2 rounded-md border border-surface-border bg-global-bg px-3 py-1.5 text-sm font-medium text-global-text/80 transition hover:text-accent"><span aria-hidden="true">←</span>Back to Home</a></div><div class="mb-12"><h1 class="text-3xl font-extrabold text-global-text tracking-tight">Articles & Writeups</h1></div><section class="animate-on-scroll mb-8"><div class="grid gap-4 sm:grid-cols-[1fr_250px]"><div class="flex flex-col gap-2 rounded-xl border border-surface-border bg-white p-4 dark:bg-surface-muted/30 shadow-sm"><label for="writeup-search" class="text-sm font-semibold text-global-text">Search</label><input id="writeup-search" type="search" placeholder="Search articles..." class="w-full bg-surface-muted/50 border border-surface-border rounded-md px-3 py-2 text-sm text-global-text placeholder:text-global-text/50 focus:border-accent focus:outline-none transition-all"></div><div class="flex flex-col gap-2 rounded-xl border border-surface-border bg-white p-4 dark:bg-surface-muted/30 shadow-sm"><label for="writeup-sort" class="text-sm font-semibold text-global-text">Sort By</label><select id="writeup-sort" class="w-full bg-surface-muted/50 border border-surface-border rounded-md px-3 py-2 text-sm text-global-text focus:border-accent focus:outline-none transition-all cursor-pointer"><option value="newest">Latest First</option><option value="oldest">Oldest First</option><option value="shortest">Shortest Read</option><option value="longest">Longest Read</option></select></div></div><!-- Compact Technical Tags --><div class="mt-4 flex flex-wrap gap-2"><a href="/tags/reverse-engineering/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#reverse-engineering</a><a href="/tags/elf/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#elf</a><a href="/tags/systems-programming/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#systems-programming</a><a href="/tags/os-internals/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#os-internals</a><a href="/tags/x86/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#x86</a><a href="/tags/vulnerability-research/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#vulnerability-research</a><a href="/tags/binary-exploitation/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#binary-exploitation</a><a href="/tags/malware-analysis/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#malware-analysis</a><a href="/tags/web-security/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#web-security</a><a href="/tags/tooling/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#tooling</a><a href="/tags/static-analysis/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#static-analysis</a><a href="/tags/osdev/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#osdev</a><a href="/tags/assembly/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#assembly</a><a href="/tags/cryptography/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#cryptography</a><a href="/tags/forensics/" class="text-xs font-medium border border-surface-border rounded-full px-3 py-1 bg-surface-muted/20 text-global-text/70 hover:text-accent hover:border-accent transition-all">#forensics</a></div></section><section class="animate-on-scroll min-h-[60vh]"><div id="writeup-empty" class="mt-12 hidden text-center text-sm text-global-text/60 border border-dashed border-surface-border py-20 rounded-xl">No articles found matching your query.</div><div class="space-y-1" id="writeup-list"><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="malware triage 101: how to analyze a suspicious file without running it" data-tags="malware-analysis static-analysis reverse-engineering" data-date="1794787200000" data-readtime="4"><div class="hidden sm:block shrink-0"><img src="/_astro/pasted-image-20261116094402.PTSLG-Fe_1CowSw.webp" alt="" class="w-16 h-16 rounded-md object-cover border border-surface-border group-hover:border-accent/40 transition-colors"></div><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/malware-triage-101-static-analysis/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Malware Triage 101: How to Analyze a Suspicious File Without Running It</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Nov 16, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-accent font-semibold">Deep dive</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>4 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="mini-readelf: gluing it all together" data-tags="elf reverse-engineering tooling systems-programming" data-date="1788912000000" data-readtime="3"><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/mini-readelf-gluing-it-all-together/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Mini-Readelf: Gluing It All Together</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Sep 9, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-accent font-semibold">Deep dive</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>3 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="relocations: how pie binaries fix their addresses" data-tags="elf reverse-engineering systems-programming" data-date="1788566400000" data-readtime="4"><div class="hidden sm:block shrink-0"><img src="/_astro/pie-relocation.BD5WQK5e_Z1tEX6f.svg" alt="" class="w-16 h-16 rounded-md object-cover border border-surface-border group-hover:border-accent/40 transition-colors"></div><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/relocations-how-pie-binaries-fix-their-addresses/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Relocations: How PIE Binaries Fix Their Addresses</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Sep 5, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-accent font-semibold">Deep dive</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>4 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="symbol tables: what function names actually are" data-tags="elf reverse-engineering systems-programming os-internals" data-date="1788480000000" data-readtime="5"><div class="hidden sm:block shrink-0"><img src="/_astro/symbol-anatomy.CE-EbpdH_Z1tEX6f.svg" alt="" class="w-16 h-16 rounded-md object-cover border border-surface-border group-hover:border-accent/40 transition-colors"></div><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/symbol-tables-what-function-names-actually-are/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Symbol Tables: What Function Names Actually Are</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Sep 4, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-accent font-semibold">Deep dive</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>5 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="building a custom elf loader from scratch, in c" data-tags="elf reverse-engineering systems-programming assembly os-internals" data-date="1788393600000" data-readtime="8"><div class="hidden sm:block shrink-0"><img src="/_astro/loader-output.CHLfbxwn_10Ywof.webp" alt="" class="w-16 h-16 rounded-md object-cover border border-surface-border group-hover:border-accent/40 transition-colors"></div><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/building-a-custom-elf-loader-in-c/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Building a Custom ELF Loader from Scratch, in C</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Sep 3, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-accent font-semibold">Deep dive</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>8 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="parsing elf binaries in c" data-tags="elf reverse-engineering systems-programming os-internals" data-date="1788220800000" data-readtime="5"><div class="hidden sm:block shrink-0"><img src="/_astro/hexdump.25kMKQKF_1B1Jmp.webp" alt="" class="w-16 h-16 rounded-md object-cover border border-surface-border group-hover:border-accent/40 transition-colors"></div><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/parsing-elf-binaries-in-c/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Parsing ELF Binaries in C</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Sep 1, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-accent font-semibold">Deep dive</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>5 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="easy elf (reversing.kr)" data-tags="elf reverse-engineering" data-date="1785974400000" data-readtime="2"><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/easy-elf-reversing-kr/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Easy Elf (reversing.kr)</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Aug 6, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-accent font-semibold">Deep dive</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>2 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="why c still matters for reverse engineering" data-tags="reverse-engineering systems-programming" data-date="1782777600000" data-readtime="6"><div class="hidden sm:block shrink-0"><img src="/_astro/2026-06-30_15-02.rcfsz-a7_Z1UuxLd.webp" alt="" class="w-16 h-16 rounded-md object-cover border border-surface-border group-hover:border-accent/40 transition-colors"></div><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/why-c-still-matters-in-reverse-engineering/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Why C still matters for Reverse Engineering</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Jun 30, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-accent font-semibold">Deep dive</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>6 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="syscall-level reversing, part 2: unhooking and direct syscalls" data-tags="reverse-engineering os-internals" data-date="1782432000000" data-readtime="9"><div class="hidden sm:block shrink-0"><img src="/_astro/indirect_syscalls_problems.C_APHfyR_2ugxBn.webp" alt="" class="w-16 h-16 rounded-md object-cover border border-surface-border group-hover:border-accent/40 transition-colors"></div><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/mastering-syscall-level-reversing-pt2/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Syscall-Level Reversing, Part 2: Unhooking and Direct Syscalls</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Jun 26, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-accent font-semibold">Deep dive</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>9 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="syscall-level reversing, part 1: why the kernel boundary matters" data-tags="reverse-engineering os-internals" data-date="1781481600000" data-readtime="5"><div class="hidden sm:block shrink-0"><img src="/_astro/linux-syscalls-diagram-all.D_YySnzg_Zgsdmi.webp" alt="" class="w-16 h-16 rounded-md object-cover border border-surface-border group-hover:border-accent/40 transition-colors"></div><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/mastering-syscall-level-reversing/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Syscall-Level Reversing, Part 1: Why the Kernel Boundary Matters</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Jun 15, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-accent font-semibold">Deep dive</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>5 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="introduction to web services and apis" data-tags="web-security backend" data-date="1780272000000" data-readtime="3"><div class="hidden sm:block shrink-0"><img src="/_astro/64af7ba35ee54120c69eae92f842a0ea.DqvaefrC_10PY8c.webp" alt="" class="w-16 h-16 rounded-md object-cover border border-surface-border group-hover:border-accent/40 transition-colors"></div><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/introduction-to-web-services-and-apis-pt1/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Introduction to Web Services and APIs</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>Jun 1, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-global-text/60">Field note</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>3 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article><article class="group hover:bg-surface-muted rounded-xl p-3 -mx-3 relative flex flex-col gap-2 transition-colors sm:flex-row sm:items-center sm:gap-5" data-title="building welsh motorhub's buyer request funnel" data-tags="backend web-development" data-date="1779926400000" data-readtime="2"><div class="flex min-w-0 flex-1 flex-col gap-1.5"><h3 class="truncate text-base font-semibold text-global-text group-hover:text-accent transition-colors"><a href="/posts/building-welsh-motorhub-buyer-request-funnel/" class="absolute inset-0 z-10 mr-12 sm:mr-0"></a>Building Welsh Motorhub&#39;s Buyer Request Funnel</h3><div class="flex flex-wrap items-center gap-3 text-sm text-global-text/70"><time>May 28, 2026</time><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span class="text-global-text/60">Field note</span><span class="hidden sm:inline-block w-1 h-1 rounded-full bg-global-text/20"></span><span>2 min read</span></div></div><div class="hidden shrink-0 transition-transform group-hover:translate-x-1 sm:block relative z-20 text-sm font-medium text-accent opacity-0 group-hover:opacity-100">Read article &rarr;</div></article></div><!-- Pagination --><nav class="mt-12 flex items-center justify-between"><a class="border border-surface-border rounded-md px-4 py-2 text-sm font-medium text-global-text/70 transition-all hover:border-accent hover:text-accent pointer-events-none opacity-40" href="#">&larr; Previous</a><span class="text-sm text-global-text/50">Page 1 of 3</span><a class="border border-surface-border rounded-md px-4 py-2 text-sm font-medium text-global-text/70 transition-all hover:border-accent hover:text-accent" href="/writeups/2">Next &rarr;</a></nav></section></main><nav class="mobile-quicknav fixed inset-x-0 bottom-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-gray-200/70 bg-gradient-to-r from-white/95 via-white/80 to-white/95 px-4 py-2 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.7)] backdrop-blur ring-1 ring-white/70 lg:hidden dark:border-gray-800 dark:from-black/70 dark:via-black/50 dark:to-black/70 dark:ring-white/10"><div class="flex items-center justify-between text-xs font-medium text-gray-600 dark:text-gray-300"><button class="mobile-quicknav-item flex flex-1 items-center justify-center gap-2 rounded-xl py-2 hover:bg-accent/10" data-mobile-search type="button"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Search</span></button><div class="mobile-quicknav-divider mx-2 h-6 w-px bg-gray-200 dark:bg-gray-800"></div><a class="mobile-quicknav-item flex flex-1 items-center justify-center gap-2 rounded-xl py-2 hover:bg-accent/10" href="/writeups/"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 5h12a2 2 0 0 1 2 2v12H8a2 2 0 0 0-2 2V7a2 2 0 0 0-2-2z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 5v14" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Writeups</span></a></div></nav><script type="module">var e=document.querySelector(`[data-mobile-search]`),t=document.querySelector(`site-search button[data-open-modal]`);e?.addEventListener(`click`,()=>{t?.click()});</script><footer class="mt-auto py-8"><div class="border-surface-border mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 border-t pt-8 sm:flex-row sm:px-8"><div class="text-global-text/60 text-sm">&copy; 2026Welsh Muhuri. All rights reserved.</div><nav class="flex flex-wrap items-center justify-center gap-4 sm:justify-end"><a href="/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Home</a><a href="/services/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Services</a><a href="/projects/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Projects</a><a href="/writeups/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Writeups</a><a href="/about/" class="text-global-text/70 hover:text-accent text-sm transition-colors">About</a><a href="/contact/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Contact</a></nav></div></footer><div id="konami-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center" data-astro-cid-v7mwg25w><div class="text-center p-8 max-w-2xl" data-astro-cid-v7mwg25w><pre class="text-accent text-xs sm:text-sm mb-6 font-mono" data-astro-cid-v7mwg25w>
+  _____ _                            _   _             _ 
+ |_   _| |__   ___    ___ ___   __| | | |__   __ _  __| |
+   | | | '_ \ / _ \  / __/ _ \ / _` | | '_ \ / _` |/ _` |
+   | | | | | |  __/ | (_| (_) | (_| | | | | | (_| | (_| |
+   |_| |_| |_|\___|  \___\___/ \__,_| |_| |_|\__,_|\__,_|
+                                                          
+    </pre><h2 class="text-2xl sm:text-4xl font-bold text-accent mb-4" data-astro-cid-v7mwg25w>Achievement Unlocked!</h2><p class="text-white text-lg mb-6" data-astro-cid-v7mwg25w>You found the secret! True hacker spirit detected.</p><div class="bg-accent/10 border border-accent/30 rounded-lg p-4 mb-6" data-astro-cid-v7mwg25w><p class="text-accent font-mono text-sm" data-astro-cid-v7mwg25w>> Analyzing binary...<br data-astro-cid-v7mwg25w>> Signature detected: ELITE_HACKER<br data-astro-cid-v7mwg25w>> Access level: MAXIMUM<br data-astro-cid-v7mwg25w>> Status: PWNED 🔓</p></div><button id="close-konami" class="px-6 py-3 bg-accent text-white rounded-lg hover:bg-accent/80 transition-colors font-semibold" data-astro-cid-v7mwg25w>Close [ESC]</button></div></div><script type="module">var e=[`ArrowUp`,`ArrowUp`,`ArrowDown`,`ArrowDown`,`ArrowLeft`,`ArrowRight`,`ArrowLeft`,`ArrowRight`,`b`,`a`],t=0;document.addEventListener(`keydown`,n=>{if((n.key.toLowerCase()===`b`||n.key.toLowerCase()===`a`?n.key.toLowerCase():n.key)===e[t]){if(t++,t===e.length){let e=document.getElementById(`konami-modal`);e?.classList.remove(`hidden`),e?.classList.add(`show`),t=0,console.log(`%cKONAMI CODE ACTIVATED!`,`color: #00ff00; font-size: 20px; font-weight: bold;`)}}else t=0}),document.getElementById(`close-konami`)?.addEventListener(`click`,()=>{let e=document.getElementById(`konami-modal`);e?.classList.add(`hidden`),e?.classList.remove(`show`)}),document.addEventListener(`keydown`,e=>{if(e.key===`Escape`){let e=document.getElementById(`konami-modal`);e?.classList.add(`hidden`),e?.classList.remove(`show`)}});</script><script>
+			const revealTargets = Array.from(
+				document.querySelectorAll(".animate-on-scroll, .stagger-reveal"),
+			);
+			if ("IntersectionObserver" in window) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add("visible");
+								observer.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.15 },
+				);
+				revealTargets.forEach((target) => observer.observe(target));
+			} else {
+				revealTargets.forEach((target) => target.classList.add("visible"));
+			}
+		</script><script type="speculationrules">
+			{
+				"prefetch": [
+					{
+						"where": {
+							"href_matches": "/*"
+						},
+						"eagerness": "immediate"
+					}
+				],
+				"prerender": [
+					{
+						"where": {
+							"href_matches": "/*"
+						},
+						"eagerness": "moderate"
+					}
+				]
+			}
+		</script><script>
+			try {
+				const sessKey = "visit:sid";
+				let sessionId = window.sessionStorage.getItem(sessKey);
+				if (!sessionId) {
+					sessionId = crypto.randomUUID
+						? crypto.randomUUID()
+						: Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+					window.sessionStorage.setItem(sessKey, sessionId);
+				}
+
+				const sentKey = "visit:sent";
+				const lastSent = Number(window.sessionStorage.getItem(sentKey) || "0");
+				const cooldown = 5 * 60 * 1000;
+				const path = window.location.pathname + window.location.search;
+				const now = Date.now();
+				const isHot = path.startsWith("/services") || path.startsWith("/contact");
+
+				if (!lastSent || now - lastSent > cooldown || isHot) {
+					window.sessionStorage.setItem(sentKey, String(now));
+					const body = {
+						path,
+						referrer: document.referrer || "",
+						sessionId,
+						language: navigator.language || "",
+						timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+					};
+					navigator.sendBeacon?.("/api/visit-alert", JSON.stringify(body));
+				}
+			} catch {
+				// Silently fail - don't break page rendering.
+			}
+		</script><button class="fixed end-4 bottom-24 z-50 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-all duration-300 data-visible=" true":translate-y-0 data-visible="true" :opacity-100 sm:end-8 sm:bottom-8 sm:h-12 sm:w-12 dark:bg-zinc-700" id="to-top-btn"><span class="sr-only">Back to top</span><svg aria-hidden="true" class="h-6 w-6" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 15.75l7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><script>
+			{
+				const btn = document.getElementById("to-top-btn") as HTMLButtonElement;
+				if (btn) {
+					btn.addEventListener("click", () => {
+						document.documentElement.scrollTo({ behavior: "smooth", top: 0 });
+					});
+					let ticking = false;
+					addEventListener(
+						"scroll",
+						() => {
+							if (!ticking) {
+								requestAnimationFrame(() => {
+									btn.toggleAttribute("data-visible", scrollY > 300);
+									ticking = false;
+								});
+								ticking = true;
+							}
+						},
+						{ passive: true },
+					);
+				}
+			}
+		</script></body></html><script>
+	const searchInput = document.getElementById("writeup-search");
+	const sortSelect = document.getElementById("writeup-sort");
+	const list = document.getElementById("writeup-list");
+	const emptyState = document.getElementById("writeup-empty");
+	if (list && searchInput && sortSelect) {
+		const items = Array.from(list.children);
+
+		const sortItems = () => {
+			const mode = sortSelect.value;
+			const sorted = [...items].sort((a, b) => {
+				const aDate = Number(a.dataset.date || 0);
+				const bDate = Number(b.dataset.date || 0);
+				const aRead = Number(a.dataset.readtime || 0);
+				const bRead = Number(b.dataset.readtime || 0);
+
+				if (mode === "oldest") return aDate - bDate;
+				if (mode === "shortest") return aRead - bRead;
+				if (mode === "longest") return bRead - aRead;
+				return bDate - aDate;
+			});
+
+			sorted.forEach((item) => list.appendChild(item));
+		};
+
+		const filterItems = () => {
+			const query = searchInput.value.trim().toLowerCase();
+			let visible = 0;
+			items.forEach((item) => {
+				const title = item.dataset.title || "";
+				const tags = item.dataset.tags || "";
+				const match = !query || title.includes(query) || tags.includes(query);
+				item.classList.toggle("hidden", !match);
+				if (match) visible += 1;
+			});
+			if (emptyState) emptyState.classList.toggle("hidden", visible > 0);
+		};
+
+		const apply = () => {
+			filterItems();
+			sortItems();
+		};
+
+		searchInput.addEventListener("input", apply);
+		sortSelect.addEventListener("change", apply);
+		apply();
+	}
+</script>

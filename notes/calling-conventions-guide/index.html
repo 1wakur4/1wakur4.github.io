@@ -1,0 +1,303 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><meta content="light dark" name="color-scheme"><title>Calling Conventions: Function Communication Standards • l4in · Welsh Muhuri</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="/favicon.ico" sizes="any" rel="icon"><link href="/favicon-16x16.png" sizes="16x16" type="image/png" rel="icon"><link href="/favicon-32x32.png" sizes="32x32" type="image/png" rel="icon"><link href="/icons/apple-touch-icon.png" sizes="180x180" rel="apple-touch-icon"><meta content="#1f242b" name="theme-color"><link href="/manifest.webmanifest" rel="manifest"><link href="https://1wakur4.github.io/notes/calling-conventions-guide/" rel="canonical"><meta content="Calling Conventions: Function Communication Standards • l4in · Welsh Muhuri" name="title"><meta content="Understanding how functions pass arguments and return values across different architectures" name="description"><meta content="Welsh Muhuri" name="author"><meta content="website" property="og:type"><meta content="Calling Conventions: Function Communication Standards" property="og:title"><meta content="Understanding how functions pass arguments and return values across different architectures" property="og:description"><meta content="https://1wakur4.github.io/notes/calling-conventions-guide/" property="og:url"><meta content="l4in · Welsh Muhuri" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="https://1wakur4.github.io/og-default.png" property="og:image"><meta content="1200" property="og:image:width"><meta content="630" property="og:image:height"><meta content="summary_large_image" property="twitter:card"><meta content="https://1wakur4.github.io/notes/calling-conventions-guide/" property="twitter:url"><meta content="Calling Conventions: Function Communication Standards" property="twitter:title"><meta content="Understanding how functions pass arguments and return values across different architectures" property="twitter:description"><meta content="https://1wakur4.github.io/og-default.png" property="twitter:image"><link href="/sitemap-index.xml" rel="sitemap"><link href="/rss.xml" title="Blog" rel="alternate" type="application/rss+xml"><meta content="Astro v7.0.3" name="generator"><script type="application/ld+json">
+	{JSON.stringify(jsonLd)}
+</script><link rel="stylesheet" href="/_astro/Base.gQ3iA6h2.css"></head><body class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-4xl flex-col px-3 pb-16 font-sans text-base font-normal antialiased sm:px-8 sm:pb-0"><script>
+	const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
+
+	function getUserPref() {
+		const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
+		return storedTheme || (lightModePref.matches ? "light" : "dark");
+	}
+
+	function setTheme(newTheme) {
+		if (newTheme !== "light" && newTheme !== "dark") {
+			return console.warn(
+				`Invalid theme value '${newTheme}' received. Expected 'light' or 'dark'.`,
+			);
+		}
+
+		const root = document.documentElement;
+
+		// root already set to newTheme, exit early
+		if (newTheme === root.getAttribute("data-theme")) {
+			return;
+		}
+
+		root.setAttribute("data-theme", newTheme);
+
+		if (typeof localStorage !== "undefined") {
+			localStorage.setItem("theme", newTheme);
+		}
+	}
+
+	// initial setup
+	setTheme(getUserPref());
+
+	// View Transitions hook to restore theme
+	document.addEventListener("astro:after-swap", () => setTheme(getUserPref()));
+
+	// listen for theme-change custom event, fired in src/components/ThemeToggle.astro
+	document.addEventListener("theme-change", (e) => {
+		setTheme(e.detail.theme);
+	});
+
+	// listen for prefers-color-scheme change.
+	lightModePref.addEventListener("change", (e) => setTheme(e.matches ? "light" : "dark"));
+</script><script>
+console.log(`
+ ██████╗ ██╗  ██╗     ██╗    ██╗███████╗██╗     ███████╗██╗  ██╗
+██╔═████╗╚██╗██╔╝     ██║    ██║██╔════╝██║     ██╔════╝██║  ██║
+██║██╔██║ ╚███╔╝█████╗██║ █╗ ██║█████╗  ██║     ███████╗███████║
+████╔╝██║ ██╔██╗╚════╝██║███╗██║██╔══╝  ██║     ╚════██║██╔══██║
+╚██████╔╝██╔╝ ██╗     ╚███╔███╔╝███████╗███████╗███████║██║  ██║
+ ╚═════╝ ╚═╝  ╚═╝      ╚══╝╚══╝ ╚══════╝╚══════╝╚══════╝╚═╝  ╚═╝
+
+Low-level Programmer (C/Assembly)
+Interested in collaboration? Check out the About page!
+Tools: Ghidra | IDA Pro | x64dbg | Radare2
+Specialties: Binary Analysis | Malware Research | CTF Writeups
+
+Tip: Press F12 to explore the code behind this site!
+Easter egg: Try the Konami code... ↑↑↓↓←→←→BA
+`);
+
+console.log('%cWelcome to the lab, systems engineer.', 'color: #ff6b6b; font-size: 16px; font-weight: bold;');
+
+if (!localStorage.getItem('visitor:name')) {
+  console.log('%cWho are you? Run: identify("your name")', 'color: #888; font-size: 12px;');
+}
+
+window.identify = (name) => {
+  if (typeof name === 'string' && name.trim()) {
+    localStorage.setItem('visitor:name', name.trim().slice(0, 60));
+    console.log(`%cIdentity saved: ${name.trim()}`, 'color: #4ade80; font-size: 13px;');
+  }
+};
+</script><a class="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5" href="#main">skip to content</a><header class="site-header group sticky top-0 z-50 border-b border-surface-border bg-global-bg/95 backdrop-blur-md" id="main-header"><div class="w-full px-4 sm:px-12"><div class="flex h-16 items-center justify-between text-sm font-medium"><!-- Logo --><a href="/" class="flex items-center gap-2 sm:gap-3"><div class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm overflow-hidden"><img src="/logo.png" alt="Logo" class="w-full h-full object-cover"></div><span class="font-bold text-global-text tracking-tight">Welsh</span></a><!-- Desktop Navigation --><nav aria-label="Main menu" class="hidden lg:flex items-center gap-8"><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/">Home</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/services/">Services</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/projects/">Projects</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/writeups/">Writeups</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/about/">About</a></nav><!-- Right: Actions --><div class="flex items-center gap-2 sm:gap-4"><site-search class="ms-auto" id="search"><button class="hover:text-accent flex h-9 w-9 cursor-pointer items-center justify-center rounded-md" aria-keyshortcuts="Control+K Meta+K" data-open-modal disabled><svg aria-hidden="true" class="h-7 w-7" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" stroke="none"></path><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6"></path></svg><span class="sr-only">Open Search</span></button><dialog aria-label="search" class="bg-global-bg h-full max-h-full w-full max-w-full border border-zinc-400 shadow-sm backdrop:backdrop-blur-sm open:flex sm:mx-auto sm:mt-16 sm:mb-auto sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md"><div class="dialog-frame flex grow flex-col gap-4 p-6 pt-12 sm:pt-6"><button class="ms-auto cursor-pointer rounded-md bg-zinc-200 p-2 font-semibold dark:bg-zinc-700" data-close-modal>Close</button><div class="search-container"><div id="cactus__search"></div></div></div></dialog></site-search><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.B55qYRUo.js"></script><theme-toggle class="ms-2 sm:ms-4"><button class="hover:text-accent relative h-9 w-9 cursor-pointer rounded-md p-2" type="button"><span class="sr-only">Dark Theme</span><svg aria-hidden="true" class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-100 opacity-100 transition-all dark:scale-0 dark:opacity-0" fill="none" focusable="false" id="sun-svg" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 12L23 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 2V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 23V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 20L19 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 4L19 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 20L5 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 4L5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M1 12L2 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg aria-hidden="true" class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all dark:scale-100 dark:opacity-100" fill="none" focusable="false" id="moon-svg" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none" stroke="none"></path><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path><path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"></path><path d="M19 11h2m-1 -1v2"></path></svg></button></theme-toggle><script type="module">function e(){return document.documentElement.getAttribute(`data-theme`)===`dark`}var t=class extends HTMLElement{constructor(){super();let t=this.querySelector(`button`);t?(t.setAttribute(`role`,`switch`),t.setAttribute(`aria-checked`,String(e())),t.addEventListener(`click`,()=>{let n=new CustomEvent(`theme-change`,{detail:{theme:e()?`light`:`dark`}});document.dispatchEvent(n),t.setAttribute(`aria-checked`,String(e()))})):console.warn(`Theme Toggle: No button found`)}};customElements.define(`theme-toggle`,t);</script><!-- Mobile hamburger --><button id="mobile-menu-btn" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-md text-global-text/70 hover:text-global-text hover:bg-surface-muted transition-colors" aria-label="Toggle menu" type="button"><svg id="menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg><svg id="menu-icon-close" class="h-5 w-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></button></div></div></div><!-- Mobile Menu Panel --><div id="mobile-menu-panel" class="lg:hidden fixed inset-x-0 top-16 z-50 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-surface-border bg-global-bg/98 backdrop-blur-lg hidden"><nav class="flex flex-col px-4 py-4 space-y-1"><a href="/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Home</a><a href="/services/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Services</a><a href="/projects/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Projects</a><a href="/writeups/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Writeups</a><a href="/about/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">About</a><a href="/contact/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Contact</a></nav></div></header><script type="module">var e=document.getElementById(`mobile-menu-btn`),t=document.getElementById(`mobile-menu-panel`),n=document.getElementById(`menu-icon-open`),r=document.getElementById(`menu-icon-close`);e?.addEventListener(`click`,()=>{t?.classList.toggle(`hidden`),n?.classList.toggle(`hidden`),r?.classList.toggle(`hidden`)}),t?.querySelectorAll(`a`).forEach(e=>{e.addEventListener(`click`,()=>{t.classList.add(`hidden`),n?.classList.remove(`hidden`),r?.classList.add(`hidden`)})});</script><main id="main" class="pt-5 sm:pt-8"><div class="mb-5"><a href="/" class="inline-flex items-center gap-2 rounded-md border border-surface-border bg-global-bg px-3 py-1.5 text-sm font-medium text-global-text/80 transition hover:text-accent"><span aria-hidden="true">←</span>Back to Home</a></div><article class="max-w-3xl space-y-6" data-pagefind-body><header class="space-y-2"><h1 class="text-3xl font-bold">Calling Conventions: Function Communication Standards</h1><p class="text-global-text/70 text-lg">Understanding how functions pass arguments and return values across different architectures</p><div class="text-global-text/50 flex items-center gap-4 text-sm"><time datetime="2024-01-04T00:03:00.000Z">Jan 4, 2024</time><ul class="flex flex-wrap gap-2"><li><a href="/tags/systems-programming/" class="text-accent hover:underline">#systems-programming</a></li><li><a href="/tags/assembly/" class="text-accent hover:underline">#assembly</a></li></ul></div></header><div class="prose prose-sm sm:prose-base prose-invert max-w-none"><h2 id="what-are-calling-conventions"><a class="not-prose" href="#what-are-calling-conventions">What are Calling Conventions?</a></h2>
+<p>A <strong>calling convention</strong> is a standardized protocol that defines how functions receive arguments, return values, and manage the stack. These conventions ensure compatibility between different compilers, libraries, and programming languages.</p>
+<h3 id="why-calling-conventions-matter"><a class="not-prose" href="#why-calling-conventions-matter">Why Calling Conventions Matter</a></h3>
+<p>Without standardized calling conventions:</p>
+<ul>
+<li>Functions couldn’t call library code</li>
+<li>Different compilers would be incompatible</li>
+<li>Shared libraries wouldn’t work</li>
+<li>System calls would fail</li>
+</ul>
+<p>In exploitation, understanding calling conventions is crucial for:</p>
+<ul>
+<li><strong>ROP Chain Construction</strong> - Chaining function calls together</li>
+<li><strong>Shellcode Development</strong> - Making system calls correctly</li>
+<li><strong>Function Hijacking</strong> - Redirecting execution to existing functions</li>
+<li><strong>Argument Manipulation</strong> - Controlling function parameters</li>
+</ul>
+<h2 id="x86-32-bit-calling-conventions"><a class="not-prose" href="#x86-32-bit-calling-conventions">x86 (32-bit) Calling Conventions</a></h2>
+<h3 id="cdecl-c-declaration"><a class="not-prose" href="#cdecl-c-declaration">cdecl (C Declaration)</a></h3>
+<p>The most common 32-bit calling convention used by C compilers:</p>
+<p><strong>Argument Passing:</strong></p>
+<ul>
+<li>Arguments pushed onto stack in <strong>reverse order</strong> (right-to-left)</li>
+<li>Caller responsible for cleaning up the stack</li>
+<li>Return value stored in <code>eax</code> register</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.1vju4.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame"><figcaption class="header"></figcaption><pre data-language="c"><code><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">int</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#50FA7B;--1:#6F42C1">add</span><span style="--0:#F8F8F2;--1:#24292E">(</span><span style="--0:#FF79C6;--1:#BF3441">int</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FFB86C;--0fs:italic;--1:#AE4B07">a</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#FF79C6;--1:#BF3441">int</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FFB86C;--0fs:italic;--1:#AE4B07">b</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#FF79C6;--1:#BF3441">int</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FFB86C;--0fs:italic;--1:#AE4B07">c</span><span style="--0:#F8F8F2;--1:#24292E">) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">return</span><span style="--0:#F8F8F2;--1:#24292E"> a </span><span style="--0:#FF79C6;--1:#BF3441">+</span><span style="--0:#F8F8F2;--1:#24292E"> b </span><span style="--0:#FF79C6;--1:#BF3441">+</span><span style="--0:#F8F8F2;--1:#24292E"> c;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F8F8F2;--1:#24292E">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">int</span><span style="--0:#F8F8F2;--1:#24292E"> result </span><span style="--0:#FF79C6;--1:#BF3441">=</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#50FA7B;--1:#6F42C1">add</span><span style="--0:#F8F8F2;--1:#24292E">(</span><span style="--0:#BD93F9;--1:#005CC5">1</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">2</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">3</span><span style="--0:#F8F8F2;--1:#24292E">);</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="int add(int a, int b, int c) {    return a + b + c;}int result = add(1, 2, 3);"><div></div></button></div></figure></div>
+<p><strong>Assembly equivalent:</strong></p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="asm"><code><div class="ec-line"><div class="code"><span style="--0:#96A1C2;--1:#616972">; Calling add(1, 2, 3)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">push</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">3</span><span style="--0:#F8F8F2;--1:#24292E">          </span><span style="--0:#96A1C2;--1:#616972">; Push argument c</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">push</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">2</span><span style="--0:#F8F8F2;--1:#24292E">          </span><span style="--0:#96A1C2;--1:#616972">; Push argument b</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">push</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">1</span><span style="--0:#F8F8F2;--1:#24292E">          </span><span style="--0:#96A1C2;--1:#616972">; Push argument a</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">call</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FF79C6;--1:#BF3441">add</span><span style="--0:#F8F8F2;--1:#24292E">        </span><span style="--0:#96A1C2;--1:#616972">; Call function</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">add</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">esp</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">12</span><span style="--0:#F8F8F2;--1:#24292E">     </span><span style="--0:#96A1C2;--1:#616972">; Caller cleans up (3 args × 4 bytes)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="; Calling add(1, 2, 3)push 3          ; Push argument cpush 2          ; Push argument bpush 1          ; Push argument acall add        ; Call functionadd esp, 12     ; Caller cleans up (3 args × 4 bytes)"><div></div></button></div></figure></div>
+<p><strong>Function prologue/epilogue:</strong></p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="asm"><code><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">add</span><span style="--0:#F8F8F2;--1:#24292E">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">push</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">ebp</span><span style="--0:#F8F8F2;--1:#24292E">        </span><span style="--0:#96A1C2;--1:#616972">; Save old base pointer</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">mov</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">ebp</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">esp</span><span style="--0:#F8F8F2;--1:#24292E">    </span><span style="--0:#96A1C2;--1:#616972">; Set up new stack frame</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#96A1C2;--1:#616972">; ... function body ...</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">mov</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">eax</span><span style="--0:#F8F8F2;--1:#24292E">, result </span><span style="--0:#96A1C2;--1:#616972">; Return value in eax</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">pop</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">ebp</span><span style="--0:#F8F8F2;--1:#24292E">         </span><span style="--0:#96A1C2;--1:#616972">; Restore old base pointer</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">ret</span><span style="--0:#F8F8F2;--1:#24292E">             </span><span style="--0:#96A1C2;--1:#616972">; Return to caller</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="add:    push ebp        ; Save old base pointer    mov ebp, esp    ; Set up new stack frame    ; ... function body ...    mov eax, result ; Return value in eax    pop ebp         ; Restore old base pointer    ret             ; Return to caller"><div></div></button></div></figure></div>
+<h3 id="stdcall-standard-call"><a class="not-prose" href="#stdcall-standard-call">stdcall (Standard Call)</a></h3>
+<p>Used by Windows API functions:</p>
+<ul>
+<li>Arguments pushed right-to-left (like cdecl)</li>
+<li><strong>Callee</strong> cleans up the stack (not caller)</li>
+<li>Return value in <code>eax</code></li>
+</ul>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="asm"><code><div class="ec-line"><div class="code"><span style="--0:#96A1C2;--1:#616972">; stdcall function</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">add</span><span style="--0:#F8F8F2;--1:#24292E">:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">push</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">ebp</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">mov</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">ebp</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">esp</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#96A1C2;--1:#616972">; ... function body ...</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">pop</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">ebp</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">ret</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">12</span><span style="--0:#F8F8F2;--1:#24292E">          </span><span style="--0:#96A1C2;--1:#616972">; Return and clean up 12 bytes (3 × 4)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="; stdcall functionadd:    push ebp    mov ebp, esp    ; ... function body ...    pop ebp    ret 12          ; Return and clean up 12 bytes (3 × 4)"><div></div></button></div></figure></div>
+<h2 id="x86-64-calling-conventions"><a class="not-prose" href="#x86-64-calling-conventions">x86-64 Calling Conventions</a></h2>
+<h3 id="system-v-abi-linuxunix"><a class="not-prose" href="#system-v-abi-linuxunix">System V ABI (Linux/Unix)</a></h3>
+<p>The standard for 64-bit Linux systems:</p>
+<p><strong>Argument Passing Order:</strong></p>
+<ol>
+<li><code>rdi</code> - First argument</li>
+<li><code>rsi</code> - Second argument</li>
+<li><code>rdx</code> - Third argument</li>
+<li><code>rcx</code> - Fourth argument</li>
+<li><code>r8</code> - Fifth argument</li>
+<li><code>r9</code> - Sixth argument</li>
+<li>Stack - Additional arguments (right-to-left)</li>
+</ol>
+<p><strong>Return Values:</strong></p>
+<ul>
+<li>Integer/pointer returns: <code>rax</code></li>
+<li>Second return value: <code>rdx</code></li>
+<li>Floating-point returns: <code>xmm0</code>, <code>xmm1</code></li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="c"><code><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">long</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#50FA7B;--1:#6F42C1">multiply</span><span style="--0:#F8F8F2;--1:#24292E">(</span><span style="--0:#FF79C6;--1:#BF3441">long</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FFB86C;--0fs:italic;--1:#AE4B07">a</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#FF79C6;--1:#BF3441">long</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FFB86C;--0fs:italic;--1:#AE4B07">b</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#FF79C6;--1:#BF3441">long</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FFB86C;--0fs:italic;--1:#AE4B07">c</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#FF79C6;--1:#BF3441">long</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FFB86C;--0fs:italic;--1:#AE4B07">d</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#FF79C6;--1:#BF3441">long</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FFB86C;--0fs:italic;--1:#AE4B07">e</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#FF79C6;--1:#BF3441">long</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FFB86C;--0fs:italic;--1:#AE4B07">f</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#FF79C6;--1:#BF3441">long</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FFB86C;--0fs:italic;--1:#AE4B07">g</span><span style="--0:#F8F8F2;--1:#24292E">) {</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">return</span><span style="--0:#F8F8F2;--1:#24292E"> a </span><span style="--0:#FF79C6;--1:#BF3441">*</span><span style="--0:#F8F8F2;--1:#24292E"> b </span><span style="--0:#FF79C6;--1:#BF3441">*</span><span style="--0:#F8F8F2;--1:#24292E"> c </span><span style="--0:#FF79C6;--1:#BF3441">*</span><span style="--0:#F8F8F2;--1:#24292E"> d </span><span style="--0:#FF79C6;--1:#BF3441">*</span><span style="--0:#F8F8F2;--1:#24292E"> e </span><span style="--0:#FF79C6;--1:#BF3441">*</span><span style="--0:#F8F8F2;--1:#24292E"> f </span><span style="--0:#FF79C6;--1:#BF3441">*</span><span style="--0:#F8F8F2;--1:#24292E"> g;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F8F8F2;--1:#24292E">}</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">long</span><span style="--0:#F8F8F2;--1:#24292E"> result </span><span style="--0:#FF79C6;--1:#BF3441">=</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#50FA7B;--1:#6F42C1">multiply</span><span style="--0:#F8F8F2;--1:#24292E">(</span><span style="--0:#BD93F9;--1:#005CC5">1</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">2</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">3</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">4</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">5</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">6</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">7</span><span style="--0:#F8F8F2;--1:#24292E">);</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="long multiply(long a, long b, long c, long d, long e, long f, long g) {    return a * b * c * d * e * f * g;}long result = multiply(1, 2, 3, 4, 5, 6, 7);"><div></div></button></div></figure></div>
+<p><strong>Assembly:</strong></p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="asm"><code><div class="ec-line"><div class="code"><span style="--0:#96A1C2;--1:#616972">; multiply(1, 2, 3, 4, 5, 6, 7)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">mov</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">rdi</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">1</span><span style="--0:#F8F8F2;--1:#24292E">      </span><span style="--0:#96A1C2;--1:#616972">; First argument</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">mov</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">rsi</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">2</span><span style="--0:#F8F8F2;--1:#24292E">      </span><span style="--0:#96A1C2;--1:#616972">; Second argument</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">mov</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">rdx</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">3</span><span style="--0:#F8F8F2;--1:#24292E">      </span><span style="--0:#96A1C2;--1:#616972">; Third argument</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">mov</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">rcx</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">4</span><span style="--0:#F8F8F2;--1:#24292E">      </span><span style="--0:#96A1C2;--1:#616972">; Fourth argument</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">mov</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">r8</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">5</span><span style="--0:#F8F8F2;--1:#24292E">       </span><span style="--0:#96A1C2;--1:#616972">; Fifth argument</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">mov</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">r9</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">6</span><span style="--0:#F8F8F2;--1:#24292E">       </span><span style="--0:#96A1C2;--1:#616972">; Sixth argument</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">push</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">7</span><span style="--0:#F8F8F2;--1:#24292E">          </span><span style="--0:#96A1C2;--1:#616972">; Seventh argument on stack</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">call</span><span style="--0:#F8F8F2;--1:#24292E"> multiply</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">add</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">rsp</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">8</span><span style="--0:#F8F8F2;--1:#24292E">      </span><span style="--0:#96A1C2;--1:#616972">; Clean up stack (1 arg × 8 bytes)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="; multiply(1, 2, 3, 4, 5, 6, 7)mov rdi, 1      ; First argumentmov rsi, 2      ; Second argumentmov rdx, 3      ; Third argumentmov rcx, 4      ; Fourth argumentmov r8, 5       ; Fifth argumentmov r9, 6       ; Sixth argumentpush 7          ; Seventh argument on stackcall multiplyadd rsp, 8      ; Clean up stack (1 arg × 8 bytes)"><div></div></button></div></figure></div>
+<h3 id="microsoft-x64-windows"><a class="not-prose" href="#microsoft-x64-windows">Microsoft x64 (Windows)</a></h3>
+<p>Different from System V:</p>
+<p><strong>Argument Passing:</strong></p>
+<ol>
+<li><code>rcx</code> - First argument</li>
+<li><code>rdx</code> - Second argument</li>
+<li><code>r8</code> - Third argument</li>
+<li><code>r9</code> - Fourth argument</li>
+<li>Stack - Additional arguments</li>
+</ol>
+<p><strong>Shadow Space:</strong></p>
+<ul>
+<li>Caller must allocate 32 bytes of “shadow space” on stack</li>
+<li>Even if function takes fewer than 4 parameters</li>
+</ul>
+<h2 id="calling-convention-in-exploitation"><a class="not-prose" href="#calling-convention-in-exploitation">Calling Convention in Exploitation</a></h2>
+<h3 id="rop-chain-example-system-v"><a class="not-prose" href="#rop-chain-example-system-v">ROP Chain Example (System V)</a></h3>
+<p>To call <code>execve("/bin/sh", NULL, NULL)</code>:</p>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="asm"><code><div class="ec-line"><div class="code"><span style="--0:#96A1C2;--1:#616972">; Set up arguments for execve</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">pop</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">rdi</span><span style="--0:#F8F8F2;--1:#24292E">         </span><span style="--0:#96A1C2;--1:#616972">; rdi = "/bin/sh" (first argument)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">pop</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">rsi</span><span style="--0:#F8F8F2;--1:#24292E">         </span><span style="--0:#96A1C2;--1:#616972">; rsi = NULL (second argument)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">pop</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">rdx</span><span style="--0:#F8F8F2;--1:#24292E">         </span><span style="--0:#96A1C2;--1:#616972">; rdx = NULL (third argument)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">pop</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">rax</span><span style="--0:#F8F8F2;--1:#24292E">         </span><span style="--0:#96A1C2;--1:#616972">; rax = 59 (execve system call number)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">syscall</span><span style="--0:#F8F8F2;--1:#24292E">         </span><span style="--0:#96A1C2;--1:#616972">; Make system call</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="; Set up arguments for execvepop rdi         ; rdi = &#x22;/bin/sh&#x22; (first argument)pop rsi         ; rsi = NULL (second argument)pop rdx         ; rdx = NULL (third argument)pop rax         ; rax = 59 (execve system call number)syscall         ; Make system call"><div></div></button></div></figure></div>
+<h3 id="function-pointer-hijacking"><a class="not-prose" href="#function-pointer-hijacking">Function Pointer Hijacking</a></h3>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="c"><code><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">void</span><span style="--0:#F8F8F2;--1:#24292E"> (</span><span style="--0:#FF79C6;--1:#BF3441">*</span><span style="--0:#F8F8F2;--1:#24292E">func_ptr)(</span><span style="--0:#FF79C6;--1:#BF3441">int</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#FF79C6;--1:#BF3441">int</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#FF79C6;--1:#BF3441">int</span><span style="--0:#F8F8F2;--1:#24292E">) </span><span style="--0:#FF79C6;--1:#BF3441">=</span><span style="--0:#F8F8F2;--1:#24292E"> legitimate_function;</span></div></div><div class="ec-line"><div class="code"><span style="--0:#96A1C2;--1:#616972">// Attacker overwrites func_ptr</span></div></div><div class="ec-line"><div class="code"><span style="--0:#50FA7B;--1:#6F42C1">func_ptr</span><span style="--0:#F8F8F2;--1:#24292E">(</span><span style="--0:#BD93F9;--1:#005CC5">1</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">2</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">3</span><span style="--0:#F8F8F2;--1:#24292E">);</span><span style="--0:#96A1C2;--1:#616972">  // Arguments passed according to calling convention</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="void (*func_ptr)(int, int, int) = legitimate_function;// Attacker overwrites func_ptrfunc_ptr(1, 2, 3);  // Arguments passed according to calling convention"><div></div></button></div></figure></div>
+<h2 id="practical-exploitation-considerations"><a class="not-prose" href="#practical-exploitation-considerations">Practical Exploitation Considerations</a></h2>
+<h3 id="register-preservation"><a class="not-prose" href="#register-preservation">Register Preservation</a></h3>
+<p><strong>Caller-saved registers</strong> (volatile):</p>
+<ul>
+<li><code>rax</code>, <code>rcx</code>, <code>rdx</code>, <code>rsi</code>, <code>rdi</code>, <code>r8</code>-<code>r11</code></li>
+<li>Function can modify these without restoring</li>
+<li>Useful for ROP gadgets</li>
+</ul>
+<p><strong>Callee-saved registers</strong> (non-volatile):</p>
+<ul>
+<li><code>rbx</code>, <code>rbp</code>, <code>r12</code>-<code>r15</code></li>
+<li>Function must preserve these values</li>
+<li>Good for maintaining state across calls</li>
+</ul>
+<h3 id="stack-alignment"><a class="not-prose" href="#stack-alignment">Stack Alignment</a></h3>
+<p>Modern calling conventions require stack alignment:</p>
+<ul>
+<li><strong>16-byte alignment</strong> before function calls</li>
+<li>Misaligned stacks can cause crashes</li>
+<li>Important for ROP chain construction</li>
+</ul>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="asm"><code><div class="ec-line"><div class="code"><span style="--0:#96A1C2;--1:#616972">; Ensure 16-byte alignment</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">and</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">rsp</span><span style="--0:#F8F8F2;--1:#24292E">, </span><span style="--0:#BD93F9;--1:#005CC5">0xfffffffffffffff0</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="; Ensure 16-byte alignmentand rsp, 0xfffffffffffffff0"><div></div></button></div></figure></div>
+<h3 id="system-call-conventions"><a class="not-prose" href="#system-call-conventions">System Call Conventions</a></h3>
+<p>Linux x86-64 system calls use different registers:</p>
+<ul>
+<li><code>rax</code> - System call number</li>
+<li><code>rdi</code>, <code>rsi</code>, <code>rdx</code>, <code>r10</code>, <code>r8</code>, <code>r9</code> - Arguments 1-6</li>
+<li><code>syscall</code> instruction to invoke</li>
+</ul>
+<h2 id="debugging-calling-conventions"><a class="not-prose" href="#debugging-calling-conventions">Debugging Calling Conventions</a></h2>
+<h3 id="gdb-analysis"><a class="not-prose" href="#gdb-analysis">GDB Analysis</a></h3>
+<div class="expressive-code"><figure class="frame is-terminal"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#96A1C2;--1:#616972"># View function arguments (System V)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F8F8F2;--1:#24292E">(</span><span style="--0:#50FA7B;--1:#6F42C1">gdb</span><span style="--0:#F8F8F2;--1:#24292E">) </span><span style="--0:#8BE9FD;--1:#005CC5">print</span><span style="--1:#24292E"><span style="--0:#F8F8F2"> </span><span style="--0:#BD93F9">$rdi</span><span style="--0:#F8F8F2">    </span></span><span style="--0:#96A1C2;--1:#616972"># First argument</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F8F8F2;--1:#24292E">(</span><span style="--0:#50FA7B;--1:#6F42C1">gdb</span><span style="--0:#F8F8F2;--1:#24292E">) </span><span style="--0:#8BE9FD;--1:#005CC5">print</span><span style="--1:#24292E"><span style="--0:#F8F8F2"> </span><span style="--0:#BD93F9">$rsi</span><span style="--0:#F8F8F2">    </span></span><span style="--0:#96A1C2;--1:#616972"># Second argument</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F8F8F2;--1:#24292E">(</span><span style="--0:#50FA7B;--1:#6F42C1">gdb</span><span style="--0:#F8F8F2;--1:#24292E">) </span><span style="--0:#8BE9FD;--1:#005CC5">print</span><span style="--1:#24292E"><span style="--0:#F8F8F2"> </span><span style="--0:#BD93F9">$rdx</span><span style="--0:#F8F8F2">    </span></span><span style="--0:#96A1C2;--1:#616972"># Third argument</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#96A1C2;--1:#616972"># View return value</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F8F8F2;--1:#24292E">(</span><span style="--0:#50FA7B;--1:#6F42C1">gdb</span><span style="--0:#F8F8F2;--1:#24292E">) </span><span style="--0:#8BE9FD;--1:#005CC5">print</span><span style="--1:#24292E"><span style="--0:#F8F8F2"> </span><span style="--0:#BD93F9">$rax</span></span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#96A1C2;--1:#616972"># Examine stack arguments</span></div></div><div class="ec-line"><div class="code"><span style="--0:#F8F8F2;--1:#24292E">(</span><span style="--0:#50FA7B;--1:#6F42C1">gdb</span><span style="--0:#F8F8F2;--1:#24292E">) </span><span style="--0:#50FA7B;--1:#6F42C1">x/gx</span><span style="--1:#24292E"><span style="--0:#F8F8F2"> </span><span style="--0:#BD93F9">$rsp</span></span><span style="--0:#F1FA8C;--1:#032F62">+8</span><span style="--0:#F8F8F2;--1:#24292E">   </span><span style="--0:#96A1C2;--1:#616972"># First stack argument</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="(gdb) print $rdi    # First argument(gdb) print $rsi    # Second argument(gdb) print $rdx    # Third argument(gdb) print $rax(gdb) x/gx $rsp+8   # First stack argument"><div></div></button></div></figure></div>
+<h3 id="common-mistakes-in-exploitation"><a class="not-prose" href="#common-mistakes-in-exploitation">Common Mistakes in Exploitation</a></h3>
+<ol>
+<li><strong>Wrong argument order</strong> - Mixing up calling conventions</li>
+<li><strong>Stack misalignment</strong> - Causing crashes in modern binaries</li>
+<li><strong>Register clobbering</strong> - Not preserving required registers</li>
+<li><strong>Incorrect cleanup</strong> - Stack corruption from wrong cleanup</li>
+</ol>
+<p>Understanding calling conventions is essential for successful binary exploitation - they’re the rules that govern how your exploits interact with the target program’s functions.</p></div></article></main><nav class="mobile-quicknav fixed inset-x-0 bottom-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-gray-200/70 bg-gradient-to-r from-white/95 via-white/80 to-white/95 px-4 py-2 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.7)] backdrop-blur ring-1 ring-white/70 lg:hidden dark:border-gray-800 dark:from-black/70 dark:via-black/50 dark:to-black/70 dark:ring-white/10"><div class="flex items-center justify-between text-xs font-medium text-gray-600 dark:text-gray-300"><button class="mobile-quicknav-item flex flex-1 items-center justify-center gap-2 rounded-xl py-2 hover:bg-accent/10" data-mobile-search type="button"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Search</span></button><div class="mobile-quicknav-divider mx-2 h-6 w-px bg-gray-200 dark:bg-gray-800"></div><a class="mobile-quicknav-item flex flex-1 items-center justify-center gap-2 rounded-xl py-2 hover:bg-accent/10" href="/writeups/"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 5h12a2 2 0 0 1 2 2v12H8a2 2 0 0 0-2 2V7a2 2 0 0 0-2-2z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 5v14" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Writeups</span></a></div></nav><script type="module">var e=document.querySelector(`[data-mobile-search]`),t=document.querySelector(`site-search button[data-open-modal]`);e?.addEventListener(`click`,()=>{t?.click()});</script><footer class="mt-auto py-8"><div class="border-surface-border mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 border-t pt-8 sm:flex-row sm:px-8"><div class="text-global-text/60 text-sm">&copy; 2026Welsh Muhuri. All rights reserved.</div><nav class="flex flex-wrap items-center justify-center gap-4 sm:justify-end"><a href="/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Home</a><a href="/services/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Services</a><a href="/projects/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Projects</a><a href="/writeups/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Writeups</a><a href="/about/" class="text-global-text/70 hover:text-accent text-sm transition-colors">About</a><a href="/contact/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Contact</a></nav></div></footer><div id="konami-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center" data-astro-cid-v7mwg25w><div class="text-center p-8 max-w-2xl" data-astro-cid-v7mwg25w><pre class="text-accent text-xs sm:text-sm mb-6 font-mono" data-astro-cid-v7mwg25w>
+  _____ _                            _   _             _ 
+ |_   _| |__   ___    ___ ___   __| | | |__   __ _  __| |
+   | | | '_ \ / _ \  / __/ _ \ / _` | | '_ \ / _` |/ _` |
+   | | | | | |  __/ | (_| (_) | (_| | | | | | (_| | (_| |
+   |_| |_| |_|\___|  \___\___/ \__,_| |_| |_|\__,_|\__,_|
+                                                          
+    </pre><h2 class="text-2xl sm:text-4xl font-bold text-accent mb-4" data-astro-cid-v7mwg25w>Achievement Unlocked!</h2><p class="text-white text-lg mb-6" data-astro-cid-v7mwg25w>You found the secret! True hacker spirit detected.</p><div class="bg-accent/10 border border-accent/30 rounded-lg p-4 mb-6" data-astro-cid-v7mwg25w><p class="text-accent font-mono text-sm" data-astro-cid-v7mwg25w>> Analyzing binary...<br data-astro-cid-v7mwg25w>> Signature detected: ELITE_HACKER<br data-astro-cid-v7mwg25w>> Access level: MAXIMUM<br data-astro-cid-v7mwg25w>> Status: PWNED 🔓</p></div><button id="close-konami" class="px-6 py-3 bg-accent text-white rounded-lg hover:bg-accent/80 transition-colors font-semibold" data-astro-cid-v7mwg25w>Close [ESC]</button></div></div><script type="module">var e=[`ArrowUp`,`ArrowUp`,`ArrowDown`,`ArrowDown`,`ArrowLeft`,`ArrowRight`,`ArrowLeft`,`ArrowRight`,`b`,`a`],t=0;document.addEventListener(`keydown`,n=>{if((n.key.toLowerCase()===`b`||n.key.toLowerCase()===`a`?n.key.toLowerCase():n.key)===e[t]){if(t++,t===e.length){let e=document.getElementById(`konami-modal`);e?.classList.remove(`hidden`),e?.classList.add(`show`),t=0,console.log(`%cKONAMI CODE ACTIVATED!`,`color: #00ff00; font-size: 20px; font-weight: bold;`)}}else t=0}),document.getElementById(`close-konami`)?.addEventListener(`click`,()=>{let e=document.getElementById(`konami-modal`);e?.classList.add(`hidden`),e?.classList.remove(`show`)}),document.addEventListener(`keydown`,e=>{if(e.key===`Escape`){let e=document.getElementById(`konami-modal`);e?.classList.add(`hidden`),e?.classList.remove(`show`)}});</script><script>
+			const revealTargets = Array.from(
+				document.querySelectorAll(".animate-on-scroll, .stagger-reveal"),
+			);
+			if ("IntersectionObserver" in window) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add("visible");
+								observer.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.15 },
+				);
+				revealTargets.forEach((target) => observer.observe(target));
+			} else {
+				revealTargets.forEach((target) => target.classList.add("visible"));
+			}
+		</script><script type="speculationrules">
+			{
+				"prefetch": [
+					{
+						"where": {
+							"href_matches": "/*"
+						},
+						"eagerness": "immediate"
+					}
+				],
+				"prerender": [
+					{
+						"where": {
+							"href_matches": "/*"
+						},
+						"eagerness": "moderate"
+					}
+				]
+			}
+		</script><script>
+			try {
+				const sessKey = "visit:sid";
+				let sessionId = window.sessionStorage.getItem(sessKey);
+				if (!sessionId) {
+					sessionId = crypto.randomUUID
+						? crypto.randomUUID()
+						: Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+					window.sessionStorage.setItem(sessKey, sessionId);
+				}
+
+				const sentKey = "visit:sent";
+				const lastSent = Number(window.sessionStorage.getItem(sentKey) || "0");
+				const cooldown = 5 * 60 * 1000;
+				const path = window.location.pathname + window.location.search;
+				const now = Date.now();
+				const isHot = path.startsWith("/services") || path.startsWith("/contact");
+
+				if (!lastSent || now - lastSent > cooldown || isHot) {
+					window.sessionStorage.setItem(sentKey, String(now));
+					const body = {
+						path,
+						referrer: document.referrer || "",
+						sessionId,
+						language: navigator.language || "",
+						timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+					};
+					navigator.sendBeacon?.("/api/visit-alert", JSON.stringify(body));
+				}
+			} catch {
+				// Silently fail - don't break page rendering.
+			}
+		</script><button class="fixed end-4 bottom-24 z-50 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-all duration-300 data-visible=" true":translate-y-0 data-visible="true" :opacity-100 sm:end-8 sm:bottom-8 sm:h-12 sm:w-12 dark:bg-zinc-700" id="to-top-btn"><span class="sr-only">Back to top</span><svg aria-hidden="true" class="h-6 w-6" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 15.75l7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><script>
+			{
+				const btn = document.getElementById("to-top-btn") as HTMLButtonElement;
+				if (btn) {
+					btn.addEventListener("click", () => {
+						document.documentElement.scrollTo({ behavior: "smooth", top: 0 });
+					});
+					let ticking = false;
+					addEventListener(
+						"scroll",
+						() => {
+							if (!ticking) {
+								requestAnimationFrame(() => {
+									btn.toggleAttribute("data-visible", scrollY > 300);
+									ticking = false;
+								});
+								ticking = true;
+							}
+						},
+						{ passive: true },
+					);
+				}
+			}
+		</script></body></html>

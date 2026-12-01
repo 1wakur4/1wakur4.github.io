@@ -1,0 +1,158 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Cloud Security Pitfalls - TryHackMe Writeup · l4in</title><meta name="description" content="A friendly, SOC-focused walkthrough of cloud migration risks, shared responsibility, logging challenges, and practical monitoring takeaways."><meta name="author" content="Welsh Muhuri"><link rel="canonical" href="https://1wakur4.github.io/posts/tryhackme-cloud-security-pitfalls-writeup/"><link rel="alternate" type="application/rss+xml" title="l4in · Welsh Muhuri" href="https://1wakur4.github.io/rss.xml"><meta name="theme-color" content="#131218"><meta property="og:type" content="website"><meta property="og:site_name" content="l4in · Welsh Muhuri"><meta property="og:title" content="Cloud Security Pitfalls - TryHackMe Writeup · l4in"><meta property="og:description" content="A friendly, SOC-focused walkthrough of cloud migration risks, shared responsibility, logging challenges, and practical monitoring takeaways."><meta property="og:url" content="https://1wakur4.github.io/posts/tryhackme-cloud-security-pitfalls-writeup/"><meta property="og:image" content="https://1wakur4.github.io/lain/wires.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Cloud Security Pitfalls - TryHackMe Writeup · l4in"><meta name="twitter:description" content="A friendly, SOC-focused walkthrough of cloud migration risks, shared responsibility, logging challenges, and practical monitoring takeaways."><meta name="twitter:image" content="https://1wakur4.github.io/lain/wires.jpg"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="stylesheet" href="/_astro/Shell.jHYhTznW.css"><style>.post[data-astro-cid-ruv7hgo6]{max-width:760px;margin:0 auto;padding:26px 0 10px}.post[data-astro-cid-ruv7hgo6] header[data-astro-cid-ruv7hgo6] h1[data-astro-cid-ruv7hgo6]{color:#efeade;letter-spacing:-.01em;margin:8px 0 10px;font-family:Syne,sans-serif;font-size:27px;font-weight:700;line-height:1.2}.post[data-astro-cid-ruv7hgo6] .meta[data-astro-cid-ruv7hgo6]{color:#6f6c82;letter-spacing:.15em;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px}.desc[data-astro-cid-ruv7hgo6]{color:#b9b5c4;font-size:14px}.tags[data-astro-cid-ruv7hgo6]{flex-wrap:wrap;gap:10px;margin-top:12px;display:flex}.tags[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]{color:#7aa2e0;background:#7aa2e014;border-radius:5px;padding:3px 9px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;transition:color .2s,background .2s}.tags[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]:hover{color:#e0434e;background:#e0434e1a}.toc[data-astro-cid-ruv7hgo6]{background:#181720;border:1px dashed #2b2938;border-radius:8px;margin:22px 0;padding:14px 18px}.toctitle[data-astro-cid-ruv7hgo6]{letter-spacing:.3em;text-transform:lowercase;color:#6f6c82;margin-bottom:8px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px}.toc[data-astro-cid-ruv7hgo6] ul[data-astro-cid-ruv7hgo6]{list-style:none}.toc[data-astro-cid-ruv7hgo6] li[data-astro-cid-ruv7hgo6]{padding:3px 0}.toc[data-astro-cid-ruv7hgo6] li[data-astro-cid-ruv7hgo6].sub{padding-left:16px}.toc[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]{color:#b9b5c4;font-size:13px}.toc[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]:hover{color:#e0434e}.postnav[data-astro-cid-ruv7hgo6]{flex-direction:column;gap:4px;margin-top:34px;display:flex}.postnav[data-astro-cid-ruv7hgo6] span[data-astro-cid-ruv7hgo6]:first-child{color:#6f6c82;flex:0 0 72px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px}@media (width<=560px){.post[data-astro-cid-ruv7hgo6] header[data-astro-cid-ruv7hgo6] h1[data-astro-cid-ruv7hgo6]{font-size:21px}.post[data-astro-cid-ruv7hgo6] header[data-astro-cid-ruv7hgo6]{padding:14px 15px}.toc[data-astro-cid-ruv7hgo6]{padding:12px 14px}.prose[data-astro-cid-ruv7hgo6]{font-size:15px}.prose[data-astro-cid-ruv7hgo6] table[data-astro-cid-ruv7hgo6]{display:block;overflow-x:auto}}
+</style></head><body><div class="screen"><div class="sky" aria-hidden="true"></div><div class="scan" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><header><div class="wrap"><div class="toprow"><div><a href="/" class="logo">l<i>4</i>in<span class="cur"></span></a><div class="sub">welsh muhuri · present day… present time… <span id="clock">00:00:00</span></div></div><nav class="stickynav" aria-label="Main"><a class="snote" href="/posts/">notes</a><a class="snote" href="/about/">guestbook</a></nav><div class="counter" id="hits">visitors through the wire: 0041723</div></div></div></header><main><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Cloud Security Pitfalls - TryHackMe Writeup","description":"A friendly, SOC-focused walkthrough of cloud migration risks, shared responsibility, logging challenges, and practical monitoring takeaways.","datePublished":"2026-01-30T00:00:00.000Z","dateModified":"2026-01-30T00:00:00.000Z","author":{"@type":"Person","name":"Welsh Muhuri","alternateName":"l4in"},"publisher":{"@type":"Organization","name":"l4in · Welsh Muhuri"},"mainEntityOfPage":"https://1wakur4.github.io/posts/tryhackme-cloud-security-pitfalls-writeup/","image":"https://1wakur4.github.io/lain/wires.jpg"}</script><div class="wrap" data-astro-cid-ruv7hgo6><article class="post" data-astro-cid-ruv7hgo6><header class="card tape" data-astro-cid-ruv7hgo6><div class="meta" data-astro-cid-ruv7hgo6><time datetime="2026-01-30T00:00:00.000Z" data-astro-cid-ruv7hgo6>2026.01.30</time><span data-astro-cid-ruv7hgo6>· 5 min read</span></div><h1 data-astro-cid-ruv7hgo6>Cloud Security Pitfalls - TryHackMe Writeup</h1><p class="desc" data-astro-cid-ruv7hgo6>A friendly, SOC-focused walkthrough of cloud migration risks, shared responsibility, logging challenges, and practical monitoring takeaways.</p><div class="tags" data-astro-cid-ruv7hgo6><a href="/tags/cloud-security/" data-astro-cid-ruv7hgo6>#cloud-security</a><a href="/tags/detection-engineering/" data-astro-cid-ruv7hgo6>#detection-engineering</a><a href="/tags/tryhackme/" data-astro-cid-ruv7hgo6>#tryhackme</a></div></header><nav class="toc" aria-label="Contents" data-astro-cid-ruv7hgo6><div class="toctitle" data-astro-cid-ruv7hgo6>contents</div><ul data-astro-cid-ruv7hgo6><li class data-astro-cid-ruv7hgo6><a href="#tldr" data-astro-cid-ruv7hgo6>TL;DR</a></li><li class data-astro-cid-ruv7hgo6><a href="#task-1-introduction" data-astro-cid-ruv7hgo6>Task 1: Introduction</a></li><li class data-astro-cid-ruv7hgo6><a href="#task-2-what-is-cloud" data-astro-cid-ruv7hgo6>Task 2: What is Cloud?</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#the-three-cloud-models" data-astro-cid-ruv7hgo6>The three cloud models</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#quick-answers" data-astro-cid-ruv7hgo6>Quick answers</a></li><li class data-astro-cid-ruv7hgo6><a href="#task-3-security-of-the-cloud-provider-responsibility" data-astro-cid-ruv7hgo6>Task 3: Security of the Cloud (provider responsibility)</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#supply-chain-risk-still-applies" data-astro-cid-ruv7hgo6>Supply-chain risk still applies</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#visibility-gap" data-astro-cid-ruv7hgo6>Visibility gap</a></li><li class data-astro-cid-ruv7hgo6><a href="#task-4-security-in-the-cloud-your-responsibility" data-astro-cid-ruv7hgo6>Task 4: Security in the Cloud (your responsibility)</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#common-migration-pitfalls" data-astro-cid-ruv7hgo6>Common migration pitfalls</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#cloud-logging-hurdles" data-astro-cid-ruv7hgo6>Cloud logging hurdles</a></li><li class data-astro-cid-ruv7hgo6><a href="#task-5-cloud-security-monitoring" data-astro-cid-ruv7hgo6>Task 5: Cloud Security Monitoring</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#common-cloud-security-tools" data-astro-cid-ruv7hgo6>Common cloud security tools</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#minimal-soc-checklist" data-astro-cid-ruv7hgo6>Minimal SOC checklist</a></li><li class data-astro-cid-ruv7hgo6><a href="#task-6-challenge" data-astro-cid-ruv7hgo6>Task 6: Challenge</a></li><li class data-astro-cid-ruv7hgo6><a href="#task-7-conclusion" data-astro-cid-ruv7hgo6>Task 7: Conclusion</a></li></ul></nav><div class="prose" data-pagefind-body data-astro-cid-ruv7hgo6><p>Cloud migrations are exciting, but they can also introduce brand-new blind spots. This TryHackMe room breaks down the common pitfalls, explains the shared responsibility model, and shows what a SOC analyst should prioritize. I will also add extra beginner-friendly context so the “why” behind each point is clearer.</p>
+<img src="/thm-cloud-security-pitfalls/intro.png" alt="Cloud Security Pitfalls intro">
+<h2 id="tldr"><a class="not-prose" href="#tldr">TL;DR</a></h2>
+<ul>
+<li><strong>What this teaches:</strong> Cloud service models, shared responsibility, and monitoring pitfalls</li>
+<li><strong>Difficulty:</strong> Beginner</li>
+<li><strong>Best for:</strong> SOC analysts, blue teamers, and cloud-curious defenders</li>
+</ul>
+<hr>
+<h2 id="task-1-introduction"><a class="not-prose" href="#task-1-introduction">Task 1: Introduction</a></h2>
+<p>Moving from on-prem to cloud doesn’t magically fix old security issues. It changes <em>where</em> the risk lives and <em>who</em> can see it. Think of it like moving to a new apartment: you might get better locks and utilities, but you still have to lock the door, keep track of your keys, and know who has access. The room’s goals are to help you:</p>
+<ul>
+<li>learn the main cloud models: <strong>IaaS, PaaS, SaaS</strong></li>
+<li>explore security risks coming from cloud providers</li>
+<li>understand core security concepts in the cloud</li>
+<li>identify monitoring challenges in a SOC</li>
+</ul>
+<p><strong>Prereqs:</strong> Basic web app knowledge is enough. The TryHackMe SOC Level 1 path helps but isn’t required.</p>
+<hr>
+<h2 id="task-2-what-is-cloud"><a class="not-prose" href="#task-2-what-is-cloud">Task 2: What is Cloud?</a></h2>
+<h3 id="the-three-cloud-models"><a class="not-prose" href="#the-three-cloud-models">The three cloud models</a></h3>
+<p><strong>IaaS</strong> gives you compute and networking without owning hardware. You still manage the OS, apps, and security hardening. A good mental model is “renting a server”: the provider owns the building and power, but you decide how the server is configured and secured.</p>
+<img src="/thm-cloud-security-pitfalls/iaas.png" alt="IaaS concept">
+<p><strong>PaaS</strong> abstracts the infrastructure so developers can deploy apps without managing servers. This is like renting a fully equipped kitchen: you bring the recipe (code), but the tools and maintenance are handled for you.</p>
+<img src="/thm-cloud-security-pitfalls/paas.png" alt="PaaS concept">
+<p><strong>SaaS</strong> is a complete product delivered as a service (Slack, Zoom, Gmail, etc.). You manage access, data, and configuration, but not the underlying platform. This is closer to using a restaurant: you choose what to order and who eats, but you don’t control the kitchen.</p>
+<h3 id="quick-answers"><a class="not-prose" href="#quick-answers">Quick answers</a></h3>
+<ul>
+<li><strong>Q1:</strong> Which model lets you migrate a large on-prem network to the cloud? <strong>Answer: IaaS</strong></li>
+<li><strong>Q2:</strong> Which model do Elastic Cloud and CrowdStrike Falcon fit into? <strong>Answer: SaaS</strong></li>
+</ul>
+<hr>
+<h2 id="task-3-security-of-the-cloud-provider-responsibility"><a class="not-prose" href="#task-3-security-of-the-cloud-provider-responsibility">Task 3: Security of the Cloud (provider responsibility)</a></h2>
+<p>Cloud providers run massive, hardened infrastructure, but it’s still “someone else’s computer.” Provider security issues are rare, yet they’re <em>high impact</em> when they happen. If the provider is breached, many customers can be affected at once. This is why we treat cloud risk as a <strong>supply chain risk</strong> even if the provider has strong security controls.</p>
+<img src="/thm-cloud-security-pitfalls/security-of-cloud.png" alt="Security of the cloud">
+<h3 id="supply-chain-risk-still-applies"><a class="not-prose" href="#supply-chain-risk-still-applies">Supply-chain risk still applies</a></h3>
+<p>A provider breach can hit many customers at once. You still need to:</p>
+<ul>
+<li>segment access</li>
+<li>monitor logins</li>
+<li>validate activity across endpoints and SaaS usage</li>
+</ul>
+<img src="/thm-cloud-security-pitfalls/supply-chain-risk.png" alt="Supply chain risk">
+<h3 id="visibility-gap"><a class="not-prose" href="#visibility-gap">Visibility gap</a></h3>
+<p>If an attacker operates <em>inside</em> a SaaS provider, customers often have <strong>zero visibility</strong>. You can only see what the vendor chooses to expose in logs. If the compromise happens entirely within their infrastructure, you may only notice it after data has already been accessed or exfiltrated.</p>
+<img src="/thm-cloud-security-pitfalls/poor-visibility.png" alt="Poor visibility">
+<p><strong>Quick answers:</strong></p>
+<ul>
+<li><strong>Q1:</strong> Is the provider responsible for securing its own infrastructure? <strong>Yea</strong></li>
+<li><strong>Q2:</strong> Should you fully trust them without watching for supply-chain threats? <strong>Nay</strong></li>
+</ul>
+<hr>
+<h2 id="task-4-security-in-the-cloud-your-responsibility"><a class="not-prose" href="#task-4-security-in-the-cloud-your-responsibility">Task 4: Security in the Cloud (your responsibility)</a></h2>
+<p>You’re still responsible for <strong>your</strong> assets in the cloud: VMs, apps, identities, configurations, and data. A simple rule is: if you create it, configure it, or store it, you own its security.</p>
+<img src="/thm-cloud-security-pitfalls/security-in-cloud.png" alt="Security in the cloud">
+<h3 id="common-migration-pitfalls"><a class="not-prose" href="#common-migration-pitfalls">Common migration pitfalls</a></h3>
+<ul>
+<li>Moving an <strong>unpatched server</strong> to the cloud doesn’t make it secure. The same vulnerable software is still running; the location changed, not the risk.</li>
+<li>Old password policies without MFA become <strong>dangerous</strong> in public cloud. The internet is always “on” for attackers, so weak authentication is a common first step.</li>
+<li>On-prem rules don’t always map cleanly to cloud workflows. For example, internal-only admin tools can become exposed if a misconfigured security group opens them to the world.</li>
+</ul>
+<img src="/thm-cloud-security-pitfalls/migration-pitfalls.png" alt="Migration pitfalls">
+<h3 id="cloud-logging-hurdles"><a class="not-prose" href="#cloud-logging-hurdles">Cloud logging hurdles</a></h3>
+<p>Many SaaS platforms have:</p>
+<ul>
+<li><strong>Paid logs</strong> (extra license cost)</li>
+<li><strong>Poor formats</strong> (missing fields, weak documentation)</li>
+<li><strong>No SIEM integration</strong></li>
+</ul>
+<p>Beginner tip: assume cloud logs are a limited resource. Enable what you can early, send it to a SIEM, and document any gaps so they are not forgotten.</p>
+<p><strong>Quick answers:</strong></p>
+<ul>
+<li><strong>Q1:</strong> Does moving an unpatched server to the cloud make it secure? <strong>Nay</strong></li>
+<li><strong>Q2:</strong> First major obstacle to SIEM integration? <strong>Paid logs</strong></li>
+</ul>
+<hr>
+<h2 id="task-5-cloud-security-monitoring"><a class="not-prose" href="#task-5-cloud-security-monitoring">Task 5: Cloud Security Monitoring</a></h2>
+<p>Monitoring changes with each model:</p>
+<ul>
+<li><strong>SaaS:</strong> ingest audit logs and watch for risky actions</li>
+<li><strong>IaaS:</strong> monitor both workloads (VMs/containers) and the control plane</li>
+</ul>
+<p>For beginners: the <strong>control plane</strong> is the admin layer where you create VMs, change network rules, and manage identities. If attackers gain control-plane access, they can spin up resources, exfiltrate data, or disable logging.</p>
+<img src="/thm-cloud-security-pitfalls/logging-contrast.png" alt="Logging differences">
+<h3 id="common-cloud-security-tools"><a class="not-prose" href="#common-cloud-security-tools">Common cloud security tools</a></h3>
+<ul>
+<li><strong>CASB</strong>: policy enforcement (who can access SaaS and what data they can move)</li>
+<li><strong>CWPP</strong>: workload protection (defend VMs, containers, and runtime activity)</li>
+<li><strong>CSPM</strong>: misconfiguration detection (catch risky settings like public storage buckets)</li>
+</ul>
+<h3 id="minimal-soc-checklist"><a class="not-prose" href="#minimal-soc-checklist">Minimal SOC checklist</a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Action</th><th>Why it matters</th></tr></thead><tbody><tr><td>List your clouds</td><td>Know where data lives</td></tr><tr><td>Assess vendor risk</td><td>Prepare for provider breaches</td></tr><tr><td>Enable cloud audit logs</td><td>Visibility into SaaS/IaaS actions</td></tr><tr><td>Enable workload logs</td><td>VM/container telemetry</td></tr><tr><td>Forward to SIEM</td><td>Retain and correlate logs</td></tr><tr><td>Alert on anomalies</td><td>Catch suspicious admin/user actions</td></tr></tbody></table>
+<p>Beginner tip: start with “who did what, from where, and when” as your baseline for detections. Those four questions catch a surprising amount of cloud abuse.</p>
+<p><strong>Quick answers:</strong></p>
+<ul>
+<li><strong>Q1:</strong> What term describes cloud compute resources like VMs or containers? <strong>Workloads</strong></li>
+<li><strong>Q2:</strong> Where do Falco and Tetragon fit? <strong>CWPP</strong></li>
+</ul>
+<hr>
+<h2 id="task-6-challenge"><a class="not-prose" href="#task-6-challenge">Task 6: Challenge</a></h2>
+<p>The room’s final challenge reinforces the shared responsibility model.</p>
+<p><strong>Challenge 1 flag:</strong></p>
+<img src="/thm-cloud-security-pitfalls/challenge-1.png" alt="Challenge 1">
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.1vju4.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#f8f8f2;--1:#24292e">THM{flag_as_a_service!}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="THM{flag_as_a_service!}"><div></div></button></div></figure></div>
+<img src="/thm-cloud-security-pitfalls/challenge-1-flag.png" alt="Challenge 1 flag">
+<p><strong>Challenge 2 flag:</strong></p>
+<img src="/thm-cloud-security-pitfalls/challenge-2.png" alt="Challenge 2">
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#f8f8f2;--1:#24292e">THM{ready_for_cloud_migration!}</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="THM{ready_for_cloud_migration!}"><div></div></button></div></figure></div>
+<img src="/thm-cloud-security-pitfalls/challenge-2-flag.png" alt="Challenge 2 flag">
+<hr>
+<h2 id="task-7-conclusion"><a class="not-prose" href="#task-7-conclusion">Task 7: Conclusion</a></h2>
+<p>This room is a solid primer on cloud security realities: the shared responsibility model, provider vs. customer risk, and the very real logging gaps that impact SOCs. If you’re starting your cloud journey, this is a great foundation before diving into AWS (IaaS) and Entra ID (SaaS) specifics.</p>
+<p>If you want, I can also add a short “defender’s checklist” section or a glossary for cloud terms.</p></div><nav class="postnav" data-astro-cid-ruv7hgo6><a class="note" href="/posts/building-my-first-multiboot-toy-kernel-x86-c-assembly/" data-astro-cid-ruv7hgo6><span data-astro-cid-ruv7hgo6>← newer</span><span class="t" data-astro-cid-ruv7hgo6>Building My First Multiboot Toy Kernel (x86, C + Assembly)</span></a><a class="note" href="/posts/tryhackme-first-shift-ctf-probably-just-fine/" data-astro-cid-ruv7hgo6><span data-astro-cid-ruv7hgo6>older →</span><span class="t" data-astro-cid-ruv7hgo6>Probably Just Fine - TryHackMe First Shift CTF Writeup</span></a></nav></article></div></main><footer><div class="wrap"><span>© 2026 welsh muhuri · l4in · third year cs · best viewed in the wired</span><a class="near" href="/rss.xml/">L4IN IS NEAR</a></div></footer><nav class="bottomnav" aria-label="Primary"><a href="/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h12v-9"></path></svg><span>home</span></a><a href="/posts/" data-nav="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"></path></svg><span>notes</span></a><a href="/about/" data-nav="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6"></path></svg><span>me</span></a></nav></div><script>
+			const c = document.getElementById('clock');
+			setInterval(() => { const d = new Date(); c.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':'); }, 1000);
+			const hits = document.getElementById('hits'); let n = 41723;
+			setInterval(() => { n++; hits.textContent = 'visitors through the wire: ' + String(n).padStart(7, '0'); }, 4000);
+			const mq = document.getElementById('mq'); if (mq) mq.innerHTML += mq.innerHTML;
+			// active tab in bottom nav
+			const path = location.pathname;
+			const key = path.startsWith('/posts') || path.startsWith('/tags') ? 'notes' : path.startsWith('/about') ? 'about' : 'home';
+			const active = document.querySelector(`.bottomnav [data-nav="${key}"]`);
+			if (active) { active.classList.add('on'); active.removeAttribute('href'); }
+		</script></body></html>

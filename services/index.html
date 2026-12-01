@@ -1,0 +1,176 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><meta content="light dark" name="color-scheme"><title>Services • l4in · Welsh Muhuri</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="/favicon.ico" sizes="any" rel="icon"><link href="/favicon-16x16.png" sizes="16x16" type="image/png" rel="icon"><link href="/favicon-32x32.png" sizes="32x32" type="image/png" rel="icon"><link href="/icons/apple-touch-icon.png" sizes="180x180" rel="apple-touch-icon"><meta content="#1f242b" name="theme-color"><link href="/manifest.webmanifest" rel="manifest"><link href="https://1wakur4.github.io/services/" rel="canonical"><meta content="Services • l4in · Welsh Muhuri" name="title"><meta content="Security services: penetration testing, smart contract audits, malware analysis, and code review." name="description"><meta content="Welsh Muhuri" name="author"><meta content="website" property="og:type"><meta content="Services" property="og:title"><meta content="Security services: penetration testing, smart contract audits, malware analysis, and code review." property="og:description"><meta content="https://1wakur4.github.io/services/" property="og:url"><meta content="l4in · Welsh Muhuri" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="https://1wakur4.github.io/og-default.png" property="og:image"><meta content="1200" property="og:image:width"><meta content="630" property="og:image:height"><meta content="summary_large_image" property="twitter:card"><meta content="https://1wakur4.github.io/services/" property="twitter:url"><meta content="Services" property="twitter:title"><meta content="Security services: penetration testing, smart contract audits, malware analysis, and code review." property="twitter:description"><meta content="https://1wakur4.github.io/og-default.png" property="twitter:image"><link href="/sitemap-index.xml" rel="sitemap"><link href="/rss.xml" title="Blog" rel="alternate" type="application/rss+xml"><meta content="Astro v7.0.3" name="generator"><script type="application/ld+json">
+	{JSON.stringify(jsonLd)}
+</script><link rel="stylesheet" href="/_astro/Base.gQ3iA6h2.css"></head><body class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-4xl flex-col px-3 pb-16 font-sans text-base font-normal antialiased sm:px-8 sm:pb-0"><script>
+	const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
+
+	function getUserPref() {
+		const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
+		return storedTheme || (lightModePref.matches ? "light" : "dark");
+	}
+
+	function setTheme(newTheme) {
+		if (newTheme !== "light" && newTheme !== "dark") {
+			return console.warn(
+				`Invalid theme value '${newTheme}' received. Expected 'light' or 'dark'.`,
+			);
+		}
+
+		const root = document.documentElement;
+
+		// root already set to newTheme, exit early
+		if (newTheme === root.getAttribute("data-theme")) {
+			return;
+		}
+
+		root.setAttribute("data-theme", newTheme);
+
+		if (typeof localStorage !== "undefined") {
+			localStorage.setItem("theme", newTheme);
+		}
+	}
+
+	// initial setup
+	setTheme(getUserPref());
+
+	// View Transitions hook to restore theme
+	document.addEventListener("astro:after-swap", () => setTheme(getUserPref()));
+
+	// listen for theme-change custom event, fired in src/components/ThemeToggle.astro
+	document.addEventListener("theme-change", (e) => {
+		setTheme(e.detail.theme);
+	});
+
+	// listen for prefers-color-scheme change.
+	lightModePref.addEventListener("change", (e) => setTheme(e.matches ? "light" : "dark"));
+</script><script>
+console.log(`
+ ██████╗ ██╗  ██╗     ██╗    ██╗███████╗██╗     ███████╗██╗  ██╗
+██╔═████╗╚██╗██╔╝     ██║    ██║██╔════╝██║     ██╔════╝██║  ██║
+██║██╔██║ ╚███╔╝█████╗██║ █╗ ██║█████╗  ██║     ███████╗███████║
+████╔╝██║ ██╔██╗╚════╝██║███╗██║██╔══╝  ██║     ╚════██║██╔══██║
+╚██████╔╝██╔╝ ██╗     ╚███╔███╔╝███████╗███████╗███████║██║  ██║
+ ╚═════╝ ╚═╝  ╚═╝      ╚══╝╚══╝ ╚══════╝╚══════╝╚══════╝╚═╝  ╚═╝
+
+Low-level Programmer (C/Assembly)
+Interested in collaboration? Check out the About page!
+Tools: Ghidra | IDA Pro | x64dbg | Radare2
+Specialties: Binary Analysis | Malware Research | CTF Writeups
+
+Tip: Press F12 to explore the code behind this site!
+Easter egg: Try the Konami code... ↑↑↓↓←→←→BA
+`);
+
+console.log('%cWelcome to the lab, systems engineer.', 'color: #ff6b6b; font-size: 16px; font-weight: bold;');
+
+if (!localStorage.getItem('visitor:name')) {
+  console.log('%cWho are you? Run: identify("your name")', 'color: #888; font-size: 12px;');
+}
+
+window.identify = (name) => {
+  if (typeof name === 'string' && name.trim()) {
+    localStorage.setItem('visitor:name', name.trim().slice(0, 60));
+    console.log(`%cIdentity saved: ${name.trim()}`, 'color: #4ade80; font-size: 13px;');
+  }
+};
+</script><a class="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5" href="#main">skip to content</a><header class="site-header group sticky top-0 z-50 border-b border-surface-border bg-global-bg/95 backdrop-blur-md" id="main-header"><div class="w-full px-4 sm:px-12"><div class="flex h-16 items-center justify-between text-sm font-medium"><!-- Logo --><a href="/" class="flex items-center gap-2 sm:gap-3"><div class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm overflow-hidden"><img src="/logo.png" alt="Logo" class="w-full h-full object-cover"></div><span class="font-bold text-global-text tracking-tight">Welsh</span></a><!-- Desktop Navigation --><nav aria-label="Main menu" class="hidden lg:flex items-center gap-8"><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/">Home</a><a aria-current="page" class="relative py-1 transition-all text-accent font-semibold" href="/services/">Services<div class="absolute -bottom-1 left-0 h-0.5 w-full bg-accent rounded-t-sm"></div></a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/projects/">Projects</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/writeups/">Writeups</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/about/">About</a></nav><!-- Right: Actions --><div class="flex items-center gap-2 sm:gap-4"><site-search class="ms-auto" id="search"><button class="hover:text-accent flex h-9 w-9 cursor-pointer items-center justify-center rounded-md" aria-keyshortcuts="Control+K Meta+K" data-open-modal disabled><svg aria-hidden="true" class="h-7 w-7" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" stroke="none"></path><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6"></path></svg><span class="sr-only">Open Search</span></button><dialog aria-label="search" class="bg-global-bg h-full max-h-full w-full max-w-full border border-zinc-400 shadow-sm backdrop:backdrop-blur-sm open:flex sm:mx-auto sm:mt-16 sm:mb-auto sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md"><div class="dialog-frame flex grow flex-col gap-4 p-6 pt-12 sm:pt-6"><button class="ms-auto cursor-pointer rounded-md bg-zinc-200 p-2 font-semibold dark:bg-zinc-700" data-close-modal>Close</button><div class="search-container"><div id="cactus__search"></div></div></div></dialog></site-search><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.B55qYRUo.js"></script><theme-toggle class="ms-2 sm:ms-4"><button class="hover:text-accent relative h-9 w-9 cursor-pointer rounded-md p-2" type="button"><span class="sr-only">Dark Theme</span><svg aria-hidden="true" class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-100 opacity-100 transition-all dark:scale-0 dark:opacity-0" fill="none" focusable="false" id="sun-svg" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 12L23 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 2V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 23V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 20L19 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 4L19 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 20L5 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 4L5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M1 12L2 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg aria-hidden="true" class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all dark:scale-100 dark:opacity-100" fill="none" focusable="false" id="moon-svg" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none" stroke="none"></path><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path><path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"></path><path d="M19 11h2m-1 -1v2"></path></svg></button></theme-toggle><script type="module">function e(){return document.documentElement.getAttribute(`data-theme`)===`dark`}var t=class extends HTMLElement{constructor(){super();let t=this.querySelector(`button`);t?(t.setAttribute(`role`,`switch`),t.setAttribute(`aria-checked`,String(e())),t.addEventListener(`click`,()=>{let n=new CustomEvent(`theme-change`,{detail:{theme:e()?`light`:`dark`}});document.dispatchEvent(n),t.setAttribute(`aria-checked`,String(e()))})):console.warn(`Theme Toggle: No button found`)}};customElements.define(`theme-toggle`,t);</script><!-- Mobile hamburger --><button id="mobile-menu-btn" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-md text-global-text/70 hover:text-global-text hover:bg-surface-muted transition-colors" aria-label="Toggle menu" type="button"><svg id="menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg><svg id="menu-icon-close" class="h-5 w-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></button></div></div></div><!-- Mobile Menu Panel --><div id="mobile-menu-panel" class="lg:hidden fixed inset-x-0 top-16 z-50 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-surface-border bg-global-bg/98 backdrop-blur-lg hidden"><nav class="flex flex-col px-4 py-4 space-y-1"><a href="/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Home</a><a href="/services/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors bg-accent/10 text-accent font-semibold">Services</a><a href="/projects/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Projects</a><a href="/writeups/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Writeups</a><a href="/about/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">About</a><a href="/contact/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Contact</a></nav></div></header><script type="module">var e=document.getElementById(`mobile-menu-btn`),t=document.getElementById(`mobile-menu-panel`),n=document.getElementById(`menu-icon-open`),r=document.getElementById(`menu-icon-close`);e?.addEventListener(`click`,()=>{t?.classList.toggle(`hidden`),n?.classList.toggle(`hidden`),r?.classList.toggle(`hidden`)}),t?.querySelectorAll(`a`).forEach(e=>{e.addEventListener(`click`,()=>{t.classList.add(`hidden`),n?.classList.remove(`hidden`),r?.classList.add(`hidden`)})});</script><main id="main" class="pt-5 sm:pt-8"><div class="mb-5"><a href="/" class="inline-flex items-center gap-2 rounded-md border border-surface-border bg-global-bg px-3 py-1.5 text-sm font-medium text-global-text/80 transition hover:text-accent"><span aria-hidden="true">←</span>Back to Home</a></div><div class="max-w-3xl space-y-12"><!-- Header --><section class="space-y-4"><h1 class="text-global-text text-3xl font-bold">Services</h1><p class="text-global-text/80 max-w-2xl">Independent security work for web2 and web3 systems. I find the bugs that automated scanners miss: logic flaws, deserialization issues, kernel weaknesses, and business logic that can be abused.</p></section><!-- Services Categories --><section class="grid gap-6 sm:grid-cols-2"><div class="border border-surface-border bg-surface-muted/20 p-5 space-y-3"><div class="flex items-center gap-2"><svg width="1em" height="1em" class="h-5 w-5 text-accent" data-icon="mdi:web"><symbol id="ai:mdi:web" viewBox="0 0 24 24"><path fill="currentColor" d="M16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2s.06-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.92 7.92 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8 8 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.7 15.7 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10a10 10 0 0 0 10-10A10 10 0 0 0 12 2"/></symbol><use href="#ai:mdi:web"></use></svg><h2 class="text-lg font-bold">Application Security</h2></div><p class="text-sm text-global-text/75 leading-relaxed">Web and API penetration testing, auth logic review, SSRF, IDOR, XSS, business logic abuse, race conditions, the OWASP Top 10, and GraphQL, REST and gRPC APIs.</p></div><div class="border border-surface-border bg-surface-muted/20 p-5 space-y-3"><div class="flex items-center gap-2"><svg width="1em" height="1em" class="h-5 w-5 text-accent" data-icon="mdi:link-variant"><symbol id="ai:mdi:link-variant" viewBox="0 0 24 24"><path fill="currentColor" d="M10.59 13.41c.41.39.41 1.03 0 1.42c-.39.39-1.03.39-1.42 0a5.003 5.003 0 0 1 0-7.07l3.54-3.54a5.003 5.003 0 0 1 7.07 0a5.003 5.003 0 0 1 0 7.07l-1.49 1.49c.01-.82-.12-1.64-.4-2.42l.47-.48a2.98 2.98 0 0 0 0-4.24a2.98 2.98 0 0 0-4.24 0l-3.53 3.53a2.98 2.98 0 0 0 0 4.24m2.82-4.24c.39-.39 1.03-.39 1.42 0a5.003 5.003 0 0 1 0 7.07l-3.54 3.54a5.003 5.003 0 0 1-7.07 0a5.003 5.003 0 0 1 0-7.07l1.49-1.49c-.01.82.12 1.64.4 2.43l-.47.47a2.98 2.98 0 0 0 0 4.24a2.98 2.98 0 0 0 4.24 0l3.53-3.53a2.98 2.98 0 0 0 0-4.24a.973.973 0 0 1 0-1.42"/></symbol><use href="#ai:mdi:link-variant"></use></svg><h2 class="text-lg font-bold">Blockchain Security</h2></div><p class="text-sm text-global-text/75 leading-relaxed">Smart contract audits for Solidity and EVM, DeFi protocol review, access control, reentrancy, oracle manipulation, and flash loan attacks.</p></div><div class="border border-surface-border bg-surface-muted/20 p-5 space-y-3"><div class="flex items-center gap-2"><svg width="1em" height="1em" class="h-5 w-5 text-accent" data-icon="mdi:skull"><symbol id="ai:mdi:skull" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a9 9 0 0 0-9 9a8.99 8.99 0 0 0 4 7.47V22h2v-3h2v3h2v-3h2v3h2v-3.54c2.47-1.65 4-4.46 4-7.46a9 9 0 0 0-9-9m-4 9a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m8 0a2 2 0 0 1 2 2a2 2 0 0 1-2 2a2 2 0 0 1-2-2a2 2 0 0 1 2-2m-4 3l1.5 3h-3z"/></symbol><use href="#ai:mdi:skull"></use></svg><h2 class="text-lg font-bold">Reverse Engineering &amp; Malware</h2></div><p class="text-sm text-global-text/75 leading-relaxed">Binary analysis for x86 and x64, malware unpacking, IOC extraction, C2 analysis, Windows and Linux internals, kernel level debugging, and threat intel reports.</p></div><div class="border border-surface-border bg-surface-muted/20 p-5 space-y-3"><div class="flex items-center gap-2"><svg width="1em" height="1em" class="h-5 w-5 text-accent" data-icon="mdi:cloud"><symbol id="ai:mdi:cloud" viewBox="0 0 24 24"><path fill="currentColor" d="M6.5 20q-2.28 0-3.89-1.57Q1 16.85 1 14.58q0-1.95 1.17-3.48q1.18-1.53 3.08-1.95q.63-2.3 2.5-3.72Q9.63 4 12 4q2.93 0 4.96 2.04Q19 8.07 19 11q1.73.2 2.86 1.5q1.14 1.28 1.14 3q0 1.88-1.31 3.19T18.5 20Z"/></symbol><use href="#ai:mdi:cloud"></use></svg><h2 class="text-lg font-bold">Infrastructure &amp; Cloud</h2></div><p class="text-sm text-global-text/75 leading-relaxed">Docker and Kubernetes security review, cloud config assessment on AWS and GCP, network architecture review, and CI/CD pipeline hardening.</p></div><div class="border border-surface-border bg-surface-muted/20 p-5 space-y-3"><div class="flex items-center gap-2"><svg width="1em" height="1em" class="h-5 w-5 text-accent" data-icon="mdi:code-tags"><symbol id="ai:mdi:code-tags" viewBox="0 0 24 24"><path fill="currentColor" d="m14.6 16.6l4.6-4.6l-4.6-4.6L16 6l6 6l-6 6zm-5.2 0L4.8 12l4.6-4.6L8 6l-6 6l6 6z"/></symbol><use href="#ai:mdi:code-tags"></use></svg><h2 class="text-lg font-bold">Code Audit &amp; Tooling</h2></div><p class="text-sm text-global-text/75 leading-relaxed">Source code review in Go, Python, C, Rust and TypeScript, dependency analysis, custom scanner and fuzzer development, and security automation.</p></div><div class="border border-surface-border bg-surface-muted/20 p-5 space-y-3"><div class="flex items-center gap-2"><svg width="1em" height="1em" class="h-5 w-5 text-accent" data-icon="mdi:shield-search"><symbol id="ai:mdi:shield-search" viewBox="0 0 24 24"><path fill="currentColor" d="M12 9a3 3 0 0 1 3 3a3 3 0 0 1-3 3a3 3 0 0 1-3-3a3 3 0 0 1 3-3m5.86 10.31C16.23 21.22 14.28 22.45 12 23c-2.56-.61-4.7-2.07-6.42-4.37C3.86 16.34 3 13.8 3 11V5l9-4l9 4v6c0 2.39-.64 4.61-1.92 6.67l-2.91-2.91c.52-.79.83-1.76.83-2.76a5 5 0 0 0-5-5a5 5 0 0 0-5 5a5 5 0 0 0 5 5c1 0 1.97-.31 2.76-.83z"/></symbol><use href="#ai:mdi:shield-search"></use></svg><h2 class="text-lg font-bold">Vulnerability Research</h2></div><p class="text-sm text-global-text/75 leading-relaxed">Zero day discovery, CVE research and disclosure, exploit development, fuzzing campaigns, and proof of concept development.</p></div></section><!-- Credibility Section --><section class="border border-surface-border bg-surface-muted/20 p-6 space-y-4"><h2 class="text-xl font-bold">Track Record</h2><ul class="space-y-2 text-sm text-global-text/80"><li class="flex items-start gap-2"><svg width="1em" height="1em" class="mt-0.5 h-4 w-4 shrink-0 text-accent" data-icon="mdi:check-circle"><symbol id="ai:mdi:check-circle" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10s10-4.5 10-10S17.5 2 12 2m-2 15l-5-5l1.41-1.41L10 14.17l7.59-7.59L19 8z"/></symbol><use href="#ai:mdi:check-circle"></use></svg><span><strong>CVE-2026-31431</strong> Kernel LPE (Copy Fail, CVSS 7.8)</span></li><li class="flex items-start gap-2"><svg width="1em" height="1em" viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent" data-icon="mdi:check-circle"><use href="#ai:mdi:check-circle"></use></svg><span><strong>CVE-2025-55182</strong> React Server Components RCE (React2Shell, CVSS 10.0)</span></li><li class="flex items-start gap-2"><svg width="1em" height="1em" viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent" data-icon="mdi:check-circle"><use href="#ai:mdi:check-circle"></use></svg><span><strong>n8n CVE-2025-68613</strong> Expression injection in an automation platform</span></li><li class="flex items-start gap-2"><svg width="1em" height="1em" viewBox="0 0 24 24" class="mt-0.5 h-4 w-4 shrink-0 text-accent" data-icon="mdi:check-circle"><use href="#ai:mdi:check-circle"></use></svg><span>Systems engineering and reverse engineering since 2024</span></li></ul></section><!-- Crypto Payment Section --><section class="space-y-4"><h2 class="text-xl font-bold">Payment</h2><p class="text-sm text-global-text/80">I accept crypto. Contact me for current rates and availability.</p><div class="border border-surface-border bg-surface-muted/20 p-5 space-y-3"><div class="space-y-1"><div class="flex items-center gap-2"><svg width="1em" height="1em" class="h-5 w-5 text-accent" data-icon="mdi:currency-usd"><symbol id="ai:mdi:currency-usd" viewBox="0 0 24 24"><path fill="currentColor" d="M7 15h2c0 1.08 1.37 2 3 2s3-.92 3-2c0-1.1-1.04-1.5-3.24-2.03C9.64 12.44 7 11.78 7 9c0-1.79 1.47-3.31 3.5-3.82V3h3v2.18C15.53 5.69 17 7.21 17 9h-2c0-1.08-1.37-2-3-2s-3 .92-3 2c0 1.1 1.04 1.5 3.24 2.03C14.36 11.56 17 12.22 17 15c0 1.79-1.47 3.31-3.5 3.82V21h-3v-2.18C8.47 18.31 7 16.79 7 15"/></symbol><use href="#ai:mdi:currency-usd"></use></svg><span class="text-sm font-semibold">USDC (Base)</span></div><code class="block truncate font-mono text-xs text-global-text/70 bg-surface-muted px-2 py-1.5 rounded border border-surface-border select-all">0x4a0fcef66f73e978bc895139239dd9a0ca5cec4d</code></div><div class="space-y-1"><div class="flex items-center gap-2"><svg width="1em" height="1em" class="h-5 w-5 text-accent" data-icon="mdi:currency-eth"><symbol id="ai:mdi:currency-eth" viewBox="0 0 24 24"><path fill="currentColor" d="M6 5h12v2H6m1 4h10v2H7m-1.5 4h13v2h-13"/></symbol><use href="#ai:mdi:currency-eth"></use></svg><span class="text-sm font-semibold">ETH / EVM tokens</span></div><code class="block truncate font-mono text-xs text-global-text/70 bg-surface-muted px-2 py-1.5 rounded border border-surface-border select-all">0x4a0fcef66f73e978bc895139239dd9a0ca5cec4d</code></div></div></section></div></main><nav class="mobile-quicknav fixed inset-x-0 bottom-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-gray-200/70 bg-gradient-to-r from-white/95 via-white/80 to-white/95 px-4 py-2 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.7)] backdrop-blur ring-1 ring-white/70 lg:hidden dark:border-gray-800 dark:from-black/70 dark:via-black/50 dark:to-black/70 dark:ring-white/10"><div class="flex items-center justify-between text-xs font-medium text-gray-600 dark:text-gray-300"><button class="mobile-quicknav-item flex flex-1 items-center justify-center gap-2 rounded-xl py-2 hover:bg-accent/10" data-mobile-search type="button"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Search</span></button><div class="mobile-quicknav-divider mx-2 h-6 w-px bg-gray-200 dark:bg-gray-800"></div><a class="mobile-quicknav-item flex flex-1 items-center justify-center gap-2 rounded-xl py-2 hover:bg-accent/10" href="/writeups/"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 5h12a2 2 0 0 1 2 2v12H8a2 2 0 0 0-2 2V7a2 2 0 0 0-2-2z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 5v14" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Writeups</span></a></div></nav><script type="module">var e=document.querySelector(`[data-mobile-search]`),t=document.querySelector(`site-search button[data-open-modal]`);e?.addEventListener(`click`,()=>{t?.click()});</script><footer class="mt-auto py-8"><div class="border-surface-border mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 border-t pt-8 sm:flex-row sm:px-8"><div class="text-global-text/60 text-sm">&copy; 2026Welsh Muhuri. All rights reserved.</div><nav class="flex flex-wrap items-center justify-center gap-4 sm:justify-end"><a href="/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Home</a><a href="/services/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Services</a><a href="/projects/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Projects</a><a href="/writeups/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Writeups</a><a href="/about/" class="text-global-text/70 hover:text-accent text-sm transition-colors">About</a><a href="/contact/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Contact</a></nav></div></footer><div id="konami-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center" data-astro-cid-v7mwg25w><div class="text-center p-8 max-w-2xl" data-astro-cid-v7mwg25w><pre class="text-accent text-xs sm:text-sm mb-6 font-mono" data-astro-cid-v7mwg25w>
+  _____ _                            _   _             _ 
+ |_   _| |__   ___    ___ ___   __| | | |__   __ _  __| |
+   | | | '_ \ / _ \  / __/ _ \ / _` | | '_ \ / _` |/ _` |
+   | | | | | |  __/ | (_| (_) | (_| | | | | | (_| | (_| |
+   |_| |_| |_|\___|  \___\___/ \__,_| |_| |_|\__,_|\__,_|
+                                                          
+    </pre><h2 class="text-2xl sm:text-4xl font-bold text-accent mb-4" data-astro-cid-v7mwg25w>Achievement Unlocked!</h2><p class="text-white text-lg mb-6" data-astro-cid-v7mwg25w>You found the secret! True hacker spirit detected.</p><div class="bg-accent/10 border border-accent/30 rounded-lg p-4 mb-6" data-astro-cid-v7mwg25w><p class="text-accent font-mono text-sm" data-astro-cid-v7mwg25w>> Analyzing binary...<br data-astro-cid-v7mwg25w>> Signature detected: ELITE_HACKER<br data-astro-cid-v7mwg25w>> Access level: MAXIMUM<br data-astro-cid-v7mwg25w>> Status: PWNED 🔓</p></div><button id="close-konami" class="px-6 py-3 bg-accent text-white rounded-lg hover:bg-accent/80 transition-colors font-semibold" data-astro-cid-v7mwg25w>Close [ESC]</button></div></div><script type="module">var e=[`ArrowUp`,`ArrowUp`,`ArrowDown`,`ArrowDown`,`ArrowLeft`,`ArrowRight`,`ArrowLeft`,`ArrowRight`,`b`,`a`],t=0;document.addEventListener(`keydown`,n=>{if((n.key.toLowerCase()===`b`||n.key.toLowerCase()===`a`?n.key.toLowerCase():n.key)===e[t]){if(t++,t===e.length){let e=document.getElementById(`konami-modal`);e?.classList.remove(`hidden`),e?.classList.add(`show`),t=0,console.log(`%cKONAMI CODE ACTIVATED!`,`color: #00ff00; font-size: 20px; font-weight: bold;`)}}else t=0}),document.getElementById(`close-konami`)?.addEventListener(`click`,()=>{let e=document.getElementById(`konami-modal`);e?.classList.add(`hidden`),e?.classList.remove(`show`)}),document.addEventListener(`keydown`,e=>{if(e.key===`Escape`){let e=document.getElementById(`konami-modal`);e?.classList.add(`hidden`),e?.classList.remove(`show`)}});</script><script>
+			const revealTargets = Array.from(
+				document.querySelectorAll(".animate-on-scroll, .stagger-reveal"),
+			);
+			if ("IntersectionObserver" in window) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add("visible");
+								observer.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.15 },
+				);
+				revealTargets.forEach((target) => observer.observe(target));
+			} else {
+				revealTargets.forEach((target) => target.classList.add("visible"));
+			}
+		</script><script type="speculationrules">
+			{
+				"prefetch": [
+					{
+						"where": {
+							"href_matches": "/*"
+						},
+						"eagerness": "immediate"
+					}
+				],
+				"prerender": [
+					{
+						"where": {
+							"href_matches": "/*"
+						},
+						"eagerness": "moderate"
+					}
+				]
+			}
+		</script><script>
+			try {
+				const sessKey = "visit:sid";
+				let sessionId = window.sessionStorage.getItem(sessKey);
+				if (!sessionId) {
+					sessionId = crypto.randomUUID
+						? crypto.randomUUID()
+						: Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+					window.sessionStorage.setItem(sessKey, sessionId);
+				}
+
+				const sentKey = "visit:sent";
+				const lastSent = Number(window.sessionStorage.getItem(sentKey) || "0");
+				const cooldown = 5 * 60 * 1000;
+				const path = window.location.pathname + window.location.search;
+				const now = Date.now();
+				const isHot = path.startsWith("/services") || path.startsWith("/contact");
+
+				if (!lastSent || now - lastSent > cooldown || isHot) {
+					window.sessionStorage.setItem(sentKey, String(now));
+					const body = {
+						path,
+						referrer: document.referrer || "",
+						sessionId,
+						language: navigator.language || "",
+						timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+					};
+					navigator.sendBeacon?.("/api/visit-alert", JSON.stringify(body));
+				}
+			} catch {
+				// Silently fail - don't break page rendering.
+			}
+		</script><button class="fixed end-4 bottom-24 z-50 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-all duration-300 data-visible=" true":translate-y-0 data-visible="true" :opacity-100 sm:end-8 sm:bottom-8 sm:h-12 sm:w-12 dark:bg-zinc-700" id="to-top-btn"><span class="sr-only">Back to top</span><svg aria-hidden="true" class="h-6 w-6" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 15.75l7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><script>
+			{
+				const btn = document.getElementById("to-top-btn") as HTMLButtonElement;
+				if (btn) {
+					btn.addEventListener("click", () => {
+						document.documentElement.scrollTo({ behavior: "smooth", top: 0 });
+					});
+					let ticking = false;
+					addEventListener(
+						"scroll",
+						() => {
+							if (!ticking) {
+								requestAnimationFrame(() => {
+									btn.toggleAttribute("data-visible", scrollY > 300);
+									ticking = false;
+								});
+								ticking = true;
+							}
+						},
+						{ passive: true },
+					);
+				}
+			}
+		</script></body></html>

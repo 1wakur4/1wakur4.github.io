@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 600" width="1120" height="600" font-family="'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace">
+  <rect width="1120" height="600" fill="#161a1f"/>
+  <rect x="1" y="1" width="1118" height="598" rx="10" fill="none" stroke="#2c333d"/>
+
+  <text x="40" y="48" fill="#ebaa2d" font-size="19" font-weight="700">Anatomy of a symbol</text>
+  <text x="40" y="74" fill="#8b95a5" font-size="14">every entry in .symtab and .dynsym is one of these &#183; 24 bytes, same layout every time</text>
+
+  <!-- struct table -->
+  <g>
+    <rect x="40" y="104" width="640" height="252" rx="8" fill="#1f242b" stroke="#3a424e"/>
+    <text x="56" y="130" fill="#f2f4f7" font-size="15" font-weight="700">Elf64_Sym</text>
+
+    <!-- rows -->
+    <g font-size="14">
+      <rect x="56" y="144" width="608" height="34" fill="#242b33"/>
+      <text x="68" y="166" fill="#5ec9f0">uint32_t</text>
+      <text x="230" y="166" fill="#f2f4f7">st_name</text>
+      <text x="372" y="166" fill="#8b95a5" font-size="12.5">// offset into a string table</text>
+      <text x="652" y="166" fill="#ebaa2d" text-anchor="end">0</text>
+
+      <rect x="56" y="178" width="608" height="34" fill="#1a1f25"/>
+      <text x="68" y="200" fill="#5ec9f0">unsigned char</text>
+      <text x="230" y="200" fill="#f2f4f7">st_info</text>
+      <text x="372" y="200" fill="#8b95a5" font-size="12.5">// binding &lt;&lt; 4 | type</text>
+      <text x="652" y="200" fill="#ebaa2d" text-anchor="end">4</text>
+
+      <rect x="56" y="212" width="608" height="34" fill="#242b33"/>
+      <text x="68" y="234" fill="#5ec9f0">unsigned char</text>
+      <text x="230" y="234" fill="#f2f4f7">st_other</text>
+      <text x="372" y="234" fill="#8b95a5" font-size="12.5">// visibility</text>
+      <text x="652" y="234" fill="#ebaa2d" text-anchor="end">5</text>
+
+      <rect x="56" y="246" width="608" height="34" fill="#1a1f25"/>
+      <text x="68" y="268" fill="#5ec9f0">uint16_t</text>
+      <text x="230" y="268" fill="#f2f4f7">st_shndx</text>
+      <text x="372" y="268" fill="#8b95a5" font-size="12.5">// section idx, or SHN_UNDEF</text>
+      <text x="652" y="268" fill="#ebaa2d" text-anchor="end">6</text>
+
+      <rect x="56" y="280" width="608" height="34" fill="#242b33"/>
+      <text x="68" y="302" fill="#5ec9f0">uint64_t</text>
+      <text x="230" y="302" fill="#f2f4f7">st_value</text>
+      <text x="372" y="302" fill="#8b95a5" font-size="12.5">// the address</text>
+      <text x="652" y="302" fill="#ebaa2d" text-anchor="end">8</text>
+
+      <rect x="56" y="314" width="608" height="34" fill="#1a1f25"/>
+      <text x="68" y="336" fill="#5ec9f0">uint64_t</text>
+      <text x="230" y="336" fill="#f2f4f7">st_size</text>
+      <text x="372" y="336" fill="#8b95a5" font-size="12.5">// span in bytes</text>
+      <text x="652" y="336" fill="#ebaa2d" text-anchor="end">16</text>
+    </g>
+
+    <text x="640" y="366" fill="#6f7a88" font-size="11.5" text-anchor="end">byte offset</text>
+  </g>
+
+  <!-- two tables + string tables -->
+  <g font-size="13">
+    <rect x="716" y="104" width="172" height="118" rx="8" fill="#1f242b" stroke="#3a424e"/>
+    <text x="730" y="128" fill="#ebaa2d" font-weight="700">.symtab</text>
+    <text x="730" y="150" fill="#8b95a5">full table</text>
+    <text x="730" y="170" fill="#8b95a5">debuggers, nm</text>
+    <text x="730" y="196" fill="#e5695f">stripped from release</text>
+
+    <rect x="716" y="238" width="172" height="118" rx="8" fill="#1f242b" stroke="#3a424e"/>
+    <text x="730" y="262" fill="#ebaa2d" font-weight="700">.dynsym</text>
+    <text x="730" y="284" fill="#8b95a5">exported only</text>
+    <text x="730" y="304" fill="#8b95a5">needed by ld.so</text>
+    <text x="730" y="330" fill="#6cc48d">never stripped</text>
+  </g>
+
+  <!-- arrows to string tables -->
+  <path d="M888 163 L944 163" stroke="#ebaa2d" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <path d="M888 297 L944 297" stroke="#ebaa2d" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+
+  <rect x="948" y="140" width="132" height="46" rx="7" fill="#242b33" stroke="#3a424e"/>
+  <text x="1014" y="168" fill="#f2f4f7" text-anchor="middle" font-weight="700">.strtab</text>
+
+  <rect x="948" y="274" width="132" height="46" rx="7" fill="#242b33" stroke="#3a424e"/>
+  <text x="1014" y="302" fill="#f2f4f7" text-anchor="middle" font-weight="700">.dynstr</text>
+
+  <text x="1014" y="212" fill="#8b95a5" font-size="11" text-anchor="middle">sh_link</text>
+  <text x="1014" y="346" fill="#8b95a5" font-size="11" text-anchor="middle">sh_link</text>
+
+  <!-- resolution chain -->
+  <rect x="40" y="392" width="1040" height="168" rx="8" fill="#1f242b" stroke="#3a424e"/>
+  <text x="60" y="422" fill="#ebaa2d" font-size="15" font-weight="700">resolving a name, step by step</text>
+
+  <g font-size="13.5">
+    <rect x="60" y="444" width="176" height="88" rx="7" fill="#242b33" stroke="#3a424e"/>
+    <text x="76" y="470" fill="#5ec9f0">entry[i]</text>
+    <text x="76" y="492" fill="#f2f4f7">st_name = 0x2a</text>
+    <text x="76" y="514" fill="#8b95a5">st_value</text>
+    <text x="76" y="532" fill="#8b95a5">0x401234</text>
+
+    <path d="M244 488 L296 488" stroke="#5ec9f0" stroke-width="1.5" fill="none" marker-end="url(#b)"/>
+    <text x="270" y="478" fill="#8b95a5" font-size="11" text-anchor="middle">+0x2a</text>
+
+    <rect x="300" y="444" width="200" height="88" rx="7" fill="#242b33" stroke="#3a424e"/>
+    <text x="316" y="470" fill="#5ec9f0">.dynstr + 0x2a</text>
+    <text x="316" y="500" fill="#6cc48d">main\0</text>
+    <text x="316" y="522" fill="#6cc48d">printf\0</text>
+
+    <path d="M508 488 L560 488" stroke="#ebaa2d" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+
+    <rect x="564" y="444" width="230" height="88" rx="7" fill="#242b33" stroke="#3a424e"/>
+    <text x="580" y="470" fill="#f2f4f7">scan to the next NUL</text>
+    <text x="580" y="496" fill="#6cc48d" font-weight="700">"main"</text>
+    <text x="580" y="518" fill="#8b95a5">that is the function name</text>
+
+    <path d="M802 488 L854 488" stroke="#ebaa2d" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+
+    <rect x="858" y="444" width="202" height="88" rx="7" fill="#2a2419" stroke="#5c4a20"/>
+    <text x="874" y="470" fill="#ebaa2d">main</text>
+    <text x="874" y="492" fill="#f2f4f7">at 0x401234</text>
+    <text x="874" y="516" fill="#8b95a5">label the call site</text>
+  </g>
+
+  <defs>
+    <marker id="a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 z" fill="#ebaa2d"/>
+    </marker>
+    <marker id="b" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0 0 L7 3.5 L0 7 z" fill="#5ec9f0"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,310 @@
+<!DOCTYPE html><html class="scroll-smooth" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"><meta content="light dark" name="color-scheme"><title>Ghidra Reverse Engineering Cheat Sheet (Practitioner) • l4in · Welsh Muhuri</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link href="/favicon.ico" sizes="any" rel="icon"><link href="/favicon-16x16.png" sizes="16x16" type="image/png" rel="icon"><link href="/favicon-32x32.png" sizes="32x32" type="image/png" rel="icon"><link href="/icons/apple-touch-icon.png" sizes="180x180" rel="apple-touch-icon"><meta content="#1f242b" name="theme-color"><link href="/manifest.webmanifest" rel="manifest"><link href="https://1wakur4.github.io/notes/ghidra-cheatsheet/" rel="canonical"><meta content="Ghidra Reverse Engineering Cheat Sheet (Practitioner) • l4in · Welsh Muhuri" name="title"><meta content="Deep workflow guide: file-type detection, loader choices, language specs, and triage patterns." name="description"><meta content="Welsh Muhuri" name="author"><meta content="website" property="og:type"><meta content="Ghidra Reverse Engineering Cheat Sheet (Practitioner)" property="og:title"><meta content="Deep workflow guide: file-type detection, loader choices, language specs, and triage patterns." property="og:description"><meta content="https://1wakur4.github.io/notes/ghidra-cheatsheet/" property="og:url"><meta content="l4in · Welsh Muhuri" property="og:site_name"><meta content="en_US" property="og:locale"><meta content="https://1wakur4.github.io/og-default.png" property="og:image"><meta content="1200" property="og:image:width"><meta content="630" property="og:image:height"><meta content="summary_large_image" property="twitter:card"><meta content="https://1wakur4.github.io/notes/ghidra-cheatsheet/" property="twitter:url"><meta content="Ghidra Reverse Engineering Cheat Sheet (Practitioner)" property="twitter:title"><meta content="Deep workflow guide: file-type detection, loader choices, language specs, and triage patterns." property="twitter:description"><meta content="https://1wakur4.github.io/og-default.png" property="twitter:image"><link href="/sitemap-index.xml" rel="sitemap"><link href="/rss.xml" title="Blog" rel="alternate" type="application/rss+xml"><meta content="Astro v7.0.3" name="generator"><script type="application/ld+json">
+	{JSON.stringify(jsonLd)}
+</script><link rel="stylesheet" href="/_astro/Base.gQ3iA6h2.css"></head><body class="bg-global-bg text-global-text mx-auto flex min-h-screen max-w-4xl flex-col px-3 pb-16 font-sans text-base font-normal antialiased sm:px-8 sm:pb-0"><script>
+	const lightModePref = window.matchMedia("(prefers-color-scheme: light)");
+
+	function getUserPref() {
+		const storedTheme = typeof localStorage !== "undefined" && localStorage.getItem("theme");
+		return storedTheme || (lightModePref.matches ? "light" : "dark");
+	}
+
+	function setTheme(newTheme) {
+		if (newTheme !== "light" && newTheme !== "dark") {
+			return console.warn(
+				`Invalid theme value '${newTheme}' received. Expected 'light' or 'dark'.`,
+			);
+		}
+
+		const root = document.documentElement;
+
+		// root already set to newTheme, exit early
+		if (newTheme === root.getAttribute("data-theme")) {
+			return;
+		}
+
+		root.setAttribute("data-theme", newTheme);
+
+		if (typeof localStorage !== "undefined") {
+			localStorage.setItem("theme", newTheme);
+		}
+	}
+
+	// initial setup
+	setTheme(getUserPref());
+
+	// View Transitions hook to restore theme
+	document.addEventListener("astro:after-swap", () => setTheme(getUserPref()));
+
+	// listen for theme-change custom event, fired in src/components/ThemeToggle.astro
+	document.addEventListener("theme-change", (e) => {
+		setTheme(e.detail.theme);
+	});
+
+	// listen for prefers-color-scheme change.
+	lightModePref.addEventListener("change", (e) => setTheme(e.matches ? "light" : "dark"));
+</script><script>
+console.log(`
+ ██████╗ ██╗  ██╗     ██╗    ██╗███████╗██╗     ███████╗██╗  ██╗
+██╔═████╗╚██╗██╔╝     ██║    ██║██╔════╝██║     ██╔════╝██║  ██║
+██║██╔██║ ╚███╔╝█████╗██║ █╗ ██║█████╗  ██║     ███████╗███████║
+████╔╝██║ ██╔██╗╚════╝██║███╗██║██╔══╝  ██║     ╚════██║██╔══██║
+╚██████╔╝██╔╝ ██╗     ╚███╔███╔╝███████╗███████╗███████║██║  ██║
+ ╚═════╝ ╚═╝  ╚═╝      ╚══╝╚══╝ ╚══════╝╚══════╝╚══════╝╚═╝  ╚═╝
+
+Low-level Programmer (C/Assembly)
+Interested in collaboration? Check out the About page!
+Tools: Ghidra | IDA Pro | x64dbg | Radare2
+Specialties: Binary Analysis | Malware Research | CTF Writeups
+
+Tip: Press F12 to explore the code behind this site!
+Easter egg: Try the Konami code... ↑↑↓↓←→←→BA
+`);
+
+console.log('%cWelcome to the lab, systems engineer.', 'color: #ff6b6b; font-size: 16px; font-weight: bold;');
+
+if (!localStorage.getItem('visitor:name')) {
+  console.log('%cWho are you? Run: identify("your name")', 'color: #888; font-size: 12px;');
+}
+
+window.identify = (name) => {
+  if (typeof name === 'string' && name.trim()) {
+    localStorage.setItem('visitor:name', name.trim().slice(0, 60));
+    console.log(`%cIdentity saved: ${name.trim()}`, 'color: #4ade80; font-size: 13px;');
+  }
+};
+</script><a class="sr-only focus:not-sr-only focus:fixed focus:start-1 focus:top-1.5" href="#main">skip to content</a><header class="site-header group sticky top-0 z-50 border-b border-surface-border bg-global-bg/95 backdrop-blur-md" id="main-header"><div class="w-full px-4 sm:px-12"><div class="flex h-16 items-center justify-between text-sm font-medium"><!-- Logo --><a href="/" class="flex items-center gap-2 sm:gap-3"><div class="w-7 h-7 sm:w-8 sm:h-8 rounded-sm overflow-hidden"><img src="/logo.png" alt="Logo" class="w-full h-full object-cover"></div><span class="font-bold text-global-text tracking-tight">Welsh</span></a><!-- Desktop Navigation --><nav aria-label="Main menu" class="hidden lg:flex items-center gap-8"><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/">Home</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/services/">Services</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/projects/">Projects</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/writeups/">Writeups</a><a aria-current="false" class="relative py-1 transition-all text-global-text/70 hover:text-global-text" href="/about/">About</a></nav><!-- Right: Actions --><div class="flex items-center gap-2 sm:gap-4"><site-search class="ms-auto" id="search"><button class="hover:text-accent flex h-9 w-9 cursor-pointer items-center justify-center rounded-md" aria-keyshortcuts="Control+K Meta+K" data-open-modal disabled><svg aria-hidden="true" class="h-7 w-7" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" stroke="none"></path><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6"></path></svg><span class="sr-only">Open Search</span></button><dialog aria-label="search" class="bg-global-bg h-full max-h-full w-full max-w-full border border-zinc-400 shadow-sm backdrop:backdrop-blur-sm open:flex sm:mx-auto sm:mt-16 sm:mb-auto sm:h-max sm:max-h-[calc(100%-8rem)] sm:min-h-[15rem] sm:w-5/6 sm:max-w-[48rem] sm:rounded-md"><div class="dialog-frame flex grow flex-col gap-4 p-6 pt-12 sm:pt-6"><button class="ms-auto cursor-pointer rounded-md bg-zinc-200 p-2 font-semibold dark:bg-zinc-700" data-close-modal>Close</button><div class="search-container"><div id="cactus__search"></div></div></div></dialog></site-search><script type="module" src="/_astro/Search.astro_astro_type_script_index_0_lang.B55qYRUo.js"></script><theme-toggle class="ms-2 sm:ms-4"><button class="hover:text-accent relative h-9 w-9 cursor-pointer rounded-md p-2" type="button"><span class="sr-only">Dark Theme</span><svg aria-hidden="true" class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-100 opacity-100 transition-all dark:scale-0 dark:opacity-0" fill="none" focusable="false" id="sun-svg" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 18C15.3137 18 18 15.3137 18 12C18 8.68629 15.3137 6 12 6C8.68629 6 6 8.68629 6 12C6 15.3137 8.68629 18 12 18Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 12L23 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 2V1" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M12 23V22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 20L19 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M20 4L19 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 20L5 19" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 4L5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path><path d="M1 12L2 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"></path></svg><svg aria-hidden="true" class="absolute start-1/2 top-1/2 h-7 w-7 -translate-x-1/2 -translate-y-1/2 scale-0 opacity-0 transition-all dark:scale-100 dark:opacity-100" fill="none" focusable="false" id="moon-svg" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M0 0h24v24H0z" fill="none" stroke="none"></path><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"></path><path d="M17 4a2 2 0 0 0 2 2a2 2 0 0 0 -2 2a2 2 0 0 0 -2 -2a2 2 0 0 0 2 -2"></path><path d="M19 11h2m-1 -1v2"></path></svg></button></theme-toggle><script type="module">function e(){return document.documentElement.getAttribute(`data-theme`)===`dark`}var t=class extends HTMLElement{constructor(){super();let t=this.querySelector(`button`);t?(t.setAttribute(`role`,`switch`),t.setAttribute(`aria-checked`,String(e())),t.addEventListener(`click`,()=>{let n=new CustomEvent(`theme-change`,{detail:{theme:e()?`light`:`dark`}});document.dispatchEvent(n),t.setAttribute(`aria-checked`,String(e()))})):console.warn(`Theme Toggle: No button found`)}};customElements.define(`theme-toggle`,t);</script><!-- Mobile hamburger --><button id="mobile-menu-btn" class="lg:hidden flex items-center justify-center w-9 h-9 rounded-md text-global-text/70 hover:text-global-text hover:bg-surface-muted transition-colors" aria-label="Toggle menu" type="button"><svg id="menu-icon-open" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path></svg><svg id="menu-icon-close" class="h-5 w-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg></button></div></div></div><!-- Mobile Menu Panel --><div id="mobile-menu-panel" class="lg:hidden fixed inset-x-0 top-16 z-50 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-surface-border bg-global-bg/98 backdrop-blur-lg hidden"><nav class="flex flex-col px-4 py-4 space-y-1"><a href="/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Home</a><a href="/services/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Services</a><a href="/projects/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Projects</a><a href="/writeups/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Writeups</a><a href="/about/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">About</a><a href="/contact/" class="px-4 py-3 rounded-lg text-base font-medium transition-colors text-global-text/80 hover:bg-surface-muted hover:text-global-text">Contact</a></nav></div></header><script type="module">var e=document.getElementById(`mobile-menu-btn`),t=document.getElementById(`mobile-menu-panel`),n=document.getElementById(`menu-icon-open`),r=document.getElementById(`menu-icon-close`);e?.addEventListener(`click`,()=>{t?.classList.toggle(`hidden`),n?.classList.toggle(`hidden`),r?.classList.toggle(`hidden`)}),t?.querySelectorAll(`a`).forEach(e=>{e.addEventListener(`click`,()=>{t.classList.add(`hidden`),n?.classList.remove(`hidden`),r?.classList.add(`hidden`)})});</script><main id="main" class="pt-5 sm:pt-8"><div class="mb-5"><a href="/" class="inline-flex items-center gap-2 rounded-md border border-surface-border bg-global-bg px-3 py-1.5 text-sm font-medium text-global-text/80 transition hover:text-accent"><span aria-hidden="true">←</span>Back to Home</a></div><article class="max-w-3xl space-y-6" data-pagefind-body><header class="space-y-2"><h1 class="text-3xl font-bold">Ghidra Reverse Engineering Cheat Sheet (Practitioner)</h1><p class="text-global-text/70 text-lg">Deep workflow guide: file-type detection, loader choices, language specs, and triage patterns.</p><div class="text-global-text/50 flex items-center gap-4 text-sm"><time datetime="2026-01-31T00:00:00.000Z">Jan 31, 2026</time><ul class="flex flex-wrap gap-2"><li><a href="/tags/tooling/" class="text-accent hover:underline">#tooling</a></li><li><a href="/tags/reverse-engineering/" class="text-accent hover:underline">#reverse-engineering</a></li></ul></div></header><div class="prose prose-sm sm:prose-base prose-invert max-w-none"><p><span style="color:#0ea5e9;font-weight:700;">Scope:</span> Practical, end-to-end workflows for real-world binaries (PE/ELF/Mach-O/DEX/raw blobs). Includes loader decisions, processor language choices, and triage patterns.</p>
+<h2 id="1-preflight-identify-file-type-and-context"><a class="not-prose" href="#1-preflight-identify-file-type-and-context">1) Preflight: Identify File Type and Context</a></h2>
+<h3 id="quick-triage-before-ghidra"><a class="not-prose" href="#quick-triage-before-ghidra">Quick triage (before Ghidra)</a></h3>
+<div class="expressive-code"><link rel="stylesheet" href="/_astro/ec.1vju4.css"><script type="module" src="/_astro/ec.0vx5m.js"></script><figure class="frame is-terminal"><figcaption class="header"><span class="title"></span><span class="sr-only">Terminal window</span></figcaption><pre data-language="bash"><code><div class="ec-line"><div class="code"><span style="--0:#50FA7B;--1:#6F42C1">file</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#F1FA8C;--1:#032F62">sample.bin</span></div></div><div class="ec-line"><div class="code"><span style="--0:#50FA7B;--1:#6F42C1">strings</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">-n</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">6</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#F1FA8C;--1:#032F62">sample.bin</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FF79C6;--1:#BF3441">|</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#50FA7B;--1:#6F42C1">head</span></div></div><div class="ec-line"><div class="code"><span style="--0:#50FA7B;--1:#6F42C1">hexdump</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#BD93F9;--1:#005CC5">-C</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#F1FA8C;--1:#032F62">sample.bin</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FF79C6;--1:#BF3441">|</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#50FA7B;--1:#6F42C1">head</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="file sample.binstrings -n 6 sample.bin | headhexdump -C sample.bin | head"><div></div></button></div></figure></div>
+<p><strong>What you look for:</strong></p>
+<ul>
+<li><strong>PE (Windows):</strong> <code>MZ</code> header, “This program cannot be run in DOS mode”.</li>
+<li><strong>ELF (Linux):</strong> <code>ELF</code> header and class (32/64), endianness.</li>
+<li><strong>Mach-O (macOS):</strong> <code>Mach-O</code> magic or <code>fat</code> multi-arch.</li>
+<li><strong>DEX (Android):</strong> <code>dex\n</code> magic, <code>classes.dex</code>.</li>
+<li><strong>Raw blob / firmware:</strong> no recognizable headers, mostly data.</li>
+</ul>
+<p><strong>Packed/obfuscated hints:</strong></p>
+<ul>
+<li>Very high entropy, tiny import table, or almost no strings.</li>
+<li>Sections named oddly or just one section.</li>
+</ul>
+<p><span style="color:#ef4444;font-weight:700;">Red flag:</span> if everything looks like junk, check architecture/endianness first.</p>
+<h2 id="2-loader-selection--image-base-critical"><a class="not-prose" href="#2-loader-selection--image-base-critical">2) Loader Selection &#x26; Image Base (Critical)</a></h2>
+<h3 id="in-ghidra-import"><a class="not-prose" href="#in-ghidra-import">In Ghidra import:</a></h3>
+<ul>
+<li>Confirm the loader auto-detect (PE/ELF/Mach-O/DEX).</li>
+<li><strong>PE:</strong> verify <strong>ImageBase</strong> and section alignment.</li>
+<li><strong>ELF:</strong> validate program headers and endianness.</li>
+<li><strong>Mach-O:</strong> choose the correct slice for your CPU.</li>
+<li><strong>Raw:</strong> manually set base address and select processor language.</li>
+</ul>
+<p><strong>Bad base address = broken xrefs, wrong control flow.</strong></p>
+<h2 id="3-processor-language--compiler-spec-sleigh"><a class="not-prose" href="#3-processor-language--compiler-spec-sleigh">3) Processor Language &#x26; Compiler Spec (SLEIGH)</a></h2>
+<h3 id="choose-correct-language"><a class="not-prose" href="#choose-correct-language">Choose correct language</a></h3>
+<p>Examples (Ghidra language IDs):</p>
+<ul>
+<li><code>x86:LE:32:default</code></li>
+<li><code>x86:LE:64:default</code></li>
+<li><code>ARM:LE:32:v7</code></li>
+<li><code>AARCH64:LE:64:v8A</code></li>
+<li><code>MIPS:BE:32:default</code> / <code>MIPS:LE:32:default</code></li>
+</ul>
+<p><strong>Compiler spec matters</strong> (calling conventions and stack cleanup):</p>
+<ul>
+<li><code>gcc</code>, <code>msvc</code>, <code>clang</code>, etc.</li>
+<li>If decompiler output is weird, try another compiler spec.</li>
+</ul>
+<h2 id="4-workflow-by-file-type"><a class="not-prose" href="#4-workflow-by-file-type">4) Workflow by File Type</a></h2>
+<h3 id="pe-windows"><a class="not-prose" href="#pe-windows">PE (Windows)</a></h3>
+<ol>
+<li>Imports table: API usage and functionality.</li>
+<li>Strings + xrefs: quick IOCs.</li>
+<li>Entry point → init routines.</li>
+<li>Identify crypto / network / persistence calls.</li>
+</ol>
+<h3 id="elf-linux"><a class="not-prose" href="#elf-linux">ELF (Linux)</a></h3>
+<ol>
+<li><code>.dynsym</code> and <code>.rela</code> / <code>.plt</code> / <code>.got</code> for dynamic calls.</li>
+<li>Check <code>.rodata</code> for messages/config.</li>
+<li>Trace from <code>main</code> or <code>_start</code>.</li>
+</ol>
+<h3 id="mach-o-macos"><a class="not-prose" href="#mach-o-macos">Mach-O (macOS)</a></h3>
+<ol>
+<li>Load commands, dylibs, stubs.</li>
+<li>Objective-C sections if present.</li>
+<li>Trace from entrypoint or main symbol.</li>
+</ol>
+<h3 id="dexapk"><a class="not-prose" href="#dexapk">DEX/APK</a></h3>
+<ol>
+<li><code>classes.dex</code> → package → suspicious classes.</li>
+<li>Search strings and permissions.</li>
+<li>Identify C2 URLs, crypto use, dynamic loaders.</li>
+</ol>
+<h3 id="raw--firmware"><a class="not-prose" href="#raw--firmware">Raw / Firmware</a></h3>
+<ol>
+<li>Scan for interrupt vectors or magic patterns.</li>
+<li>Manually define code regions.</li>
+<li>Identify jump tables and reset handlers.</li>
+</ol>
+<h2 id="5-analysis-tuning-auto-analysis"><a class="not-prose" href="#5-analysis-tuning-auto-analysis">5) Analysis Tuning (Auto-Analysis)</a></h2>
+<p>For packed or raw files:</p>
+<ul>
+<li>Disable aggressive analyzers.</li>
+<li>Start manual: <code>D</code> to disassemble, <code>F</code> to create function.</li>
+<li>Re-enable analyzers once code regions are identified.</li>
+</ul>
+<h2 id="6-decompiler-workflow-practitioner"><a class="not-prose" href="#6-decompiler-workflow-practitioner">6) Decompiler Workflow (Practitioner)</a></h2>
+<h3 id="fixing-decompiler-output"><a class="not-prose" href="#fixing-decompiler-output">Fixing decompiler output</a></h3>
+<ul>
+<li>Rename functions and variables early (<code>N</code>).</li>
+<li>Retype variables to correct stack/args.</li>
+<li>Update function signatures.</li>
+<li>Apply structs/enums to reduce noise.</li>
+</ul>
+<h3 id="example-clean-up-a-function"><a class="not-prose" href="#example-clean-up-a-function">Example: clean up a function</a></h3>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="text"><code><div class="ec-line"><div class="code"><span style="--0:#f8f8f2;--1:#24292e">Right-click function → Edit Function Signature</span></div></div><div class="ec-line"><div class="code"><span style="--0:#f8f8f2;--1:#24292e">Right-click variable → Retype Variable</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="Right-click function → Edit Function SignatureRight-click variable → Retype Variable"><div></div></button></div></figure></div>
+<h2 id="7-strings--xrefs-core-triage"><a class="not-prose" href="#7-strings--xrefs-core-triage">7) Strings &#x26; Xrefs (Core Triage)</a></h2>
+<ul>
+<li><code>Window → Defined Strings</code></li>
+<li>Right-click string → <code>Show References</code></li>
+<li>Identify:
+<ul>
+<li>C2 domains</li>
+<li>mutex names</li>
+<li>registry keys</li>
+<li>file paths</li>
+</ul>
+</li>
+</ul>
+<h2 id="8-ghidra-scripting-batch-automation"><a class="not-prose" href="#8-ghidra-scripting-batch-automation">8) Ghidra Scripting (Batch Automation)</a></h2>
+<h3 id="sample-rename-functions-containing-suspicious-strings"><a class="not-prose" href="#sample-rename-functions-containing-suspicious-strings">Sample: Rename functions containing suspicious strings</a></h3>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#96A1C2;--1:#616972"># Ghidra Python (Jython)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">from</span><span style="--0:#F8F8F2;--1:#24292E"> ghidra.program.model.symbol </span><span style="--0:#FF79C6;--1:#BF3441">import</span><span style="--0:#F8F8F2;--1:#24292E"> SourceType</span></div></div><div class="ec-line"><div class="code">
+</div></div><div class="ec-line"><div class="code"><span style="--0:#F8F8F2;--1:#24292E">strings </span><span style="--0:#FF79C6;--1:#BF3441">=</span><span style="--0:#F8F8F2;--1:#24292E"> currentProgram.getListing().getDefinedData(</span><span style="--0:#BD93F9;--1:#005CC5">True</span><span style="--0:#F8F8F2;--1:#24292E">)</span></div></div><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">for</span><span style="--0:#F8F8F2;--1:#24292E"> s </span><span style="--0:#FF79C6;--1:#BF3441">in</span><span style="--0:#F8F8F2;--1:#24292E"> strings:</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#FF79C6;--1:#BF3441">if</span><span style="--0:#F8F8F2;--1:#24292E"> s.getDataType().getName() </span><span style="--0:#FF79C6;--1:#BF3441">==</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--1:#032F62"><span style="--0:#E9F284">"</span><span style="--0:#F1FA8C">string</span><span style="--0:#E9F284">"</span></span><span style="--0:#F8F8F2;--1:#24292E">:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#F8F8F2;--1:#24292E">        </span></span><span style="--0:#F8F8F2;--1:#24292E">val </span><span style="--0:#FF79C6;--1:#BF3441">=</span><span style="--0:#F8F8F2;--1:#24292E"> s.getValue()</span></div></div><div class="ec-line"><div class="code"><span class="indent">        </span><span style="--0:#FF79C6;--1:#BF3441">if</span><span style="--0:#F8F8F2;--1:#24292E"> val </span><span style="--0:#FF79C6;--1:#BF3441">and</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--1:#032F62"><span style="--0:#E9F284">"</span><span style="--0:#F1FA8C">http</span><span style="--0:#E9F284">"</span></span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#FF79C6;--1:#BF3441">in</span><span style="--0:#F8F8F2;--1:#24292E"> </span><span style="--0:#8BE9FD;--0fs:italic;--1:#005CC5">str</span><span style="--0:#F8F8F2;--1:#24292E">(val):</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#F8F8F2;--1:#24292E">            </span></span><span style="--0:#F8F8F2;--1:#24292E">ref_iter </span><span style="--0:#FF79C6;--1:#BF3441">=</span><span style="--0:#F8F8F2;--1:#24292E"> getReferencesTo(s.getAddress())</span></div></div><div class="ec-line"><div class="code"><span class="indent">            </span><span style="--0:#FF79C6;--1:#BF3441">for</span><span style="--0:#F8F8F2;--1:#24292E"> ref </span><span style="--0:#FF79C6;--1:#BF3441">in</span><span style="--0:#F8F8F2;--1:#24292E"> ref_iter:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#F8F8F2;--1:#24292E">                </span></span><span style="--0:#F8F8F2;--1:#24292E">func </span><span style="--0:#FF79C6;--1:#BF3441">=</span><span style="--0:#F8F8F2;--1:#24292E"> getFunctionContaining(ref.getFromAddress())</span></div></div><div class="ec-line"><div class="code"><span class="indent">                </span><span style="--0:#FF79C6;--1:#BF3441">if</span><span style="--0:#F8F8F2;--1:#24292E"> func:</span></div></div><div class="ec-line"><div class="code"><span class="indent"><span style="--0:#F8F8F2;--1:#24292E">                    </span></span><span style="--0:#F8F8F2;--1:#24292E">func.setName(</span><span style="--1:#032F62"><span style="--0:#E9F284">"</span><span style="--0:#F1FA8C">func_net_string</span><span style="--0:#E9F284">"</span></span><span style="--0:#F8F8F2;--1:#24292E">, SourceType.</span><span style="--0:#BD93F9;--1:#005CC5">USER_DEFINED</span><span style="--0:#F8F8F2;--1:#24292E">)</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="# Ghidra Python (Jython)from ghidra.program.model.symbol import SourceTypestrings = currentProgram.getListing().getDefinedData(True)for s in strings:    if s.getDataType().getName() == &#x22;string&#x22;:        val = s.getValue()        if val and &#x22;http&#x22; in str(val):            ref_iter = getReferencesTo(s.getAddress())            for ref in ref_iter:                func = getFunctionContaining(ref.getFromAddress())                if func:                    func.setName(&#x22;func_net_string&#x22;, SourceType.USER_DEFINED)"><div></div></button></div></figure></div>
+<h3 id="sample-export-function-list"><a class="not-prose" href="#sample-export-function-list">Sample: Export function list</a></h3>
+<div class="expressive-code"><figure class="frame"><figcaption class="header"></figcaption><pre data-language="python"><code><div class="ec-line"><div class="code"><span style="--0:#FF79C6;--1:#BF3441">for</span><span style="--0:#F8F8F2;--1:#24292E"> f </span><span style="--0:#FF79C6;--1:#BF3441">in</span><span style="--0:#F8F8F2;--1:#24292E"> currentProgram.getFunctionManager().getFunctions(</span><span style="--0:#BD93F9;--1:#005CC5">True</span><span style="--0:#F8F8F2;--1:#24292E">):</span></div></div><div class="ec-line"><div class="code"><span class="indent">    </span><span style="--0:#8BE9FD;--1:#005CC5">print</span><span style="--0:#F8F8F2;--1:#24292E">(f.getEntryPoint(), f.getName())</span></div></div></code></pre><div class="copy"><div aria-live="polite"></div><button title="Copy to clipboard" data-copied="Copied!" data-code="for f in currentProgram.getFunctionManager().getFunctions(True):    print(f.getEntryPoint(), f.getName())"><div></div></button></div></figure></div>
+<h2 id="9-common-pitfalls--fixes"><a class="not-prose" href="#9-common-pitfalls--fixes">9) Common Pitfalls + Fixes</a></h2>
+<ul>
+<li><strong>Wrong arch/endianness:</strong> disassembly looks random → switch language.</li>
+<li><strong>Bad base:</strong> xrefs don’t connect → update ImageBase.</li>
+<li><strong>Over-analysis:</strong> false functions everywhere → limit auto-analysis.</li>
+<li><strong>Packed:</strong> dump memory after unpacking; re-import.</li>
+</ul>
+<h2 id="10-faqs"><a class="not-prose" href="#10-faqs">10) FAQs</a></h2>
+<p><strong>Q: The decompiler output is garbage.</strong>
+A: Fix calling convention and types first, then re-run analysis.</p>
+<p><strong>Q: No symbols at all.</strong>
+A: Stripped binary. Build names by behavior and xrefs.</p>
+<p><strong>Q: How do I detect encryption quickly?</strong>
+A: Look for constants, S-boxes, heavy loops, or API calls to crypto libs.</p>
+<h2 id="11-workflow-checklist"><a class="not-prose" href="#11-workflow-checklist">11) Workflow Checklist</a></h2>
+<ul>
+<li>Identify file type and architecture.</li>
+<li>Confirm loader and base address.</li>
+<li>Tune auto-analysis.</li>
+<li>Rename/retype/struct aggressively.</li>
+<li>Extract IOCs and suspicious logic.</li>
+<li>Document call chains and key functions.</li>
+</ul>
+<p><span style="color:#22c55e;font-weight:700;">Tip:</span> Keep a running notes panel with hypotheses and validate with xrefs.</p></div></article></main><nav class="mobile-quicknav fixed inset-x-0 bottom-3 z-40 mx-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-gray-200/70 bg-gradient-to-r from-white/95 via-white/80 to-white/95 px-4 py-2 shadow-[0_18px_50px_-24px_rgba(0,0,0,0.7)] backdrop-blur ring-1 ring-white/70 lg:hidden dark:border-gray-800 dark:from-black/70 dark:via-black/50 dark:to-black/70 dark:ring-white/10"><div class="flex items-center justify-between text-xs font-medium text-gray-600 dark:text-gray-300"><button class="mobile-quicknav-item flex flex-1 items-center justify-center gap-2 rounded-xl py-2 hover:bg-accent/10" data-mobile-search type="button"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M21 21l-6-6" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Search</span></button><div class="mobile-quicknav-divider mx-2 h-6 w-px bg-gray-200 dark:bg-gray-800"></div><a class="mobile-quicknav-item flex flex-1 items-center justify-center gap-2 rounded-xl py-2 hover:bg-accent/10" href="/writeups/"><svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path d="M4 5h12a2 2 0 0 1 2 2v12H8a2 2 0 0 0-2 2V7a2 2 0 0 0-2-2z" stroke-linecap="round" stroke-linejoin="round"></path><path d="M8 5v14" stroke-linecap="round" stroke-linejoin="round"></path></svg><span>Writeups</span></a></div></nav><script type="module">var e=document.querySelector(`[data-mobile-search]`),t=document.querySelector(`site-search button[data-open-modal]`);e?.addEventListener(`click`,()=>{t?.click()});</script><footer class="mt-auto py-8"><div class="border-surface-border mx-auto flex max-w-4xl flex-col items-center justify-between gap-4 border-t pt-8 sm:flex-row sm:px-8"><div class="text-global-text/60 text-sm">&copy; 2026Welsh Muhuri. All rights reserved.</div><nav class="flex flex-wrap items-center justify-center gap-4 sm:justify-end"><a href="/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Home</a><a href="/services/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Services</a><a href="/projects/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Projects</a><a href="/writeups/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Writeups</a><a href="/about/" class="text-global-text/70 hover:text-accent text-sm transition-colors">About</a><a href="/contact/" class="text-global-text/70 hover:text-accent text-sm transition-colors">Contact</a></nav></div></footer><div id="konami-modal" class="hidden fixed inset-0 bg-black/90 z-50 flex items-center justify-center" data-astro-cid-v7mwg25w><div class="text-center p-8 max-w-2xl" data-astro-cid-v7mwg25w><pre class="text-accent text-xs sm:text-sm mb-6 font-mono" data-astro-cid-v7mwg25w>
+  _____ _                            _   _             _ 
+ |_   _| |__   ___    ___ ___   __| | | |__   __ _  __| |
+   | | | '_ \ / _ \  / __/ _ \ / _` | | '_ \ / _` |/ _` |
+   | | | | | |  __/ | (_| (_) | (_| | | | | | (_| | (_| |
+   |_| |_| |_|\___|  \___\___/ \__,_| |_| |_|\__,_|\__,_|
+                                                          
+    </pre><h2 class="text-2xl sm:text-4xl font-bold text-accent mb-4" data-astro-cid-v7mwg25w>Achievement Unlocked!</h2><p class="text-white text-lg mb-6" data-astro-cid-v7mwg25w>You found the secret! True hacker spirit detected.</p><div class="bg-accent/10 border border-accent/30 rounded-lg p-4 mb-6" data-astro-cid-v7mwg25w><p class="text-accent font-mono text-sm" data-astro-cid-v7mwg25w>> Analyzing binary...<br data-astro-cid-v7mwg25w>> Signature detected: ELITE_HACKER<br data-astro-cid-v7mwg25w>> Access level: MAXIMUM<br data-astro-cid-v7mwg25w>> Status: PWNED 🔓</p></div><button id="close-konami" class="px-6 py-3 bg-accent text-white rounded-lg hover:bg-accent/80 transition-colors font-semibold" data-astro-cid-v7mwg25w>Close [ESC]</button></div></div><script type="module">var e=[`ArrowUp`,`ArrowUp`,`ArrowDown`,`ArrowDown`,`ArrowLeft`,`ArrowRight`,`ArrowLeft`,`ArrowRight`,`b`,`a`],t=0;document.addEventListener(`keydown`,n=>{if((n.key.toLowerCase()===`b`||n.key.toLowerCase()===`a`?n.key.toLowerCase():n.key)===e[t]){if(t++,t===e.length){let e=document.getElementById(`konami-modal`);e?.classList.remove(`hidden`),e?.classList.add(`show`),t=0,console.log(`%cKONAMI CODE ACTIVATED!`,`color: #00ff00; font-size: 20px; font-weight: bold;`)}}else t=0}),document.getElementById(`close-konami`)?.addEventListener(`click`,()=>{let e=document.getElementById(`konami-modal`);e?.classList.add(`hidden`),e?.classList.remove(`show`)}),document.addEventListener(`keydown`,e=>{if(e.key===`Escape`){let e=document.getElementById(`konami-modal`);e?.classList.add(`hidden`),e?.classList.remove(`show`)}});</script><script>
+			const revealTargets = Array.from(
+				document.querySelectorAll(".animate-on-scroll, .stagger-reveal"),
+			);
+			if ("IntersectionObserver" in window) {
+				const observer = new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (entry.isIntersecting) {
+								entry.target.classList.add("visible");
+								observer.unobserve(entry.target);
+							}
+						});
+					},
+					{ threshold: 0.15 },
+				);
+				revealTargets.forEach((target) => observer.observe(target));
+			} else {
+				revealTargets.forEach((target) => target.classList.add("visible"));
+			}
+		</script><script type="speculationrules">
+			{
+				"prefetch": [
+					{
+						"where": {
+							"href_matches": "/*"
+						},
+						"eagerness": "immediate"
+					}
+				],
+				"prerender": [
+					{
+						"where": {
+							"href_matches": "/*"
+						},
+						"eagerness": "moderate"
+					}
+				]
+			}
+		</script><script>
+			try {
+				const sessKey = "visit:sid";
+				let sessionId = window.sessionStorage.getItem(sessKey);
+				if (!sessionId) {
+					sessionId = crypto.randomUUID
+						? crypto.randomUUID()
+						: Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+					window.sessionStorage.setItem(sessKey, sessionId);
+				}
+
+				const sentKey = "visit:sent";
+				const lastSent = Number(window.sessionStorage.getItem(sentKey) || "0");
+				const cooldown = 5 * 60 * 1000;
+				const path = window.location.pathname + window.location.search;
+				const now = Date.now();
+				const isHot = path.startsWith("/services") || path.startsWith("/contact");
+
+				if (!lastSent || now - lastSent > cooldown || isHot) {
+					window.sessionStorage.setItem(sentKey, String(now));
+					const body = {
+						path,
+						referrer: document.referrer || "",
+						sessionId,
+						language: navigator.language || "",
+						timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
+					};
+					navigator.sendBeacon?.("/api/visit-alert", JSON.stringify(body));
+				}
+			} catch {
+				// Silently fail - don't break page rendering.
+			}
+		</script><button class="fixed end-4 bottom-24 z-50 flex h-10 w-10 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-zinc-200 text-3xl opacity-0 transition-all duration-300 data-visible=" true":translate-y-0 data-visible="true" :opacity-100 sm:end-8 sm:bottom-8 sm:h-12 sm:w-12 dark:bg-zinc-700" id="to-top-btn"><span class="sr-only">Back to top</span><svg aria-hidden="true" class="h-6 w-6" fill="none" focusable="false" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4.5 15.75l7.5-7.5 7.5 7.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></button><script>
+			{
+				const btn = document.getElementById("to-top-btn") as HTMLButtonElement;
+				if (btn) {
+					btn.addEventListener("click", () => {
+						document.documentElement.scrollTo({ behavior: "smooth", top: 0 });
+					});
+					let ticking = false;
+					addEventListener(
+						"scroll",
+						() => {
+							if (!ticking) {
+								requestAnimationFrame(() => {
+									btn.toggleAttribute("data-visible", scrollY > 300);
+									ticking = false;
+								});
+								ticking = true;
+							}
+						},
+						{ passive: true },
+					);
+				}
+			}
+		</script></body></html>

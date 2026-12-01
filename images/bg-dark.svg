@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" fill="none">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="1920" y2="1080" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1420"/>
+      <stop offset="0.52" stop-color="#0C1B2B"/>
+      <stop offset="1" stop-color="#112235"/>
+    </linearGradient>
+    <radialGradient id="orb1" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(220 80) rotate(14) scale(760 430)">
+      <stop stop-color="#44B68E" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#44B68E" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orb2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1710 110) rotate(-12) scale(700 390)">
+      <stop stop-color="#4D89C2" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#4D89C2" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="gridMinor" width="26" height="26" patternUnits="userSpaceOnUse">
+      <path d="M26 0H0V26" stroke="#D6E8F8" stroke-opacity="0.06"/>
+    </pattern>
+    <pattern id="gridMajor" width="104" height="104" patternUnits="userSpaceOnUse">
+      <path d="M104 0H0V104" stroke="#D6E8F8" stroke-opacity="0.1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#base)"/>
+  <rect width="1920" height="1080" fill="url(#orb1)"/>
+  <rect width="1920" height="1080" fill="url(#orb2)"/>
+  <rect width="1920" height="1080" fill="url(#gridMinor)"/>
+  <rect width="1920" height="1080" fill="url(#gridMajor)"/>
+</svg>

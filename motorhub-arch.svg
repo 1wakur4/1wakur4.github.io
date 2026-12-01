@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" fill="none">
+  <rect width="480" height="400" rx="8" fill="#1a1b1e"/>
+
+  <!-- Buyer box -->
+  <rect x="20" y="20" width="110" height="42" rx="6" fill="#2a2b2e" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="75" y="46" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace,monospace" font-size="13" font-weight="600">Buyer</text>
+
+  <!-- Arrow: Buyer → /request-car -->
+  <line x1="130" y1="41" x2="175" y2="41" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#greenArrow)"/>
+
+  <!-- /request-car box -->
+  <rect x="178" y="20" width="140" height="42" rx="6" fill="#2a2b2e" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="248" y="46" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace,monospace" font-size="13" font-weight="600">/request-car</text>
+
+  <!-- Arrow: /request-car → PostgreSQL -->
+  <line x1="318" y1="41" x2="363" y2="41" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#greenArrow)"/>
+
+  <!-- PostgreSQL box -->
+  <rect x="366" y="14" width="100" height="54" rx="6" fill="#2a2b2e" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="416" y="40" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace,monospace" font-size="12" font-weight="600">PostgreSQL</text>
+  <text x="416" y="56" text-anchor="middle" fill="#a1a1aa" font-family="ui-monospace,monospace" font-size="10">BuyerRequest</text>
+
+  <!-- Vertical arrow: PostgreSQL → /requests board -->
+  <line x1="416" y1="68" x2="416" y2="108" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#greenArrow)"/>
+
+  <!-- /requests board box -->
+  <rect x="178" y="110" width="140" height="42" rx="6" fill="#2a2b2e" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="248" y="136" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace,monospace" font-size="13" font-weight="600">/requests board</text>
+
+  <!-- Seller box -->
+  <rect x="20" y="110" width="110" height="42" rx="6" fill="#2a2b2e" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="75" y="136" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace,monospace" font-size="13" font-weight="600">Seller</text>
+
+  <!-- Arrow: Seller → Send offer -->
+  <line x1="130" y1="131" x2="175" y2="131" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#greenArrow)"/>
+
+  <!-- Send offer box -->
+  <rect x="20" y="190" width="110" height="42" rx="6" fill="#2a2b2e" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="75" y="216" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace,monospace" font-size="13" font-weight="600">Send offer</text>
+
+  <!-- Arrow: /requests board → Send offer -->
+  <line x1="248" y1="152" x2="178" y2="211" stroke="#71717a" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#grayArrow)"/>
+  <text x="240" y="180" text-anchor="middle" fill="#71717a" font-family="ui-monospace,monospace" font-size="9">reads</text>
+
+  <!-- Arrow: Send offer → WhatsApp -->
+  <line x1="130" y1="211" x2="175" y2="211" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#greenArrow)"/>
+
+  <!-- WhatsApp routing box -->
+  <rect x="178" y="190" width="140" height="42" rx="6" fill="#2a2b2e" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="248" y="216" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace,monospace" font-size="13" font-weight="600">WhatsApp routing</text>
+
+  <!-- Arrow: WhatsApp → Admin -->
+  <line x1="248" y1="232" x2="248" y2="272" stroke="#4ade80" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#greenArrow)"/>
+
+  <!-- Admin box -->
+  <rect x="178" y="275" width="140" height="42" rx="6" fill="#2a2b2e" stroke="#4ade80" stroke-width="1.5"/>
+  <text x="248" y="301" text-anchor="middle" fill="#e4e4e7" font-family="ui-monospace,monospace" font-size="13" font-weight="600">Admin ops layer</text>
+
+  <!-- Horizontal arrow: Admin ← PostgreSQL -->
+  <line x1="366" y1="296" x2="318" y2="296" stroke="#71717a" stroke-width="1" stroke-dasharray="3 3" marker-end="url(#grayArrowLeft)"/>
+  <text x="342" y="288" text-anchor="middle" fill="#71717a" font-family="ui-monospace,monospace" font-size="9">reads</text>
+
+  <!-- Border box for the whole diagram -->
+  <rect x="1" y="1" width="478" height="398" rx="8" stroke="#27272a" stroke-width="1" fill="none"/>
+
+  <defs>
+    <marker id="greenArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#4ade80"/>
+    </marker>
+    <marker id="grayArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#71717a"/>
+    </marker>
+    <marker id="grayArrowLeft" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 10 0 L 0 5 L 10 10 z" fill="#71717a"/>
+    </marker>
+  </defs>
+</svg>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1c3d"/>
+      <stop offset="28%" stop-color="#5a3f8f"/>
+      <stop offset="50%" stop-color="#c45a6a"/>
+      <stop offset="68%" stop-color="#e8834a"/>
+      <stop offset="82%" stop-color="#f2b04a"/>
+      <stop offset="100%" stop-color="#f7d07a"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eecb7a"/>
+      <stop offset="100%" stop-color="#c96a30"/>
+    </linearGradient>
+  </defs>
+  <!-- sky -->
+  <rect width="320" height="180" fill="url(#sky)"/>
+  <!-- pixel stars -->
+  <rect x="20" y="12" width="2" height="2" fill="#fff" opacity=".7"/>
+  <rect x="55" y="28" width="2" height="2" fill="#fff" opacity=".5"/>
+  <rect x="90" y="10" width="2" height="2" fill="#fff" opacity=".6"/>
+  <rect x="140" y="22" width="2" height="2" fill="#fff" opacity=".4"/>
+  <rect x="200" y="14" width="2" height="2" fill="#fff" opacity=".6"/>
+  <rect x="245" y="30" width="2" height="2" fill="#fff" opacity=".5"/>
+  <rect x="280" y="8" width="2" height="2" fill="#fff" opacity=".7"/>
+  <rect x="300" y="24" width="2" height="2" fill="#fff" opacity=".4"/>
+  <!-- sun (blocky) -->
+  <rect x="140" y="78" width="40" height="40" fill="url(#sun)"/>
+  <rect x="136" y="82" width="4" height="32" fill="#c97a3d" opacity=".55"/>
+  <rect x="180" y="82" width="4" height="32" fill="#c97a3d" opacity=".55"/>
+  <rect x="144" y="74" width="32" height="4" fill="#eecb7a" opacity=".45"/>
+  <!-- clouds (blocky) -->
+  <g fill="#ffb07a" opacity=".35">
+    <rect x="10" y="60" width="16" height="4"/><rect x="14" y="56" width="8" height="4"/>
+    <rect x="70" y="72" width="20" height="4"/><rect x="74" y="68" width="12" height="4"/>
+    <rect x="230" y="64" width="18" height="4"/><rect x="234" y="60" width="10" height="4"/>
+    <rect x="270" y="76" width="24" height="4"/><rect x="276" y="72" width="12" height="4"/>
+  </g>
+  <!-- far hills -->
+  <g fill="#3b1f4a">
+    <rect x="0" y="118" width="20" height="8"/><rect x="20" y="114" width="24" height="12"/>
+    <rect x="44" y="118" width="16" height="8"/><rect x="60" y="110" width="28" height="16"/>
+    <rect x="88" y="116" width="20" height="10"/><rect x="108" y="112" width="32" height="14"/>
+    <rect x="140" y="118" width="40" height="8"/><rect x="180" y="112" width="28" height="14"/>
+    <rect x="208" y="116" width="24" height="10"/><rect x="232" y="110" width="32" height="16"/>
+    <rect x="264" y="116" width="20" height="10"/><rect x="284" y="114" width="36" height="12"/>
+  </g>
+  <!-- near ground blocks -->
+  <g fill="#1e1028">
+    <rect x="0" y="126" width="320" height="54"/>
+    <!-- block grid hints -->
+    <g stroke="#2a1638" stroke-width="1" opacity=".5">
+      <path d="M0 138h320M0 150h320M0 162h320M0 174h320"/>
+      <path d="M16 126v54M32 126v54M48 126v54M64 126v54M80 126v54M96 126v54M112 126v54M128 126v54M144 126v54M160 126v54M176 126v54M192 126v54M208 126v54M224 126v54M240 126v54M256 126v54M272 126v54M288 126v54M304 126v54"/>
+    </g>
+    <!-- a few grass-like top blocks -->
+    <rect x="0" y="126" width="16" height="4" fill="#2d4a2a"/>
+    <rect x="32" y="126" width="16" height="4" fill="#35522e"/>
+    <rect x="64" y="126" width="16" height="4" fill="#2d4a2a"/>
+    <rect x="112" y="126" width="16" height="4" fill="#35522e"/>
+    <rect x="160" y="126" width="16" height="4" fill="#2d4a2a"/>
+    <rect x="208" y="126" width="16" height="4" fill="#35522e"/>
+    <rect x="256" y="126" width="16" height="4" fill="#2d4a2a"/>
+    <rect x="288" y="126" width="32" height="4" fill="#35522e"/>
+  </g>
+</svg>

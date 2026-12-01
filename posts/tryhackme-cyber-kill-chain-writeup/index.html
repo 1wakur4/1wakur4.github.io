@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Understanding the Cyber Kill Chain - TryHackMe Writeup · l4in</title><meta name="description" content="A comprehensive walkthrough of TryHackMe's Cyber Kill Chain room, exploring each phase of cyber attacks from reconnaissance to actions on objectives, plus a real-world analysis of the Target data breach."><meta name="author" content="Welsh Muhuri"><link rel="canonical" href="https://1wakur4.github.io/posts/tryhackme-cyber-kill-chain-writeup/"><link rel="alternate" type="application/rss+xml" title="l4in · Welsh Muhuri" href="https://1wakur4.github.io/rss.xml"><meta name="theme-color" content="#131218"><meta property="og:type" content="website"><meta property="og:site_name" content="l4in · Welsh Muhuri"><meta property="og:title" content="Understanding the Cyber Kill Chain - TryHackMe Writeup · l4in"><meta property="og:description" content="A comprehensive walkthrough of TryHackMe's Cyber Kill Chain room, exploring each phase of cyber attacks from reconnaissance to actions on objectives, plus a real-world analysis of the Target data breach."><meta property="og:url" content="https://1wakur4.github.io/posts/tryhackme-cyber-kill-chain-writeup/"><meta property="og:image" content="https://1wakur4.github.io/lain/wires.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Understanding the Cyber Kill Chain - TryHackMe Writeup · l4in"><meta name="twitter:description" content="A comprehensive walkthrough of TryHackMe's Cyber Kill Chain room, exploring each phase of cyber attacks from reconnaissance to actions on objectives, plus a real-world analysis of the Target data breach."><meta name="twitter:image" content="https://1wakur4.github.io/lain/wires.jpg"><link rel="icon" href="/favicon.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="stylesheet" href="/_astro/Shell.jHYhTznW.css"><style>.post[data-astro-cid-ruv7hgo6]{max-width:760px;margin:0 auto;padding:26px 0 10px}.post[data-astro-cid-ruv7hgo6] header[data-astro-cid-ruv7hgo6] h1[data-astro-cid-ruv7hgo6]{color:#efeade;letter-spacing:-.01em;margin:8px 0 10px;font-family:Syne,sans-serif;font-size:27px;font-weight:700;line-height:1.2}.post[data-astro-cid-ruv7hgo6] .meta[data-astro-cid-ruv7hgo6]{color:#6f6c82;letter-spacing:.15em;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px}.desc[data-astro-cid-ruv7hgo6]{color:#b9b5c4;font-size:14px}.tags[data-astro-cid-ruv7hgo6]{flex-wrap:wrap;gap:10px;margin-top:12px;display:flex}.tags[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]{color:#7aa2e0;background:#7aa2e014;border-radius:5px;padding:3px 9px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10.5px;transition:color .2s,background .2s}.tags[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]:hover{color:#e0434e;background:#e0434e1a}.toc[data-astro-cid-ruv7hgo6]{background:#181720;border:1px dashed #2b2938;border-radius:8px;margin:22px 0;padding:14px 18px}.toctitle[data-astro-cid-ruv7hgo6]{letter-spacing:.3em;text-transform:lowercase;color:#6f6c82;margin-bottom:8px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px}.toc[data-astro-cid-ruv7hgo6] ul[data-astro-cid-ruv7hgo6]{list-style:none}.toc[data-astro-cid-ruv7hgo6] li[data-astro-cid-ruv7hgo6]{padding:3px 0}.toc[data-astro-cid-ruv7hgo6] li[data-astro-cid-ruv7hgo6].sub{padding-left:16px}.toc[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]{color:#b9b5c4;font-size:13px}.toc[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]:hover{color:#e0434e}.postnav[data-astro-cid-ruv7hgo6]{flex-direction:column;gap:4px;margin-top:34px;display:flex}.postnav[data-astro-cid-ruv7hgo6] span[data-astro-cid-ruv7hgo6]:first-child{color:#6f6c82;flex:0 0 72px;font-family:JetBrains Mono,ui-monospace,monospace;font-size:10px}@media (width<=560px){.post[data-astro-cid-ruv7hgo6] header[data-astro-cid-ruv7hgo6] h1[data-astro-cid-ruv7hgo6]{font-size:21px}.post[data-astro-cid-ruv7hgo6] header[data-astro-cid-ruv7hgo6]{padding:14px 15px}.toc[data-astro-cid-ruv7hgo6]{padding:12px 14px}.prose[data-astro-cid-ruv7hgo6]{font-size:15px}.prose[data-astro-cid-ruv7hgo6] table[data-astro-cid-ruv7hgo6]{display:block;overflow-x:auto}}
+</style></head><body><div class="screen"><div class="sky" aria-hidden="true"></div><div class="scan" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><header><div class="wrap"><div class="toprow"><div><a href="/" class="logo">l<i>4</i>in<span class="cur"></span></a><div class="sub">welsh muhuri · present day… present time… <span id="clock">00:00:00</span></div></div><nav class="stickynav" aria-label="Main"><a class="snote" href="/posts/">notes</a><a class="snote" href="/about/">guestbook</a></nav><div class="counter" id="hits">visitors through the wire: 0041723</div></div></div></header><main><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Understanding the Cyber Kill Chain - TryHackMe Writeup","description":"A comprehensive walkthrough of TryHackMe's Cyber Kill Chain room, exploring each phase of cyber attacks from reconnaissance to actions on objectives, plus a real-world analysis of the Target data breach.","datePublished":"2025-12-28T00:00:00.000Z","dateModified":"2025-12-28T00:00:00.000Z","author":{"@type":"Person","name":"Welsh Muhuri","alternateName":"l4in"},"publisher":{"@type":"Organization","name":"l4in · Welsh Muhuri"},"mainEntityOfPage":"https://1wakur4.github.io/posts/tryhackme-cyber-kill-chain-writeup/","image":"https://1wakur4.github.io/lain/wires.jpg"}</script><div class="wrap" data-astro-cid-ruv7hgo6><article class="post" data-astro-cid-ruv7hgo6><header class="card tape" data-astro-cid-ruv7hgo6><div class="meta" data-astro-cid-ruv7hgo6><time datetime="2025-12-28T00:00:00.000Z" data-astro-cid-ruv7hgo6>2025.12.28</time><span data-astro-cid-ruv7hgo6>· 11 min read</span></div><h1 data-astro-cid-ruv7hgo6>Understanding the Cyber Kill Chain - TryHackMe Writeup</h1><p class="desc" data-astro-cid-ruv7hgo6>A comprehensive walkthrough of TryHackMe&#39;s Cyber Kill Chain room, exploring each phase of cyber attacks from reconnaissance to actions on objectives, plus a real-world analysis of the Target data breach.</p><div class="tags" data-astro-cid-ruv7hgo6><a href="/tags/recon/" data-astro-cid-ruv7hgo6>#recon</a><a href="/tags/detection-engineering/" data-astro-cid-ruv7hgo6>#detection-engineering</a><a href="/tags/tryhackme/" data-astro-cid-ruv7hgo6>#tryhackme</a></div></header><nav class="toc" aria-label="Contents" data-astro-cid-ruv7hgo6><div class="toctitle" data-astro-cid-ruv7hgo6>contents</div><ul data-astro-cid-ruv7hgo6><li class data-astro-cid-ruv7hgo6><a href="#what-is-the-cyber-kill-chain" data-astro-cid-ruv7hgo6>What is the Cyber Kill Chain?</a></li><li class data-astro-cid-ruv7hgo6><a href="#phase-1-reconnaissance" data-astro-cid-ruv7hgo6>Phase 1: Reconnaissance</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#what-attackers-look-for" data-astro-cid-ruv7hgo6>What Attackers Look For</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#osint---the-attackers-best-friend" data-astro-cid-ruv7hgo6>OSINT - The Attacker’s Best Friend</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#types-of-reconnaissance" data-astro-cid-ruv7hgo6>Types of Reconnaissance</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#email-harvesting" data-astro-cid-ruv7hgo6>Email Harvesting</a></li><li class data-astro-cid-ruv7hgo6><a href="#phase-2-weaponization" data-astro-cid-ruv7hgo6>Phase 2: Weaponization</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#key-components" data-astro-cid-ruv7hgo6>Key Components</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#common-weaponization-tactics" data-astro-cid-ruv7hgo6>Common Weaponization Tactics</a></li><li class data-astro-cid-ruv7hgo6><a href="#phase-3-delivery" data-astro-cid-ruv7hgo6>Phase 3: Delivery</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#delivery-methods" data-astro-cid-ruv7hgo6>Delivery Methods</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#drive-by-downloads" data-astro-cid-ruv7hgo6>Drive-by Downloads</a></li><li class data-astro-cid-ruv7hgo6><a href="#phase-4-exploitation" data-astro-cid-ruv7hgo6>Phase 4: Exploitation</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#exploitation-techniques" data-astro-cid-ruv7hgo6>Exploitation Techniques</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#post-exploitation-activities" data-astro-cid-ruv7hgo6>Post-Exploitation Activities</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#signs-of-exploitation" data-astro-cid-ruv7hgo6>Signs of Exploitation</a></li><li class data-astro-cid-ruv7hgo6><a href="#phase-5-installation" data-astro-cid-ruv7hgo6>Phase 5: Installation</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#the-need-for-persistence" data-astro-cid-ruv7hgo6>The Need for Persistence</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#persistence-techniques" data-astro-cid-ruv7hgo6>Persistence Techniques</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#timestomping---the-art-of-hiding" data-astro-cid-ruv7hgo6>Timestomping - The Art of Hiding</a></li><li class data-astro-cid-ruv7hgo6><a href="#phase-6-command--control" data-astro-cid-ruv7hgo6>Phase 6: Command &amp; Control</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#evolution-of-c2-channels" data-astro-cid-ruv7hgo6>Evolution of C2 Channels</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#modern-c2-techniques" data-astro-cid-ruv7hgo6>Modern C2 Techniques</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#how-c2-works" data-astro-cid-ruv7hgo6>How C2 Works</a></li><li class data-astro-cid-ruv7hgo6><a href="#phase-7-actions-on-objectives" data-astro-cid-ruv7hgo6>Phase 7: Actions on Objectives</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#common-objectives" data-astro-cid-ruv7hgo6>Common Objectives</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#shadow-copies" data-astro-cid-ruv7hgo6>Shadow Copies</a></li><li class data-astro-cid-ruv7hgo6><a href="#practice-analysis-the-target-breach" data-astro-cid-ruv7hgo6>Practice Analysis: The Target Breach</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#the-target-breach-timeline" data-astro-cid-ruv7hgo6>The Target Breach Timeline</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#mapping-the-attack-to-the-kill-chain" data-astro-cid-ruv7hgo6>Mapping the Attack to the Kill Chain</a></li><li class data-astro-cid-ruv7hgo6><a href="#conclusion-and-limitations" data-astro-cid-ruv7hgo6>Conclusion and Limitations</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#strengths-of-the-framework" data-astro-cid-ruv7hgo6>Strengths of the Framework</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#limitations-to-consider" data-astro-cid-ruv7hgo6>Limitations to Consider</a></li><li class="sub" data-astro-cid-ruv7hgo6><a href="#complementary-frameworks" data-astro-cid-ruv7hgo6>Complementary Frameworks</a></li><li class data-astro-cid-ruv7hgo6><a href="#key-takeaways" data-astro-cid-ruv7hgo6>Key Takeaways</a></li></ul></nav><div class="prose" data-pagefind-body data-astro-cid-ruv7hgo6><p>Hey everyone! Today I’m diving into one of the most fundamental concepts in cybersecurity - the Cyber Kill Chain. This TryHackMe room breaks down how attackers operate and gives us a structured way to understand and defend against cyber threats.</p>
+<p>The Cyber Kill Chain framework helps us understand the step-by-step process that adversaries follow to achieve their malicious goals. Let’s explore each phase and see how this knowledge can strengthen our defenses!</p>
+<h2 id="what-is-the-cyber-kill-chain"><a class="not-prose" href="#what-is-the-cyber-kill-chain">What is the Cyber Kill Chain?</a></h2>
+<p>The term “kill chain” comes from military strategy, describing the structure of an attack from target identification to destruction. In cybersecurity, this framework maps out the phases that attackers must complete to successfully compromise a target.</p>
+<p>Understanding these phases is crucial because if we can disrupt any single step in the chain, we can potentially stop the entire attack. It’s like breaking a chain - remove one link and the whole thing falls apart!</p>
+<p>The framework covers seven key phases:</p>
+<ul>
+<li><strong>Reconnaissance</strong> - Gathering intel about the target</li>
+<li><strong>Weaponization</strong> - Creating the attack tools</li>
+<li><strong>Delivery</strong> - Getting the payload to the target</li>
+<li><strong>Exploitation</strong> - Executing the attack code</li>
+<li><strong>Installation</strong> - Establishing persistence</li>
+<li><strong>Command &#x26; Control</strong> - Maintaining communication</li>
+<li><strong>Actions on Objectives</strong> - Achieving the final goals</li>
+</ul>
+<h2 id="phase-1-reconnaissance"><a class="not-prose" href="#phase-1-reconnaissance">Phase 1: Reconnaissance</a></h2>
+<img src="/cyber-kill-chain-reconnaissance.png" alt="Cyber Kill Chain Reconnaissance Phase">
+<p>This is where it all begins - the research and planning phase. Think of it as the attacker doing their homework before the actual attack. During reconnaissance, adversaries gather as much information as possible about their target to inform their next moves.</p>
+<h3 id="what-attackers-look-for"><a class="not-prose" href="#what-attackers-look-for">What Attackers Look For</a></h3>
+<p>The information gathered during this phase can include:</p>
+<ul>
+<li>Infrastructure details and network topology</li>
+<li>Employee information and organizational structure</li>
+<li>Business processes and workflows</li>
+<li>Exposed technologies and potential vulnerabilities</li>
+</ul>
+<h3 id="osint---the-attackers-best-friend"><a class="not-prose" href="#osint---the-attackers-best-friend">OSINT - The Attacker’s Best Friend</a></h3>
+<p>A huge part of reconnaissance involves <strong>OSINT (Open-Source Intelligence)</strong>. This is information that’s publicly available and can be collected from sources like:</p>
+<ul>
+<li>Search engines (Google, Bing, specialized search engines)</li>
+<li>Social media platforms (LinkedIn, Twitter, Facebook)</li>
+<li>Company websites and job postings</li>
+<li>Online forums and technical blogs</li>
+<li>Public record databases</li>
+<li>WHOIS data and DNS information</li>
+</ul>
+<h3 id="types-of-reconnaissance"><a class="not-prose" href="#types-of-reconnaissance">Types of Reconnaissance</a></h3>
+<p><strong>Passive Reconnaissance</strong>: The attacker gathers information without directly interacting with the target. This is stealthy and hard to detect - like watching a house from across the street.</p>
+<p><strong>Active Reconnaissance</strong>: Direct interaction with the target system, like port scanning or attempting to connect to services. This is riskier but can provide more detailed information.</p>
+<h3 id="email-harvesting"><a class="not-prose" href="#email-harvesting">Email Harvesting</a></h3>
+<p>One particularly effective technique is <strong>email harvesting</strong> - collecting email addresses from public sources. These emails become ammunition for phishing campaigns in later phases.</p>
+<p><strong>Room Questions:</strong></p>
+<ul>
+<li>
+<p>Q: What is the name of the Intel Gathering Tool that is a web-based interface to the common tools and resources for open-source intelligence?</p>
+</li>
+<li>
+<p>A: <strong>OSINT Framework</strong></p>
+</li>
+<li>
+<p>Q: What is the definition for the email gathering process during the stage of reconnaissance?</p>
+</li>
+<li>
+<p>A: <strong>email harvesting</strong></p>
+</li>
+</ul>
+<h2 id="phase-2-weaponization"><a class="not-prose" href="#phase-2-weaponization">Phase 2: Weaponization</a></h2>
+<img src="/cyber-kill-chain-weaponization.png" alt="Cyber Kill Chain Weaponization Phase">
+<p>Now that the attacker has gathered intelligence, it’s time to create the weapons! This phase is all about preparing the tools and payloads that will be used in the attack.</p>
+<h3 id="key-components"><a class="not-prose" href="#key-components">Key Components</a></h3>
+<p><strong>Malware</strong>: Malicious software designed to damage, disrupt, or gain unauthorized access to computer systems. This could be anything from simple trojans to sophisticated ransomware.</p>
+<p><strong>Exploits</strong>: Programs or code that take advantage of vulnerabilities in applications or systems. Think of these as the keys that unlock security flaws.</p>
+<p><strong>Payloads</strong>: The malicious code that actually runs on the target system once the exploit succeeds. This is what does the dirty work.</p>
+<h3 id="common-weaponization-tactics"><a class="not-prose" href="#common-weaponization-tactics">Common Weaponization Tactics</a></h3>
+<p>Attackers have several tricks up their sleeves during this phase:</p>
+<ol>
+<li><strong>Malicious Office Documents</strong>: Creating infected Word or Excel files with malicious macros or VBA scripts that execute when opened</li>
+<li><strong>USB Drops</strong>: Loading malware onto USB drives and distributing them in public places (surprisingly effective!)</li>
+<li><strong>C2 Infrastructure</strong>: Setting up command and control servers to communicate with compromised systems</li>
+<li><strong>Backdoors</strong>: Creating hidden access points that bypass normal security measures</li>
+<li><strong>Social Engineering</strong>: Crafting convincing phishing templates or fake OAuth apps</li>
+</ol>
+<p><strong>Room Question:</strong></p>
+<ul>
+<li>Q: What is the term for automated scripts embedded in Microsoft Office documents that can be used to perform tasks or exploited by attackers for malicious purposes?</li>
+<li>A: <strong>macro</strong></li>
+</ul>
+<h2 id="phase-3-delivery"><a class="not-prose" href="#phase-3-delivery">Phase 3: Delivery</a></h2>
+<img src="/cyber-kill-chain-delivery.png" alt="Cyber Kill Chain Delivery Phase">
+<p>The weapons are ready - now it’s time for delivery! This phase focuses on how attackers get their malicious payload to the target environment. There are several creative methods they use.</p>
+<h3 id="delivery-methods"><a class="not-prose" href="#delivery-methods">Delivery Methods</a></h3>
+<p><strong>Phishing Emails</strong>: The classic approach. After reconnaissance, attackers craft convincing emails with malicious links or attachments. These often look legitimate and target specific individuals (spear phishing).</p>
+<p><strong>USB Drops</strong>: A surprisingly effective physical attack vector. Attackers leave infected USB drives in public places like parking lots or coffee shops. Some even go as far as printing company logos on the drives and mailing them as “gifts”!</p>
+<p><strong>Watering Hole Attacks</strong>: Instead of targeting individuals directly, attackers compromise websites that their targets frequently visit. When victims visit these compromised sites, they unknowingly download malware - like animals drinking from a poisoned watering hole.</p>
+<h3 id="drive-by-downloads"><a class="not-prose" href="#drive-by-downloads">Drive-by Downloads</a></h3>
+<p>These happen when victims visit compromised websites and malware automatically downloads without their knowledge. Often triggered by malicious pop-ups asking users to download fake browser extensions or updates.</p>
+<p><strong>Room Question:</strong></p>
+<ul>
+<li>Q: What do you call an attack targeting a specific group by infecting their frequently visited website?</li>
+<li>A: <strong>watering hole attack</strong></li>
+</ul>
+<h2 id="phase-4-exploitation"><a class="not-prose" href="#phase-4-exploitation">Phase 4: Exploitation</a></h2>
+<img src="/cyber-kill-chain-exploitation.png" alt="Cyber Kill Chain Exploitation Phase">
+<p>This is the moment of truth - when the attacker’s code actually executes on the target system! The delivery was successful, and now it’s time to take advantage of vulnerabilities.</p>
+<h3 id="exploitation-techniques"><a class="not-prose" href="#exploitation-techniques">Exploitation Techniques</a></h3>
+<p><strong>Malicious Macro Execution</strong>: Those infected Office documents from the weaponization phase spring into action. When the victim opens the document and enables macros, the malicious code runs.</p>
+<p><strong>Zero-day Exploits</strong>: These are the crown jewels of the exploit world - attacks that leverage unknown and unpatched vulnerabilities. Since they’re unknown, there’s no defense against them initially.</p>
+<p><strong>Known CVEs</strong>: Attackers often target publicly known vulnerabilities that haven’t been patched yet. This is why keeping systems updated is so crucial!</p>
+<h3 id="post-exploitation-activities"><a class="not-prose" href="#post-exploitation-activities">Post-Exploitation Activities</a></h3>
+<p>Once initial access is gained, attackers typically:</p>
+<ul>
+<li>Escalate privileges to gain higher-level access</li>
+<li>Move laterally through the network</li>
+<li>Explore the environment to understand the infrastructure</li>
+</ul>
+<h3 id="signs-of-exploitation"><a class="not-prose" href="#signs-of-exploitation">Signs of Exploitation</a></h3>
+<p>Security teams should watch for:</p>
+<ul>
+<li>Unexpected process spawns</li>
+<li>Registry changes or new services being created</li>
+<li>Suspicious command-line arguments in system logs</li>
+<li>Unusual network connections</li>
+</ul>
+<p><strong>Room Question:</strong></p>
+<ul>
+<li>Q: What is the term for a cyber attack that exploits a software vulnerability that is unknown by software vendors?</li>
+<li>A: <strong>Zero-day</strong></li>
+</ul>
+<h2 id="phase-5-installation"><a class="not-prose" href="#phase-5-installation">Phase 5: Installation</a></h2>
+<img src="/cyber-kill-chain-installation.png" alt="Cyber Kill Chain Installation Phase">
+<p>Success! The attacker has gained access to the system. But what happens if they lose their connection or get detected? That’s where the installation phase comes in - establishing persistent access.</p>
+<h3 id="the-need-for-persistence"><a class="not-prose" href="#the-need-for-persistence">The Need for Persistence</a></h3>
+<p>Attackers need to ensure they can return to compromised systems even if:</p>
+<ul>
+<li>Their initial access method is discovered and blocked</li>
+<li>The system is rebooted or patched</li>
+<li>Network connections are temporarily lost</li>
+</ul>
+<h3 id="persistence-techniques"><a class="not-prose" href="#persistence-techniques">Persistence Techniques</a></h3>
+<p><strong>Web Shells</strong>: Malicious scripts planted on web servers that provide remote access through a web interface. These can be disguised as legitimate files.</p>
+<p><strong>Backdoors</strong>: Hidden access points that bypass normal authentication mechanisms. These can be software-based or even hardware implants.</p>
+<p><strong>Registry Modifications</strong>: Adding entries to Windows “run keys” so malicious code executes automatically at startup.</p>
+<p><strong>Service Creation</strong>: Installing malicious code as a Windows service that runs continuously in the background.</p>
+<h3 id="timestomping---the-art-of-hiding"><a class="not-prose" href="#timestomping---the-art-of-hiding">Timestomping - The Art of Hiding</a></h3>
+<p>Attackers use <strong>timestomping</strong> to modify file timestamps (creation, modification, access times) to make malicious files appear legitimate or hide when they were actually created. This helps evade forensic analysis.</p>
+<p><strong>Room Questions:</strong></p>
+<ul>
+<li>
+<p>Q: What technique is used to modify file time attributes to hide new or changes to existing files?</p>
+</li>
+<li>
+<p>A: <strong>Timestomping</strong></p>
+</li>
+<li>
+<p>Q: What malicious script can be planted by an attacker on the web server to maintain access to the compromised system and enables the web server to be accessed remotely?</p>
+</li>
+<li>
+<p>A: <strong>Web shell</strong></p>
+</li>
+</ul>
+<h2 id="phase-6-command--control"><a class="not-prose" href="#phase-6-command--control">Phase 6: Command &#x26; Control</a></h2>
+<img src="/cyber-kill-chain-command-control.png" alt="Cyber Kill Chain Command &#x26; Control Phase">
+<p>Now the attacker has persistent access, but they need a way to communicate with the compromised system. This is where Command &#x26; Control (C2) infrastructure comes into play.</p>
+<h3 id="evolution-of-c2-channels"><a class="not-prose" href="#evolution-of-c2-channels">Evolution of C2 Channels</a></h3>
+<p>In the early days, attackers commonly used <strong>IRC (Internet Relay Chat)</strong> for C2 communications. However, modern security solutions easily detect malicious IRC traffic, so attackers have adapted.</p>
+<h3 id="modern-c2-techniques"><a class="not-prose" href="#modern-c2-techniques">Modern C2 Techniques</a></h3>
+<p><strong>HTTP/HTTPS Traffic</strong>: The most popular choice today. Malicious traffic blends in with legitimate web browsing:</p>
+<ul>
+<li>HTTP on port 80</li>
+<li>HTTPS on port 443</li>
+<li>Looks like normal web traffic to firewalls and monitoring tools</li>
+</ul>
+<p><strong>DNS Tunneling</strong>: A clever technique where the compromised machine makes constant DNS requests to an attacker-controlled DNS server. Since DNS is essential for normal operations, this traffic often goes unnoticed.</p>
+<h3 id="how-c2-works"><a class="not-prose" href="#how-c2-works">How C2 Works</a></h3>
+<p>Once the C2 channel is established, the attacker has full remote control over the compromised system. They can:</p>
+<ul>
+<li>Execute commands</li>
+<li>Download additional tools</li>
+<li>Exfiltrate data</li>
+<li>Move laterally through the network</li>
+</ul>
+<p><strong>Room Question:</strong></p>
+<ul>
+<li>Q: What is the C2 communication where the victim makes regular DNS requests to a DNS server and domain which belong to an attacker?</li>
+<li>A: <strong>DNS Tunneling</strong></li>
+</ul>
+<h2 id="phase-7-actions-on-objectives"><a class="not-prose" href="#phase-7-actions-on-objectives">Phase 7: Actions on Objectives</a></h2>
+<img src="/cyber-kill-chain-actions-objectives.png" alt="Cyber Kill Chain Actions on Objectives Phase">
+<p>After successfully navigating through six phases, the attacker finally reaches their ultimate goal. This is where they achieve what they set out to do from the beginning.</p>
+<h3 id="common-objectives"><a class="not-prose" href="#common-objectives">Common Objectives</a></h3>
+<p>With full access to the compromised environment, attackers can pursue various goals:</p>
+<p><strong>Credential Harvesting</strong>: Collecting usernames, passwords, and authentication tokens from the compromised systems.</p>
+<p><strong>Privilege Escalation</strong>: Gaining higher-level access rights to access more sensitive systems and data.</p>
+<p><strong>Internal Reconnaissance</strong>: Mapping out the internal network to understand the organization’s infrastructure.</p>
+<p><strong>Lateral Movement</strong>: Spreading through the network to compromise additional systems and gain access to more valuable targets.</p>
+<p><strong>Data Exfiltration</strong>: The big prize - stealing sensitive data like customer information, intellectual property, or financial records.</p>
+<p><strong>Destructive Actions</strong>: Some attackers aim to cause damage by:</p>
+<ul>
+<li>Deleting backups and shadow copies</li>
+<li>Corrupting or overwriting critical data</li>
+<li>Deploying ransomware</li>
+</ul>
+<h3 id="shadow-copies"><a class="not-prose" href="#shadow-copies">Shadow Copies</a></h3>
+<p><strong>Shadow Copy</strong> is a Microsoft technology that creates backup copies or snapshots of files and volumes, even while they’re in use. Attackers often target these because they can contain valuable data and removing them makes recovery much harder.</p>
+<p><strong>Room Question:</strong></p>
+<ul>
+<li>Q: What technology is included in Microsoft Windows that can create backup copies or snapshots of files or volumes on the computer, even when they are in use?</li>
+<li>A: <strong>Shadow Copy</strong></li>
+</ul>
+<h2 id="practice-analysis-the-target-breach"><a class="not-prose" href="#practice-analysis-the-target-breach">Practice Analysis: The Target Breach</a></h2>
+<img src="/cyber-kill-chain-practice-analysis.png" alt="Cyber Kill Chain Practice Analysis">
+<p>Let’s put our knowledge to the test with a real-world scenario - the infamous Target data breach of 2013. This was one of the largest data breaches in history and provides an excellent case study for understanding the Cyber Kill Chain in action.</p>
+<h3 id="the-target-breach-timeline"><a class="not-prose" href="#the-target-breach-timeline">The Target Breach Timeline</a></h3>
+<p>On November 27, 2013, attackers began their assault on Target’s systems. The breach continued undetected until December 15, 2013. Target publicly disclosed the breach on December 19, 2013, revealing that approximately 40 million credit and debit card accounts were compromised.</p>
+<p>The financial impact was staggering - Target paid $18.5 million in fines under a multistate settlement agreement, making it the largest data-breach settlement in history at the time.</p>
+<h3 id="mapping-the-attack-to-the-kill-chain"><a class="not-prose" href="#mapping-the-attack-to-the-kill-chain">Mapping the Attack to the Kill Chain</a></h3>
+<img src="/cyber-kill-chain-target-breach.png" alt="Target Breach Analysis">
+<p>Let’s analyze how this attack unfolded through each phase of the Cyber Kill Chain:</p>
+<ol>
+<li>
+<p><strong>Reconnaissance</strong>: Attackers researched Target’s infrastructure and identified third-party vendors as potential entry points.</p>
+</li>
+<li>
+<p><strong>Weaponization</strong>: They prepared malware and exploits specifically designed to target point-of-sale systems.</p>
+</li>
+<li>
+<p><strong>Delivery</strong>: The attack began with a <strong>spearphishing attachment</strong> sent to a third-party HVAC vendor that had access to Target’s network.</p>
+</li>
+<li>
+<p><strong>Exploitation</strong>: Attackers used an <strong>exploit public-facing application</strong> to gain initial access through the vendor’s compromised credentials.</p>
+</li>
+<li>
+<p><strong>Installation</strong>: They established persistence using <strong>dynamic linker hijacking</strong> techniques and deployed <strong>PowerShell</strong> scripts for additional functionality.</p>
+</li>
+<li>
+<p><strong>Command &#x26; Control</strong>: The attackers set up <strong>fallback channels</strong> to maintain communication with compromised systems.</p>
+</li>
+<li>
+<p><strong>Actions on Objectives</strong>: Finally, they achieved their goal of <strong>data from local system</strong> exfiltration, stealing millions of credit card records.</p>
+</li>
+</ol>
+<p>The completed analysis reveals the flag: <strong>THM{7HR347_1N73L_12_4w35om3}</strong></p>
+<h2 id="conclusion-and-limitations"><a class="not-prose" href="#conclusion-and-limitations">Conclusion and Limitations</a></h2>
+<img src="/cyber-kill-chain-conclusion.png" alt="Cyber Kill Chain Conclusion">
+<p>The Cyber Kill Chain is undoubtedly a valuable framework for understanding and defending against cyber attacks. However, like any tool, it has its limitations.</p>
+<h3 id="strengths-of-the-framework"><a class="not-prose" href="#strengths-of-the-framework">Strengths of the Framework</a></h3>
+<ul>
+<li>Provides a structured approach to understanding attack progression</li>
+<li>Helps organizations identify where their defenses might be weak</li>
+<li>Enables proactive security planning</li>
+<li>Useful for incident response and forensic analysis</li>
+</ul>
+<h3 id="limitations-to-consider"><a class="not-prose" href="#limitations-to-consider">Limitations to Consider</a></h3>
+<p><strong>Age of the Framework</strong>: The traditional Cyber Kill Chain was established in 2011 and hasn’t been significantly updated since. The cybersecurity landscape has evolved dramatically, but the framework hasn’t kept pace.</p>
+<p><strong>Focus on Perimeter Defense</strong>: The framework was designed primarily for network perimeter security and malware threats. Modern attacks are much more sophisticated and diverse.</p>
+<p><strong>Insider Threats</strong>: The framework doesn’t effectively address insider threats - malicious actors who already have authorized access to systems.</p>
+<p><strong>Modern Attack Techniques</strong>: Today’s attackers use multiple tactics, techniques, and procedures (TTPs) simultaneously and can adapt quickly to bypass traditional defenses.</p>
+<h3 id="complementary-frameworks"><a class="not-prose" href="#complementary-frameworks">Complementary Frameworks</a></h3>
+<p>Rather than relying solely on the Cyber Kill Chain, security professionals should consider using it alongside:</p>
+<p><strong>MITRE ATT&#x26;CK Framework</strong>: A more comprehensive and regularly updated knowledge base of adversary tactics and techniques.</p>
+<p><strong>Unified Kill Chain</strong>: A modern evolution that addresses some limitations of the traditional model.</p>
+<p><strong>Diamond Model</strong>: Another threat intelligence framework that focuses on the relationships between adversaries, capabilities, infrastructure, and victims.</p>
+<h2 id="key-takeaways"><a class="not-prose" href="#key-takeaways">Key Takeaways</a></h2>
+<p>The Cyber Kill Chain remains a fundamental concept in cybersecurity education and provides an excellent starting point for understanding how attacks unfold. While it shouldn’t be your only defensive framework, it’s definitely worth understanding as part of a comprehensive security strategy.</p>
+<p>Remember, the goal isn’t just to understand how attacks work - it’s to use this knowledge to build better defenses. By understanding each phase of the kill chain, we can implement controls and monitoring at multiple stages to detect and disrupt attacks before they achieve their objectives.</p>
+<p>The most important lesson? Defense in depth is key. Don’t rely on stopping attackers at just one phase - have multiple layers of security so that if one fails, others can still protect your organization.</p>
+<p>Stay curious, keep learning, and remember that in cybersecurity, knowledge truly is power! 🔒</p>
+<hr>
+<p><em>This writeup is based on the TryHackMe “Cyber Kill Chain” room. If you found this helpful, consider checking out the room yourself for hands-on practice with these concepts!</em></p></div><nav class="postnav" data-astro-cid-ruv7hgo6><a class="note" href="/posts/tryhackme-obfuscation-principles-writeup/" data-astro-cid-ruv7hgo6><span data-astro-cid-ruv7hgo6>← newer</span><span class="t" data-astro-cid-ruv7hgo6>Mastering Obfuscation Principles - TryHackMe Writeup</span></a><a class="note" href="/posts/tryhackme-exploitation-with-curl-hoperation-eggsploit/" data-astro-cid-ruv7hgo6><span data-astro-cid-ruv7hgo6>older →</span><span class="t" data-astro-cid-ruv7hgo6>cURL Exploitation - Hoperation Eggsploit TryHackMe</span></a></nav></article></div></main><footer><div class="wrap"><span>© 2026 welsh muhuri · l4in · third year cs · best viewed in the wired</span><a class="near" href="/rss.xml/">L4IN IS NEAR</a></div></footer><nav class="bottomnav" aria-label="Primary"><a href="/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h12v-9"></path></svg><span>home</span></a><a href="/posts/" data-nav="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"></path></svg><span>notes</span></a><a href="/about/" data-nav="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6"></path></svg><span>me</span></a></nav></div><script>
+			const c = document.getElementById('clock');
+			setInterval(() => { const d = new Date(); c.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':'); }, 1000);
+			const hits = document.getElementById('hits'); let n = 41723;
+			setInterval(() => { n++; hits.textContent = 'visitors through the wire: ' + String(n).padStart(7, '0'); }, 4000);
+			const mq = document.getElementById('mq'); if (mq) mq.innerHTML += mq.innerHTML;
+			// active tab in bottom nav
+			const path = location.pathname;
+			const key = path.startsWith('/posts') || path.startsWith('/tags') ? 'notes' : path.startsWith('/about') ? 'about' : 'home';
+			const active = document.querySelector(`.bottomnav [data-nav="${key}"]`);
+			if (active) { active.classList.add('on'); active.removeAttribute('href'); }
+		</script></body></html>
