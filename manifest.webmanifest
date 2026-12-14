@@ -33,7 +33,7 @@
   "description": "Notes on reverse engineering, malware analysis, and systems programming by Welsh Muhuri, a third year computer science student.",
   "lang": "en",
   "start_url": "/",
-  "theme_color": "#1f242b",
-  "background_color": "#1f242b",
+  "theme_color": "#131218",
+  "background_color": "#131218",
   "display": "standalone"
 }
