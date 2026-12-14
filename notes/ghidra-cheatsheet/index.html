@@ -151,16 +151,16 @@ console.log(
  contact sec@welsh.co.ke · /contact/
 
  easter egg: ↑ ↑ ↓ ↓ ← → ← → b a
- tip: run identify("your name") — this site will remember you.
+ tip: run identify("your name") to make this site remember you.
 `,
 	"color:#e8e6f5;font-family:monospace"
 );
 </script><script>
-/* the site remembers who reads it. localStorage only — no server, no analytics. */
+/* the site remembers who reads it. localStorage only: no server, no analytics. */
 window.identify = (name) => {
   if (typeof name !== "string" || !name.trim()) return console.log('%cusage: identify("your name")', "color:#e8898d");
   localStorage.setItem("visitor:name", name.trim().slice(0, 40));
-  console.log("%cidentity saved — the header will say hello next visit.", "color:#7fc8a9");
+  console.log("%cidentity saved. the header will say hello next visit.", "color:#7fc8a9");
 };
 window.forget = () => {
   localStorage.removeItem("visitor:name");
