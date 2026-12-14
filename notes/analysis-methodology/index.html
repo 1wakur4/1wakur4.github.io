@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><title>Analysis Methodology · l4in</title><meta name="description" content="Core principles for systematic malware analysis and reverse engineering"><meta name="author" content="Welsh Muhuri"><link rel="canonical" href="https://1wakur4.github.io/notes/analysis-methodology/"><link rel="alternate" type="application/rss+xml" title="l4in · Welsh Muhuri" href="https://1wakur4.github.io/rss.xml"><meta name="theme-color" content="#131218"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="l4in · Welsh Muhuri"><meta property="og:title" content="Analysis Methodology · l4in"><meta property="og:description" content="Core principles for systematic malware analysis and reverse engineering"><meta property="og:url" content="https://1wakur4.github.io/notes/analysis-methodology/"><meta property="og:image" content="https://1wakur4.github.io/lain/wires.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Analysis Methodology · l4in"><meta name="twitter:description" content="Core principles for systematic malware analysis and reverse engineering"><meta name="twitter:image" content="https://1wakur4.github.io/lain/wires.jpg"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="preload" href="/fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/spacegrotesk-400.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/_astro/Shell.DTPyIjfu.css"><style>.sheetpost[data-astro-cid-vex5zuxs]{max-width:760px;margin:0 auto;padding:26px 0 10px}.back[data-astro-cid-vex5zuxs]{font-family:var(--font-mono);letter-spacing:.18em;color:var(--dim);text-transform:lowercase;font-size:10.5px}.back[data-astro-cid-vex5zuxs]:hover{color:var(--red)}.sheetpost[data-astro-cid-vex5zuxs] h1[data-astro-cid-vex5zuxs]{font-family:var(--font-display);color:var(--paper);margin:10px 0 8px;font-size:25px;font-weight:800;line-height:1.2}.desc[data-astro-cid-vex5zuxs]{color:var(--text-2);font-size:14px}.meta[data-astro-cid-vex5zuxs]{border-top:1px dashed var(--line);flex-wrap:wrap;align-items:center;gap:14px;margin-top:14px;padding-top:12px;display:flex}.meta[data-astro-cid-vex5zuxs] time[data-astro-cid-vex5zuxs]{font-family:var(--font-mono);color:var(--dim);letter-spacing:.15em;font-size:10.5px}.tags[data-astro-cid-vex5zuxs]{flex-wrap:wrap;gap:9px;display:flex}.postnav[data-astro-cid-vex5zuxs]{flex-direction:column;gap:4px;margin-top:34px;display:flex}.postnav[data-astro-cid-vex5zuxs] span[data-astro-cid-vex5zuxs]:first-child{font-family:var(--font-mono);color:var(--dim);flex:0 0 72px;font-size:10px}@media (width<=560px){.sheetpost[data-astro-cid-vex5zuxs] h1[data-astro-cid-vex5zuxs]{font-size:21px}.card[data-astro-cid-vex5zuxs]{padding:14px 15px}}
+</style></head><body><div class="screen"><div class="sky" aria-hidden="true"></div><div class="scan" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div><a class="skip" href="#main">skip to content</a><header><div class="wrap"><div class="toprow"><div><a href="/" class="logo">l<i>4</i>in<span class="cur" aria-hidden="true"></span></a><div class="sub"><span id="hello"></span>welsh muhuri · present day… present time… <span id="clock">--:--:--</span></div></div><nav class="stickynav" aria-label="Main"><a class="snote" href="/posts/">notes</a><a class="snote" href="/notes/" aria-current="page">shelf</a><a class="snote" href="/cve/">cves</a><a class="snote" href="/services/">work</a><a class="snote" href="/contact/">contact</a><a class="snote" href="/about/">me</a><a class="snote" href="/search/">find</a></nav></div></div></header><main id="main"><div class="wrap" data-astro-cid-vex5zuxs><article class="sheetpost" data-astro-cid-vex5zuxs><header class="card tape" data-astro-cid-vex5zuxs><a class="back" href="/notes/" data-astro-cid-vex5zuxs>← the shelf</a><h1 data-astro-cid-vex5zuxs>Analysis Methodology</h1><p class="desc" data-astro-cid-vex5zuxs>Core principles for systematic malware analysis and reverse engineering</p><div class="meta" data-astro-cid-vex5zuxs><time datetime="2024-12-28T20:00:00.000Z" data-astro-cid-vex5zuxs>2024.12.28</time><span class="tags" data-astro-cid-vex5zuxs><a class="tag" href="/tags/malware-analysis/" data-astro-cid-vex5zuxs>#malware-analysis</a><a class="tag" href="/tags/reverse-engineering/" data-astro-cid-vex5zuxs>#reverse-engineering</a></span></div></header><div class="prose" data-pagefind-body data-astro-cid-vex5zuxs><p>Document the hypothesis before you test it. Record which tool failed and why — an unpacker that crashed on the TLS callback is a fact about the sample, not a dead end. Note the evasion patterns that repeat across samples, because the second occurrence is the one that tells you something.</p>
+<p>The goal is not only to answer the question. It is to leave behind a procedure that answers it again on the next binary, without you.</p></div><nav class="postnav" data-astro-cid-vex5zuxs><a class="note" href="/notes/objdump-cheatsheet/" data-astro-cid-vex5zuxs><span data-astro-cid-vex5zuxs>← newer</span><span class="t" data-astro-cid-vex5zuxs>objdump Cheat Sheet (Practitioner)</span></a><a class="note" href="/notes/binary-security-mechanisms/" data-astro-cid-vex5zuxs><span data-astro-cid-vex5zuxs>older →</span><span class="t" data-astro-cid-vex5zuxs>Binary Security Mechanisms</span></a></nav></article></div></main><footer><div class="wrap"><span>© 2026 welsh muhuri · l4in · written in nairobi, built with astro</span><span class="footlinks"><a href="/rss.xml">rss</a><a href="https://github.com/1wakur4" rel="me noopener" target="_blank">github</a><a href="/contact/">sec@welsh.co.ke</a></span></div></footer><nav class="bottomnav" aria-label="Primary"><a href="/" data-nav="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5M6 10v9h12v-9"></path></svg><span>home</span></a><a href="/posts/" data-nav="notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4"></path></svg><span>notes</span></a><a href="/notes/" data-nav="shelf" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v14H4zM13 5h7v14h-7z"></path></svg><span>shelf</span></a><a href="/services/" data-nav="work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM9 8V5h6v3"></path></svg><span>work</span></a><a href="/about/" data-nav="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.5-6 8-6s8 2 8 6"></path></svg><span>me</span></a></nav></div><div id="wire-modal" aria-hidden="true" data-astro-cid-v7mwg25w><div class="box" data-astro-cid-v7mwg25w><p class="jp" data-astro-cid-v7mwg25w>genzai, setsuzoku sarete imasu</p><p class="big" data-astro-cid-v7mwg25w>you found the wire.</p><p class="small" data-astro-cid-v7mwg25w>protocol 7 accepted. if you got here by typing arrows, you will enjoy<a href="/cve/" data-astro-cid-v7mwg25w>the cve log</a> more.</p><button id="wire-close" type="button" data-astro-cid-v7mwg25w>close [esc]</button></div></div><script type="module">var e=[`ArrowUp`,`ArrowUp`,`ArrowDown`,`ArrowDown`,`ArrowLeft`,`ArrowRight`,`ArrowLeft`,`ArrowRight`,`b`,`a`],t=0,n=document.getElementById(`wire-modal`),r=()=>n?.classList.add(`show`),i=()=>n?.classList.remove(`show`);addEventListener(`keydown`,n=>{let a=n.key.length===1?n.key.toLowerCase():n.key;t=a===e[t]?t+1:+(a===e[0]),t===e.length&&(t=0,r()),n.key===`Escape`&&i()}),document.getElementById(`wire-close`)?.addEventListener(`click`,i);</script><script>
+console.log(
+	`
+ ██╗      █████╗ ██╗███╗   ██╗
+ ██║     ██╔══██╗██║████╗  ██║
+ ██║     ███████║██║██╔██╗ ██║
+ ██║     ██╔══██║██║██║╚██╗██║
+ ███████╗██║  ██║██║██║ ╚████║
+ ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝
+
+ l4in · welsh muhuri · systems & security engineering
+ low-level: C / assembly / ELF internals · https://1wakur4.github.io
+
+ tools   ghidra · ida · x64dbg · radare2 · qemu
+ work    binary triage · web2 + web3 security · vuln research
+ contact sec@welsh.co.ke · /contact/
+
+ easter egg: ↑ ↑ ↓ ↓ ← → ← → b a
+ tip: run identify("your name") — this site will remember you.
+`,
+	"color:#e8e6f5;font-family:monospace"
+);
+</script><script>
+/* the site remembers who reads it. localStorage only — no server, no analytics. */
+window.identify = (name) => {
+  if (typeof name !== "string" || !name.trim()) return console.log('%cusage: identify("your name")', "color:#e8898d");
+  localStorage.setItem("visitor:name", name.trim().slice(0, 40));
+  console.log("%cidentity saved — the header will say hello next visit.", "color:#7fc8a9");
+};
+window.forget = () => {
+  localStorage.removeItem("visitor:name");
+  console.log("%cforgetting you now.", "color:#8a86a8");
+};
+</script><script>
+			const c = document.getElementById('clock');
+			if (c) setInterval(() => {
+				const d = new Date();
+				c.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+			}, 1000);
+			// greet returning visitors who introduced themselves in the console
+			try {
+				const who = localStorage.getItem('visitor:name');
+				const h = document.getElementById('hello');
+				if (who && h) h.textContent = 'hello ' + who + ' · ';
+			} catch (e) {}
+			const mq = document.getElementById('mq'); if (mq) mq.innerHTML += mq.innerHTML;
+			// "/" jumps to search, the way a terminal expects a prompt
+			addEventListener('keydown', e => {
+				if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) {
+					e.preventDefault();
+					location.href = '/search/';
+				}
+			});
+		</script></body></html>
