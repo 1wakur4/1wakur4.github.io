@@ -46,7 +46,7 @@ body{
   line-height:1.6;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
-  padding:24px;
+  padding:16px;
 }
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
@@ -59,68 +59,37 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
   background:
     repeating-linear-gradient(
       to bottom,
-      rgba(0,0,0,.28) 0px,
-      rgba(0,0,0,.28) 1px,
+      rgba(0,0,0,.16) 0px,
+      rgba(0,0,0,.16) 1px,
       rgba(0,0,0,0) 1px,
-      rgba(0,0,0,0) 3px
+      rgba(0,0,0,0) 4px
     );
-  opacity:.55;
-  animation:flicker 7s steps(60) infinite;
+  opacity:.16;
+  animation:flicker 9s steps(60) infinite;
 }
 .crt::after{
   content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,.45) 100%);
+  background:radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,.22) 100%);
 }
 @keyframes flicker{
-  0%,96%,100%{opacity:.55}
-  97%{opacity:.48}
-  98%{opacity:.58}
+  0%,96%,100%{opacity:.16}
+  97%{opacity:.13}
+  98%{opacity:.18}
 }
 body.crt-off .crt{display:none}
 @media (prefers-reduced-motion:reduce){
   .crt{animation:none}
 }
 
-/* ---------- browser window ---------- */
+/* ---------- shell ---------- */
 .window{
-  max-width:1440px;margin:0 auto;
+  width:94%;
+  max-width:1680px;
+  margin:0 auto;
   background:var(--panel-2);
   border:1px solid var(--line);
   box-shadow:0 40px 120px -40px #000, 0 0 0 1px rgba(255,255,255,.02) inset;
 }
-.chrome{
-  display:flex;align-items:center;gap:14px;
-  height:44px;padding:0 14px;
-  background:#12161c;
-  border-bottom:1px solid var(--line);
-}
-.lights{display:flex;gap:7px;flex:none}
-.lights i{width:9px;height:9px;border-radius:50%;display:block;opacity:.75}
-.lights i:nth-child(1){background:#6b3a3a}
-.lights i:nth-child(2){background:#6b5a32}
-.lights i:nth-child(3){background:#355c46}
-.tab{
-  display:flex;align-items:center;gap:8px;
-  padding:6px 12px;
-  border:1px solid var(--line);
-  background:#0b0e11;
-  color:var(--muted);
-  font-size:11px;letter-spacing:.04em;
-  white-space:nowrap;max-width:340px;overflow:hidden;
-}
-.tab b{color:var(--text);font-weight:400}
-.tab .dot{color:var(--amber)}
-.urlbar{
-  flex:1;min-width:0;
-  display:flex;align-items:center;gap:8px;
-  height:26px;padding:0 10px;
-  border:1px solid var(--line-soft);
-  background:#0b0e11;
-  color:var(--muted);font-size:11px;
-  overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
-}
-.urlbar .lock{color:var(--cyan-dim);flex:none}
-.urlbar .host{color:var(--text)}
 
 /* ---------- nav ---------- */
 .nav{
@@ -231,22 +200,23 @@ h1 .slash{color:var(--amber-dim)}
 .hero-art .wires{
   position:absolute;inset:0;
   background:url("lain/wires.jpg") center/cover no-repeat;
-  opacity:.34;
-  filter:saturate(.85) contrast(1.05);
+  opacity:.30;
+  filter:saturate(.95) contrast(1.05) brightness(1.1);
   mix-blend-mode:screen;
 }
 .hero-art .lain{
   position:absolute;inset:0;
   background:url("lain/lain.jpg") center right/cover no-repeat;
-  opacity:.92;
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.55) 28%,#000 62%);
-          mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.55) 28%,#000 62%);
+  opacity:1;
+  filter:brightness(1.42) contrast(1.06) saturate(1.12);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.7) 18%,#000 48%);
+          mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.7) 18%,#000 48%);
 }
 .hero-art::after{
   content:"";position:absolute;inset:0;
   background:
-    linear-gradient(to right,#0d1116 0%,rgba(13,17,22,.55) 22%,transparent 55%),
-    linear-gradient(to top,#0b0e11 0%,transparent 40%);
+    linear-gradient(to right,#0d1116 0%,rgba(13,17,22,.42) 16%,transparent 42%),
+    linear-gradient(to top,#0b0e11 0%,rgba(11,14,17,.35) 12%,transparent 30%);
 }
 .hero-art .artlabel{
   position:absolute;right:14px;bottom:12px;z-index:2;
@@ -256,7 +226,7 @@ h1 .slash{color:var(--amber-dim)}
 /* ---------- layout ---------- */
 .layout{
   display:grid;
-  grid-template-columns:340px minmax(0,1fr);
+  grid-template-columns:392px minmax(0,1fr);
   align-items:start;
 }
 .sidebar{
@@ -273,7 +243,7 @@ h1 .slash{color:var(--amber-dim)}
 }
 .card-head{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:9px 12px;
+  padding:9px 10px;white-space:nowrap;
   border-bottom:1px solid var(--line-soft);
   font-size:10px;letter-spacing:.16em;color:var(--muted);
 }
@@ -297,10 +267,10 @@ h1 .slash{color:var(--amber-dim)}
   content:"";position:absolute;inset:0;
   background:repeating-linear-gradient(to bottom,rgba(0,0,0,.35) 0 1px,transparent 1px 2px);
 }
-.stats{flex:1;min-width:0;display:grid;gap:2px;font-size:11px}
-.stat{display:flex;justify-content:space-between;gap:10px}
+.stats{flex:1;min-width:0;display:grid;gap:2px;font-size:10.5px}
+.stat{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
 .stat .k{color:var(--faint)}
-.stat .v{color:var(--text);text-align:right}
+.stat .v{color:var(--text);text-align:right;flex:none}
 .stat .v.hi{color:var(--amber)}
 .stat .v.ok{color:var(--cyan)}
 .pole{
@@ -316,10 +286,12 @@ h1 .slash{color:var(--amber-dim)}
 /* terminal */
 .term{background:#080b0e;border:1px solid var(--line)}
 .term-head{
-  display:flex;align-items:center;gap:8px;
-  padding:8px 12px;border-bottom:1px solid var(--line-soft);
-  font-size:10px;letter-spacing:.14em;color:var(--muted);
+  display:flex;align-items:center;gap:7px;
+  padding:8px 10px;border-bottom:1px solid var(--line-soft);
+  font-size:9.5px;letter-spacing:.1em;color:var(--muted);
+  white-space:nowrap;overflow:hidden;
 }
+.term-head>.tag{flex:none}
 .term-head .live{
   margin-left:auto;color:var(--cyan);font-size:9px;letter-spacing:.1em;
   display:flex;align-items:center;gap:6px;
@@ -541,7 +513,7 @@ h1 .slash{color:var(--amber-dim)}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
-  .layout{grid-template-columns:300px minmax(0,1fr)}
+  .layout{grid-template-columns:340px minmax(0,1fr)}
   .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .hero{grid-template-columns:1fr .85fr}
 }
@@ -570,10 +542,6 @@ h1 .slash{color:var(--amber-dim)}
 @media (max-width:640px){
   body{padding:0;font-size:12.5px}
   .window{border-left:none;border-right:none}
-  .chrome{height:40px;padding:0 10px;gap:10px}
-  .lights{display:none}
-  .tab{max-width:100%;flex:1}
-  .urlbar{display:none}
   .nav{padding:10px 12px;gap:10px;position:static}
   .navlinks{gap:12px;font-size:10.5px}
   .status{font-size:9.5px}
@@ -598,16 +566,6 @@ h1 .slash{color:var(--amber-dim)}
 <div class="crt" aria-hidden="true"></div>
 
 <div class="window">
-
-  <!-- browser chrome -->
-  <div class="chrome">
-    <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="tab"><span class="dot">●</span><b>1wakur4.github.io</b> // Layer_00</div>
-    <div class="urlbar">
-      <span class="lock">⌂</span>
-      <span><span class="host">https://1wakur4.github.io/</span></span>
-    </div>
-  </div>
 
   <!-- nav -->
   <nav class="nav">
