@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>1wakur4.github.io // Layer_00</title>
-<meta name="description" content="1WAKUR4 // THE WIRED — Hack The Box and CTF writeups by 1wakur4. Close the world, open the nExt.">
+<title>l4in: Welsh Muhuri, reverse engineering &amp; malware analysis</title>
+<meta name="description" content="Welsh Muhuri (l4in): reverse engineering, malware analysis and systems programming. Writeups on ELF internals, syscalls, CTFs and low-level C.">
 <link rel="icon" href="favicon.ico">
 <style>
 /* ---------- self-hosted type ---------- */
@@ -28,22 +28,22 @@
   --cyan-dim:#3f9e8f;
   --rust:#c96a3e;
   --text:#c8d0da;
-  --muted:#7c8794;
-  --faint:#4b5561;
+  --muted:#8b96a3;
+  --faint:#59636f;
   --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --pad:24px;
+  --pad:26px;
 }
 
 *{box-sizing:border-box}
 html,body{margin:0}
 body{
   background:
-    radial-gradient(1200px 600px at 70% -10%, #151b23 0%, transparent 70%),
+    radial-gradient(1400px 700px at 75% -15%, #141a22 0%, transparent 65%),
     var(--bg);
   color:var(--text);
   font-family:var(--mono);
   font-size:13px;
-  line-height:1.6;
+  line-height:1.65;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
   padding:16px;
@@ -53,39 +53,20 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 :focus-visible{outline:1px solid var(--amber);outline-offset:2px}
 ::selection{background:var(--amber);color:#0b0e11}
 
-/* ---------- CRT overlay ---------- */
+/* ---------- optional CRT, very subtle ---------- */
 .crt{
   position:fixed;inset:0;z-index:9999;pointer-events:none;
-  background:
-    repeating-linear-gradient(
-      to bottom,
-      rgba(0,0,0,.16) 0px,
-      rgba(0,0,0,.16) 1px,
-      rgba(0,0,0,0) 1px,
-      rgba(0,0,0,0) 4px
-    );
-  opacity:.16;
-  animation:flicker 9s steps(60) infinite;
-}
-.crt::after{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(ellipse at center, transparent 62%, rgba(0,0,0,.22) 100%);
-}
-@keyframes flicker{
-  0%,96%,100%{opacity:.16}
-  97%{opacity:.13}
-  98%{opacity:.18}
+  background:repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,.14) 0px, rgba(0,0,0,.14) 1px,
+    rgba(0,0,0,0) 1px, rgba(0,0,0,0) 4px);
+  opacity:.14;
 }
 body.crt-off .crt{display:none}
-@media (prefers-reduced-motion:reduce){
-  .crt{animation:none}
-}
 
 /* ---------- shell ---------- */
 .window{
-  width:94%;
-  max-width:1680px;
-  margin:0 auto;
+  width:94%;max-width:1680px;margin:0 auto;
   background:var(--panel-2);
   border:1px solid var(--line);
   box-shadow:0 40px 120px -40px #000, 0 0 0 1px rgba(255,255,255,.02) inset;
@@ -93,471 +74,289 @@ body.crt-off .crt{display:none}
 
 /* ---------- nav ---------- */
 .nav{
-  display:flex;align-items:center;gap:18px;
-  flex-wrap:wrap;
-  padding:10px 18px;
+  display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  padding:12px 20px;
   border-bottom:1px solid var(--line);
   background:var(--panel);
   position:sticky;top:0;z-index:40;
-  backdrop-filter:blur(4px);
 }
-.brand{
-  font-size:11px;letter-spacing:.18em;color:var(--amber);
-  white-space:nowrap;margin-right:6px;
-}
-.navlinks{display:flex;gap:16px;flex-wrap:wrap;font-size:11.5px}
-.navlinks a{
-  color:var(--muted);letter-spacing:.03em;
-  padding:2px 0;border-bottom:1px solid transparent;
-  transition:color .15s,border-color .15s;
-}
+.brand{font-size:15px;letter-spacing:.06em;color:var(--amber);white-space:nowrap}
+.brand span{color:var(--faint)}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}
+.navlinks a{color:var(--muted);padding:2px 0;border-bottom:1px solid transparent;transition:color .15s,border-color .15s}
 .navlinks a:hover{color:var(--amber);border-bottom-color:var(--amber)}
-.navlinks a .tilde{color:var(--faint)}
-.status{
-  margin-left:auto;
-  font-size:10.5px;color:var(--faint);
-  letter-spacing:.03em;
-  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
-}
-.status .k{color:var(--muted)}
-.status .ok{color:var(--cyan)}
-.status .sep{color:var(--line)}
+.nav-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.nav-right .crtbtn{font-size:10.5px;letter-spacing:.1em;color:var(--faint);border:1px solid var(--line);padding:4px 9px;transition:color .15s,border-color .15s}
+.nav-right .crtbtn:hover{color:var(--text);border-color:#3a4552}
+.nav-right .crtbtn[data-on="true"]{color:var(--cyan-dim);border-color:rgba(94,234,212,.3)}
 
 /* ---------- hero ---------- */
 .hero{
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
+  display:grid;grid-template-columns:1.08fr .92fr;
   border-bottom:1px solid var(--line);
-  min-height:360px;
-  background:linear-gradient(100deg,#0d1116 0%,#101620 55%,#0a0d11 100%);
+  min-height:390px;
+  background:linear-gradient(100deg,#0d1116 0%,#101620 58%,#0a0d11 100%);
 }
-.hero-copy{
-  padding:34px var(--pad) 30px;
-  display:flex;flex-direction:column;gap:16px;
-  justify-content:center;
-}
-.kicker{
-  font-size:10px;letter-spacing:.28em;color:var(--faint);
-}
+.hero-copy{padding:44px var(--pad) 38px;display:flex;flex-direction:column;gap:18px;justify-content:center}
+.kicker{font-size:10px;letter-spacing:.24em;color:var(--faint)}
 h1{
-  margin:0;
-  font-size:clamp(26px,3.2vw,42px);
-  line-height:1.08;
-  letter-spacing:.02em;
-  color:var(--amber);
-  font-weight:400;
-  text-shadow:0 0 24px rgba(229,169,60,.14);
+  margin:0;font-size:clamp(30px,3.4vw,46px);line-height:1.06;
+  letter-spacing:-.01em;color:var(--text);font-weight:400;
 }
-h1 .slash{color:var(--amber-dim)}
-.subline{
-  font-size:11px;letter-spacing:.16em;color:var(--cyan-dim);
+h1 .mark{color:var(--amber)}
+.role{font-size:12px;letter-spacing:.1em;color:var(--cyan-dim)}
+.tagline{font-size:13px;color:var(--muted);max-width:52ch;border-left:1px solid var(--line);padding-left:14px;margin:0}
+.links{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.linkbtn{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1px solid var(--line);padding:7px 12px;
+  font-size:10.5px;letter-spacing:.1em;color:var(--muted);
+  background:#0f141a;transition:border-color .15s,color .15s,background .15s;
 }
-.tagline{
-  font-size:12.5px;color:var(--muted);max-width:46ch;
-  border-left:1px solid var(--line);
-  padding-left:12px;
-}
-.chain{
-  display:inline-flex;align-items:center;gap:8px;
-  align-self:flex-start;
-  border:1px solid rgba(229,169,60,.4);
-  padding:6px 12px;
-  font-size:10.5px;letter-spacing:.12em;
-  color:var(--amber);
-}
-.chain .arw{color:var(--faint)}
-.snippet{
-  border-left:2px solid var(--amber-dim);
-  padding-left:12px;
-  font-size:11.5px;color:var(--muted);line-height:1.7;
-}
-.snippet .p{color:var(--cyan)}
-.snippet .c{color:var(--text)}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
-.btn{
-  border:1px solid var(--line);
-  padding:9px 16px;
-  font-size:10.5px;letter-spacing:.14em;
-  color:var(--text);
-  background:#0f141a;
-  transition:border-color .15s,color .15s,background .15s,transform .1s;
-}
-.btn:hover{border-color:var(--amber);color:var(--amber)}
-.btn:active{transform:translateY(1px)}
-.btn.primary{
-  border-color:rgba(229,169,60,.55);
-  color:var(--amber);
-  background:rgba(229,169,60,.06);
-}
-.btn.primary:hover{background:var(--amber);color:#0b0e11}
+.linkbtn:hover{border-color:var(--amber);color:var(--amber);background:rgba(229,169,60,.05)}
+.linkbtn .k{color:var(--faint);font-size:9.5px}
+.linkbtn:hover .k{color:var(--amber-dim)}
 
-/* hero art */
-.hero-art{
-  position:relative;overflow:hidden;
-  border-left:1px solid var(--line-soft);
-  min-height:300px;
+.hero-art{position:relative;overflow:hidden;border-left:1px solid var(--line-soft);min-height:320px}
+/* IMAGE SLOT 1: hero. Swap this url() to change the main Lain art. */
+.hero-art .art{
+  position:absolute;inset:0;
+  background:url("lain/lain1.webp") center right/cover no-repeat;
+  filter:brightness(1.16) contrast(1.04) saturate(1.06);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.75) 16%,#000 44%);
+          mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.75) 16%,#000 44%);
 }
+/* IMAGE SLOT 2: wire texture blended over the art. */
 .hero-art .wires{
   position:absolute;inset:0;
   background:url("lain/wires.jpg") center/cover no-repeat;
-  opacity:.30;
-  filter:saturate(.95) contrast(1.05) brightness(1.1);
-  mix-blend-mode:screen;
-}
-.hero-art .lain{
-  position:absolute;inset:0;
-  background:url("lain/lain.jpg") center right/cover no-repeat;
-  opacity:1;
-  filter:brightness(1.42) contrast(1.06) saturate(1.12);
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.7) 18%,#000 48%);
-          mask-image:linear-gradient(to right,transparent 0%,rgba(0,0,0,.7) 18%,#000 48%);
+  opacity:.16;filter:grayscale(.3) contrast(1.05);mix-blend-mode:screen;
 }
 .hero-art::after{
   content:"";position:absolute;inset:0;
   background:
-    linear-gradient(to right,#0d1116 0%,rgba(13,17,22,.42) 16%,transparent 42%),
-    linear-gradient(to top,#0b0e11 0%,rgba(11,14,17,.35) 12%,transparent 30%);
+    linear-gradient(to right,#0d1116 0%,rgba(13,17,22,.4) 14%,transparent 40%),
+    linear-gradient(to top,#0b0e11 0%,rgba(11,14,17,.3) 12%,transparent 30%);
 }
 .hero-art .artlabel{
-  position:absolute;right:14px;bottom:12px;z-index:2;
-  font-size:9.5px;letter-spacing:.2em;color:var(--faint);
+  position:absolute;right:16px;bottom:14px;z-index:2;
+  font-size:9.5px;letter-spacing:.18em;color:var(--faint);
 }
 
 /* ---------- layout ---------- */
-.layout{
-  display:grid;
-  grid-template-columns:392px minmax(0,1fr);
-  align-items:start;
-}
+.layout{display:grid;grid-template-columns:352px minmax(0,1fr);align-items:start}
 .sidebar{
   border-right:1px solid var(--line);
-  padding:18px;
+  padding:20px;
   display:flex;flex-direction:column;gap:16px;
-  position:relative;
+  position:sticky;top:57px;
 }
 
 /* card base */
-.card{
-  border:1px solid var(--line);
-  background:var(--panel);
-}
+.card{border:1px solid var(--line);background:var(--panel)}
 .card-head{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:9px 10px;white-space:nowrap;
+  padding:9px 12px;white-space:nowrap;
   border-bottom:1px solid var(--line-soft);
-  font-size:10px;letter-spacing:.16em;color:var(--muted);
+  font-size:10px;letter-spacing:.14em;color:var(--muted);
 }
-.card-head .tag{
-  color:var(--cyan-dim);font-size:9.5px;letter-spacing:.12em;
-  border:1px solid var(--line);padding:1px 6px;
-}
-.card-body{padding:12px}
+.card-head .tag{color:var(--cyan-dim);font-size:9.5px;letter-spacing:.1em;border:1px solid var(--line);padding:1px 6px}
+.card-body{padding:14px}
 
-/* telemetry */
-.tele{display:flex;gap:12px;align-items:flex-start}
+/* profile */
+.profile{display:flex;gap:13px;align-items:flex-start}
 .avatar{
-  width:56px;height:56px;flex:none;
-  border:1px solid var(--line);
-  background:url("lain/lain.jpg") 18% 42%/230% no-repeat;
-  image-rendering:pixelated;
-  filter:contrast(1.1) saturate(.9);
-  position:relative;
+  width:58px;height:58px;flex:none;border:1px solid var(--line);
+  background:url("lain/lain1.webp") 12% 22%/260% no-repeat;
+  filter:contrast(1.05) saturate(.95);
 }
-.avatar::after{
-  content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(to bottom,rgba(0,0,0,.35) 0 1px,transparent 1px 2px);
+.who .name{color:var(--text);font-size:12.5px}
+.who .sub{color:var(--faint);font-size:10.5px;letter-spacing:.04em}
+.bio{margin:14px 0 0;font-size:11.5px;line-height:1.7;color:var(--muted)}
+.bio b{color:var(--text);font-weight:400}
+.side-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.side-links a{
+  border:1px solid var(--line);padding:4px 9px;
+  font-size:10px;letter-spacing:.06em;color:var(--muted);background:#0f141a;
+  transition:border-color .15s,color .15s;
 }
-.stats{flex:1;min-width:0;display:grid;gap:2px;font-size:10.5px}
-.stat{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}
-.stat .k{color:var(--faint)}
-.stat .v{color:var(--text);text-align:right;flex:none}
-.stat .v.hi{color:var(--amber)}
-.stat .v.ok{color:var(--cyan)}
-.pole{
-  font-size:9px;line-height:1.1;color:var(--faint);
-  white-space:pre;flex:none;opacity:.8;
-}
-.ping{
-  margin-top:10px;padding-top:9px;border-top:1px solid var(--line-soft);
-  font-size:10px;color:var(--faint);letter-spacing:.03em;
-}
-.ping .ok{color:var(--cyan)}
+.side-links a:hover{border-color:var(--amber);color:var(--amber)}
+.side-links a.ghost{color:var(--faint);border-style:dashed}
 
-/* terminal */
+/* terminal: deliberately small */
 .term{background:#080b0e;border:1px solid var(--line)}
 .term-head{
   display:flex;align-items:center;gap:7px;
-  padding:8px 10px;border-bottom:1px solid var(--line-soft);
-  font-size:9.5px;letter-spacing:.1em;color:var(--muted);
-  white-space:nowrap;overflow:hidden;
+  padding:7px 11px;border-bottom:1px solid var(--line-soft);
+  font-size:9.5px;letter-spacing:.1em;color:var(--muted);white-space:nowrap;
 }
-.term-head>.tag{flex:none}
-.term-head .live{
-  margin-left:auto;color:var(--cyan);font-size:9px;letter-spacing:.1em;
-  display:flex;align-items:center;gap:6px;
-}
-.term-head .live::before{
-  content:"";width:5px;height:5px;background:var(--cyan);
-  box-shadow:0 0 8px var(--cyan);animation:pulse 2s infinite;
-}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.term-head .hint{margin-left:auto;color:var(--faint);font-size:9px}
 .term-body{
-  height:238px;overflow-y:auto;
-  padding:10px 12px;
-  font-size:11px;line-height:1.65;
+  height:132px;overflow-y:auto;padding:9px 11px;
+  font-size:10.5px;line-height:1.62;
   scrollbar-width:thin;scrollbar-color:var(--line) transparent;
 }
 .term-body::-webkit-scrollbar{width:6px}
 .term-body::-webkit-scrollbar-thumb{background:var(--line)}
 .line{white-space:pre-wrap;word-break:break-word}
-.line .p{color:var(--cyan)}
+.line .p{color:var(--cyan-dim)}
 .line .cmd{color:var(--text)}
 .line .amber{color:var(--amber)}
+.line .out{color:var(--muted)}
 .line .dim{color:var(--faint)}
 .line .rust{color:var(--rust)}
-.line .cy{color:var(--cyan)}
-.line .out{color:var(--muted)}
-.term-input-row{
-  display:flex;align-items:center;gap:8px;
-  padding:8px 12px 12px;
-  font-size:11px;
-}
-.term-input-row .p{color:var(--cyan);flex:none}
+.term-input-row{display:flex;align-items:center;gap:8px;padding:7px 11px 11px;font-size:10.5px}
+.term-input-row .p{color:var(--cyan-dim);flex:none}
 #termInput{
-  flex:1;min-width:0;
-  background:transparent;border:none;outline:none;
-  color:var(--text);font:inherit;
-  caret-color:var(--amber);
+  flex:1;min-width:0;background:transparent;border:none;outline:none;
+  color:var(--text);font:inherit;caret-color:var(--amber);
 }
 #termInput::placeholder{color:var(--faint)}
-.caret{
-  width:7px;height:14px;background:var(--amber);flex:none;
-  animation:blink 1.05s steps(1) infinite;
-}
-@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
-.term-hint{
-  padding:0 12px 10px;font-size:9.5px;color:var(--faint);
-  letter-spacing:.04em;
-}
 
-/* ---------- main column ---------- */
-.main{padding:20px var(--pad) 28px;min-width:0}
-.section+.section{margin-top:26px}
-.sec-head{
-  display:flex;align-items:center;gap:12px;
-  margin-bottom:14px;
-}
+/* ---------- main ---------- */
+.main{padding:22px var(--pad) 32px;min-width:0}
+.section+.section{margin-top:34px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:16px;flex-wrap:wrap}
 .sec-head h2{
-  margin:0;font-size:11px;letter-spacing:.18em;
-  color:var(--amber);font-weight:400;white-space:nowrap;
+  margin:0;font-size:14px;letter-spacing:.02em;color:var(--text);font-weight:400;
 }
-.sec-head .rule{flex:1;height:1px;background:var(--line)}
-.sec-head .count{font-size:10px;color:var(--faint);white-space:nowrap}
+.sec-head h2 em{color:var(--amber);font-style:normal}
+.sec-head .sub{font-size:10.5px;letter-spacing:.08em;color:var(--faint)}
+.sec-head .rule{flex:1;height:1px;background:var(--line);min-width:20px}
+.sec-head .count{font-size:10px;color:var(--faint);white-space:nowrap;letter-spacing:.06em}
 
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-
-/* writeup cards */
-.wcard{
-  border:1px solid var(--line);
-  background:var(--panel);
-  display:flex;flex-direction:column;
-  transition:border-color .16s,background .16s,transform .16s;
-  position:relative;
-}
-.wcard::before{
-  content:"";position:absolute;left:0;top:0;bottom:0;width:1px;
-  background:var(--amber);opacity:0;transition:opacity .16s;
-}
-.wcard:hover{border-color:#3a4552;background:#141a21;transform:translateY(-1px)}
-.wcard:hover::before{opacity:1}
-.wcard-head{
-  padding:12px 12px 10px;
-  border-bottom:1px solid var(--line-soft);
-}
-.wcard-layer{font-size:9.5px;letter-spacing:.16em;color:var(--faint)}
-.wcard-title{
-  margin:6px 0 0;font-size:12px;line-height:1.45;color:var(--text);font-weight:400;
-}
-.wcard-title b{color:var(--amber);font-weight:400}
-.badges{display:flex;flex-wrap:wrap;gap:5px;padding:9px 12px 0}
-.badge{
-  font-size:9px;letter-spacing:.09em;text-transform:lowercase;
-  border:1px solid var(--line);padding:1px 6px;color:var(--muted);
-}
-.badge.root{
-  color:var(--rust);border-color:rgba(201,106,62,.45);
-  background:rgba(201,106,62,.07);
-}
-.badge.pwn{color:#d98b6a;border-color:rgba(201,106,62,.3)}
-.badge.rev{color:#a9b8e8;border-color:rgba(140,160,220,.28)}
-.badge.web{color:var(--cyan-dim);border-color:rgba(94,234,212,.25)}
-.wcard-preview{
-  margin:10px 0 0;padding:0 12px 12px;
-  font-size:10.5px;line-height:1.55;color:var(--muted);
-}
-.wcard-preview .arrow{color:var(--amber-dim)}
-.hexdump{
-  margin:10px 12px 12px;
-  padding:8px 10px;
-  background:#080b0e;border:1px solid var(--line-soft);
-  font-size:9.5px;line-height:1.6;color:#8a6a3a;
-  overflow:hidden;white-space:pre;
-}
-.hexdump .a{color:var(--rust)}
-.wcard-foot{
-  margin-top:auto;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:8px 12px;border-top:1px solid var(--line-soft);
-  font-size:9.5px;color:var(--faint);letter-spacing:.05em;
-}
-.wcard-foot .go{color:var(--amber-dim)}
-.wcard:hover .wcard-foot .go{color:var(--amber)}
-
-/* code excerpt */
-.code{
-  margin:10px 12px 12px;padding:8px 10px;
-  background:#080b0e;border:1px solid var(--line-soft);
-  font-size:9.5px;line-height:1.6;color:#6f7f8f;white-space:pre;overflow:hidden;
-}
-.code .op{color:var(--cyan-dim)}
-.code .num{color:var(--amber-dim)}
-
-/* http chain */
-.flow{
-  margin:10px 12px 12px;padding:8px 10px;
-  background:#080b0e;border:1px solid var(--line-soft);
-  font-size:9.5px;line-height:1.7;color:#6f7f8f;white-space:pre;
-}
-.flow .hit{color:var(--rust)}
-.flow .ok{color:var(--cyan)}
-
-/* tools */
-.tool{
-  border:1px solid var(--line);background:var(--panel);
-  padding:12px;
-  transition:border-color .16s,background .16s;
-}
-.tool:hover{border-color:#3a4552;background:#141a21}
-.tool-name{color:var(--amber);font-size:11.5px;letter-spacing:.02em}
-.tool-name .br{color:var(--faint)}
-.tool-desc{margin-top:6px;font-size:10.5px;color:var(--muted);line-height:1.5}
-.tool-meta{margin-top:8px;font-size:9px;color:var(--faint);letter-spacing:.1em}
-
-/* filters */
-.filters{
-  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
-  margin-top:14px;padding-top:14px;border-top:1px solid var(--line-soft);
-}
-.filters .label{font-size:9.5px;letter-spacing:.16em;color:var(--faint);margin-right:4px}
+.filters{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.filters .label{font-size:9.5px;letter-spacing:.14em;color:var(--faint);margin-right:2px}
 .fbtn{
-  border:1px solid var(--line);
-  padding:5px 11px;font-size:9.5px;letter-spacing:.12em;
-  color:var(--muted);background:transparent;
+  border:1px solid var(--line);padding:5px 11px;
+  font-size:9.5px;letter-spacing:.1em;color:var(--muted);
   transition:color .15s,border-color .15s,background .15s;
 }
 .fbtn:hover{color:var(--text);border-color:#3a4552}
-.fbtn[aria-pressed="true"]{
-  color:var(--amber);border-color:rgba(229,169,60,.5);
-  background:rgba(229,169,60,.07);
+.fbtn[aria-pressed="true"]{color:var(--amber);border-color:rgba(229,169,60,.5);background:rgba(229,169,60,.07)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+
+/* writeup cards */
+.wcard{
+  border:1px solid var(--line);background:var(--panel);
+  display:flex;flex-direction:column;position:relative;overflow:hidden;
+  transition:border-color .16s,background .16s,transform .16s;
 }
-.empty{
-  display:none;
-  border:1px dashed var(--line-soft);
-  padding:18px;text-align:center;
-  font-size:10.5px;color:var(--faint);letter-spacing:.08em;
+.wcard::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:1px;
+  background:var(--amber);opacity:0;transition:opacity .16s;z-index:3;
 }
+.wcard:hover{border-color:#3a4552;background:#141a21;transform:translateY(-2px)}
+.wcard:hover::before{opacity:1}
+.thumb{
+  aspect-ratio:16/9;background-size:cover;background-position:center;
+  border-bottom:1px solid var(--line-soft);
+  filter:grayscale(.25) contrast(1.02) brightness(.92);
+  transition:filter .2s;
+}
+.wcard:hover .thumb{filter:grayscale(0) contrast(1.04) brightness(1)}
+.thumb-alt{
+  display:flex;align-items:center;justify-content:center;
+  background:
+    linear-gradient(135deg,#12161c 0%,#0d1116 100%);
+  position:relative;
+}
+.thumb-alt::after{
+  content:"";position:absolute;inset:0;
+  background:url("lain/lain-bw.webp") center 30%/cover no-repeat;   /* IMAGE SLOT 3: fallback tile art */
+  opacity:.18;filter:grayscale(1);
+}
+.thumb-mark{position:relative;z-index:2;font-size:11px;letter-spacing:.34em;color:#3a4450}
+.wcard-head{padding:12px 13px 0}
+.wcard-date{font-size:9.5px;letter-spacing:.12em;color:var(--faint)}
+.wcard-title{margin:6px 0 0;font-size:12.5px;line-height:1.45;color:var(--text);font-weight:400}
+.badges{display:flex;flex-wrap:wrap;gap:5px;padding:9px 13px 0}
+.badge{
+  font-size:9px;letter-spacing:.06em;
+  border:1px solid var(--line);padding:1px 6px;color:var(--muted);
+}
+.badge.rev{color:#a9b8e8;border-color:rgba(140,160,220,.28)}
+.badge.elf{color:var(--amber-dim);border-color:rgba(229,169,60,.28)}
+.badge.pwn{color:#d98b6a;border-color:rgba(201,106,62,.3)}
+.badge.web{color:var(--cyan-dim);border-color:rgba(94,234,212,.25)}
+.badge.mw{color:#c98fb0;border-color:rgba(200,140,180,.28)}
+.wcard-preview{margin:9px 0 0;padding:0 13px 12px;font-size:11px;line-height:1.6;color:var(--muted)}
+.wcard-foot{
+  margin-top:auto;padding:8px 13px;border-top:1px solid var(--line-soft);
+  font-size:10px;letter-spacing:.06em;color:var(--faint);
+}
+.wcard-foot .go{color:var(--amber-dim);transition:color .15s}
+.wcard:hover .wcard-foot .go{color:var(--amber)}
+.empty{display:none;border:1px dashed var(--line-soft);padding:22px;text-align:center;font-size:11px;color:var(--faint)}
 .empty.show{display:block}
+.is-hidden{display:none}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.proj{
+  border:1px solid var(--line);background:var(--panel);padding:16px;
+  display:flex;flex-direction:column;gap:9px;
+  transition:border-color .16s,background .16s;
+}
+.proj:hover{border-color:#3a4552;background:#141a21}
+.proj-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.proj-name{color:var(--amber);font-size:12.5px}
+.proj-year{font-size:9.5px;color:var(--faint);letter-spacing:.1em}
+.proj-desc{margin:0;font-size:11px;line-height:1.65;color:var(--muted)}
+.proj .stack{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+.proj .stack span{font-size:9px;letter-spacing:.06em;color:var(--faint);border:1px solid var(--line-soft);padding:1px 6px}
+.proj .go{font-size:10.5px;color:var(--amber-dim);letter-spacing:.04em;margin-top:4px}
+.proj:hover .go{color:var(--amber)}
 
 /* ---------- footer ---------- */
 .footer{
-  display:flex;justify-content:space-between;align-items:center;gap:16px;
-  flex-wrap:wrap;
-  padding:12px 18px;
-  border-top:1px solid var(--line);
-  background:var(--panel);
-  font-size:10px;color:var(--faint);letter-spacing:.06em;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  padding:14px 20px;border-top:1px solid var(--line);background:var(--panel);
+  font-size:10px;color:var(--faint);letter-spacing:.04em;
 }
-.footer .protocol{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.footer .protocol b{color:var(--muted);font-weight:400}
+.footer .left{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.footer b{color:var(--muted);font-weight:400}
 .footer .sep{color:var(--line)}
-.footer .toggles{display:flex;gap:7px;flex-wrap:wrap}
-.toggle{
-  border:1px solid var(--line);padding:4px 9px;
-  font-size:9.5px;letter-spacing:.1em;color:var(--muted);
-  transition:color .15s,border-color .15s;
-}
-.toggle:hover{color:var(--text);border-color:#3a4552}
-.toggle[data-on="true"]{color:var(--cyan);border-color:rgba(94,234,212,.4)}
-
-/* accent strip using crow.jpg */
-.strip{
-  height:64px;
-  border-top:1px solid var(--line);
-  position:relative;overflow:hidden;
-}
-.strip .img{
-  position:absolute;inset:0;
-  background:url("lain/crow.jpg") center 35%/cover no-repeat;
-  opacity:.22;filter:grayscale(.4) contrast(1.1);
-}
-.strip::after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(to bottom,#0b0e11,transparent 40%,#0b0e11);
-}
-.strip .cap{
-  position:absolute;left:18px;bottom:10px;z-index:2;
-  font-size:9px;letter-spacing:.22em;color:var(--faint);
-}
-
-.is-hidden{display:none!important}
 
 /* ---------- responsive ---------- */
-@media (max-width:1080px){
-  .layout{grid-template-columns:340px minmax(0,1fr)}
+@media (max-width:1200px){
   .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero{grid-template-columns:1fr .85fr}
+  .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:1080px){
+  .layout{grid-template-columns:300px minmax(0,1fr)}
+  .sidebar{position:static}
+  .hero{grid-template-columns:1fr .82fr}
 }
 @media (max-width:900px){
   body{padding:12px}
   .hero{grid-template-columns:1fr}
-  .hero-art{border-left:none;border-top:1px solid var(--line-soft);min-height:220px}
-  .hero-art .lain{
-    -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 45%);
-            mask-image:linear-gradient(to top,transparent 0%,#000 45%);
+  .hero-art{border-left:none;border-top:1px solid var(--line-soft);min-height:230px}
+  .hero-art .art{
+    -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 42%);
+            mask-image:linear-gradient(to top,transparent 0%,#000 42%);
   }
-  .hero-art::after{
-    background:linear-gradient(to top,#0b0e11 0%,rgba(13,17,22,.3) 45%,transparent 80%);
-  }
+  .hero-art::after{background:linear-gradient(to top,#0b0e11 0%,rgba(13,17,22,.28) 42%,transparent 78%)}
   .layout{grid-template-columns:1fr}
   .sidebar{border-right:none;border-bottom:1px solid var(--line)}
-  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .status{margin-left:0;width:100%;order:3}
 }
-@media (max-width:760px){
-  .sec-head{flex-wrap:wrap;gap:8px}
-  .sec-head h2{white-space:normal;font-size:10.5px;letter-spacing:.14em}
+@media (max-width:720px){
   .sec-head .rule{display:none}
-  .sec-head .count{margin-left:auto}
+  .projects{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   body{padding:0;font-size:12.5px}
   .window{border-left:none;border-right:none}
-  .nav{padding:10px 12px;gap:10px;position:static}
-  .navlinks{gap:12px;font-size:10.5px}
-  .status{font-size:9.5px}
-  .hero-copy{padding:24px 16px}
-  h1{font-size:28px}
+  .nav{padding:11px 13px;gap:12px;position:static}
+  .navlinks{gap:13px;font-size:11px}
+  .hero-copy{padding:26px 16px}
+  h1{font-size:29px}
   .grid-3{grid-template-columns:1fr}
-  .main{padding:16px 12px 22px}
-  .sidebar{padding:12px}
-  .footer{padding:12px;font-size:9px}
-  .hexdump,.code,.flow{font-size:9px}
-  .term-body{height:210px}
-}
-@media (max-width:400px){
-  .navlinks{gap:9px;font-size:10px}
-  h1{font-size:24px}
-  .chain{font-size:9px;letter-spacing:.06em;padding:5px 8px}
+  .main{padding:18px 14px 26px}
+  .sidebar{padding:14px}
+  .wcard-preview{font-size:10.5px}
+  .footer{padding:12px 14px;font-size:9px}
 }
 </style>
 </head>
@@ -569,52 +368,39 @@ h1 .slash{color:var(--amber-dim)}
 
   <!-- nav -->
   <nav class="nav">
-    <div class="brand">1WAKUR4<span style="color:var(--amber-dim)">//</span>WIRED</div>
+    <div class="brand">l4in<span>.</span></div>
     <div class="navlinks">
-      <a href="#"><span class="tilde">~/</span>home</a>
-      <a href="#"><span class="tilde">~/</span>writeups</a>
-      <a href="#"><span class="tilde">~/</span>tools</a>
-      <a href="#"><span class="tilde">~/</span>stats</a>
-      <a href="#"><span class="tilde">~/</span>terminal</a>
-      <a href="#"><span class="tilde">~/</span>archives</a>
-      <a href="#"><span class="tilde">~/</span>about_me</a>
+      <a href="#writeups">writeups</a>
+      <a href="#projects">projects</a>
+      <a href="https://github.com/1wakur4" target="_blank" rel="noopener">github</a>
+      <a href="rss.xml">rss</a>
     </div>
-    <div class="status">
-      <span><span class="k">NODE:</span> 127.0.0.1</span>
-      <span class="sep">•</span>
-      <span><span class="k">STATUS:</span> <span class="ok">CONNECTED</span></span>
-      <span class="sep">•</span>
-      <span><span class="k">CRT:</span> <span id="statusCrt" class="ok">[ON]</span></span>
-      <span class="sep">•</span>
-      <span><span class="k">AUDIO_HUM:</span> <span id="statusHum">[OFF]</span></span>
-      <span class="sep">•</span>
-      <span><span class="k">TIME:</span> <span id="clock">0x23:53:00</span></span>
+    <div class="nav-right">
+      <button class="crtbtn" id="btnCrt" data-on="true">crt: on</button>
     </div>
   </nav>
 
   <!-- hero -->
   <section class="hero">
     <div class="hero-copy">
-      <div class="kicker">LAYER_00 · NAVI INTERFACE</div>
-      <h1>1WAKUR4 <span class="slash">//</span> THE WIRED</h1>
-      <div class="subline">LAYER_00 // HACK THE BOX &amp; CTF WRITEUPS</div>
-      <p class="tagline">Close the world, Open the nExt. Present Day, Present Time.</p>
-      <div class="chain">
-        [RECON <span class="arw">→</span> FOOTHOLD <span class="arw">→</span> USER <span class="arw">→</span> PRIVESC <span class="arw">→</span> ROOT]
-      </div>
-      <div class="snippet">
-        <span class="p">1wakur4@wired:~$</span> cat manifesto.txt<br>
-        <span class="c">"No matter where you go, everyone's connected."</span>
-      </div>
-      <div class="actions">
-        <a class="btn primary" href="#writeups">[ BROWSE WRITEUPS ]</a>
-        <a class="btn" href="#terminal">[ ACTIVE SHELL: ~/terminal ]</a>
+      <div class="kicker">WELSH MUHURI</div>
+      <h1>l4in<span class="mark">.</span></h1>
+      <div class="role">reverse engineering · malware analysis · systems programming</div>
+      <p class="tagline">
+        Third-year computer science student in Nairobi. I write about ELF internals,
+        syscall-level reversing, kernel exploitation and CTF work with k0mrads.
+        Everything here is stuff I actually built or broke.
+      </p>
+      <div class="links">
+        <a class="linkbtn" href="https://github.com/1wakur4" target="_blank" rel="noopener"><span class="k">gh</span> github</a>
+        <a class="linkbtn" href="https://linkedin.com/in/welsh-muhuri" target="_blank" rel="noopener"><span class="k">in</span> linkedin</a>
+        <a class="linkbtn" href="https://x.com/muhuri_welsh" target="_blank" rel="noopener"><span class="k">x</span> twitter</a>
       </div>
     </div>
-    <div class="hero-art" role="img" aria-label="Lain Iwakura in a bear hoodie beneath a power line, overcast sky">
+    <div class="hero-art" role="img" aria-label="Lain Iwakura, hand raised, against a dark background">
+      <div class="art"></div>
       <div class="wires"></div>
-      <div class="lain"></div>
-      <div class="artlabel">LAIN.IWAKURA // NODE_127</div>
+      <div class="artlabel">lain</div>
     </div>
   </section>
 
@@ -625,52 +411,37 @@ h1 .slash{color:var(--amber-dim)}
     <aside class="sidebar">
 
       <div class="card">
-        <div class="card-head">
-          <span>WIRED NODE TELEMETRY</span>
-          <span class="tag">PSYCHE OS v7.02</span>
-        </div>
+        <div class="card-head"><span>PROFILE</span><span class="tag">nairobi</span></div>
         <div class="card-body">
-          <div class="tele">
-            <div class="avatar" aria-label="Lain avatar"></div>
-            <div class="stats">
-              <div class="stat"><span class="k">USER</span><span class="v hi">1wakur4</span></div>
-              <div class="stat"><span class="k">TEAM</span><span class="v">k0mrads</span></div>
-              <div class="stat"><span class="k">RANK</span><span class="v">PRO HACKER</span></div>
-              <div class="stat"><span class="k">BOXES ROOTED</span><span class="v hi">54</span></div>
-              <div class="stat"><span class="k">CTF POINTS</span><span class="v">14,280</span></div>
-              <div class="stat"><span class="k">COMMITS</span><span class="v">412 <span class="k">(elf-explorer)</span></span></div>
+          <div class="profile">
+            <div class="avatar" aria-hidden="true"></div>
+            <div class="who">
+              <div class="name">welsh muhuri</div>
+              <div class="sub">l4in · cs student</div>
             </div>
-            <pre class="pole" aria-hidden="true">  ╷ ╷ ╷
-──┼─┼─┼──
-  │ │ │
-  ╽ ╽ ╽</pre>
           </div>
-          <div class="ping">
-            [127.0.0.1 -&gt; htb] PING <span id="pingMs">14</span>ms... <span class="ok" id="pingOk">OK</span>
+          <p class="bio">
+            I build systems by day: Next.js apps, ELF parsers in C, a marketplace
+            for car dealers. By night I take them apart: kernel LPEs, ROP chains,
+            malware triage. Currently competing with <b>k0mrads</b>.
+          </p>
+          <div class="side-links">
+            <a href="https://github.com/1wakur4" target="_blank" rel="noopener">github</a>
+            <a href="https://linkedin.com/in/welsh-muhuri" target="_blank" rel="noopener">linkedin</a>
+            <a href="https://x.com/muhuri_welsh" target="_blank" rel="noopener">x</a>
           </div>
         </div>
       </div>
 
       <div class="term" id="terminal">
-        <div class="term-head">
-          <span>INTERACTIVE TERMINAL NAVI</span>
-          <span class="tag">[LIVE SHELL]</span>
-          <span class="live">PTY</span>
-        </div>
+        <div class="term-head"><span>shell</span><span class="hint">type help</span></div>
         <div class="term-body" id="termBody">
-          <div class="line"><span class="p">1wakur4@wired:~$</span> <span class="cmd">help</span></div>
-          <div class="line out">Commands: <span class="cy">ls</span>, <span class="cy">cat [post]</span>, <span class="cy">tags</span>, <span class="cy">root</span>, <span class="cy">whoami</span>, <span class="cy">tools</span>, <span class="cy">clear</span></div>
-          <div class="line"><span class="p">1wakur4@wired:~$</span> <span class="cmd">ls writeups/</span></div>
-          <div class="line out">- <span class="amber">Layer_01_navi.md</span>      [pwn/heap]</div>
-          <div class="line out">- <span class="amber">Layer_02_copland.md</span>   [rev/arm]</div>
-          <div class="line out">- <span class="amber">Layer_03_phantoma.md</span>   [web/rce]</div>
+          <div class="line out">A small offline shell. It reads the same writeup index you see on this page.</div>
         </div>
         <div class="term-input-row">
-          <span class="p">1wakur4@wired:~$</span>
-          <input id="termInput" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal input" placeholder="type help">
-          <span class="caret" aria-hidden="true"></span>
+          <span class="p">~$</span>
+          <input id="termInput" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal input" placeholder="help">
         </div>
-        <div class="term-hint">// sandbox shell — try: ls, cat Layer_01_navi.md, tags, whoami, root</div>
       </div>
 
     </aside>
@@ -680,621 +451,475 @@ h1 .slash{color:var(--amber-dim)}
 
       <section class="section" id="writeups">
         <div class="sec-head">
-          <h2>LAYER_01 // LATEST WRITEUPS &amp; LAB LOGS</h2>
+          <h2>Writeups <em>/</em> notes</h2>
           <span class="rule"></span>
-          <span class="count" id="wcount">—</span>
+          <span class="count" id="wcount">36 entries</span>
+        </div>
+
+        <div class="filters" role="group" aria-label="Filter writeups">
+          <span class="label">filter</span>
+        <button class="fbtn" data-filter="all" aria-pressed="true">all</button>
+        <button class="fbtn" data-filter="elf" aria-pressed="false">elf</button>
+        <button class="fbtn" data-filter="reverse-engineering" aria-pressed="false">reversing</button>
+        <button class="fbtn" data-filter="malware-analysis" aria-pressed="false">malware</button>
+        <button class="fbtn" data-filter="ctf" aria-pressed="false">ctf</button>
+        <button class="fbtn" data-filter="pwn" aria-pressed="false">pwn</button>
+        <button class="fbtn" data-filter="web" aria-pressed="false">web</button>
+        <button class="fbtn" data-filter="kernel" aria-pressed="false">kernel</button>
         </div>
 
         <div class="grid-3" id="wgrid">
-          <a class="wcard" href="/posts/malware-triage-101-static-analysis/" data-tags="rev">
+          <a class="wcard" href="posts/malware-triage-101-static-analysis/" data-tags="reverse-engineering malware-analysis">
+<div class="thumb" style="background-image:url('thumbs/malware-triage-101-static-analysis.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_01 · 2026-11-16</div>
+              <div class="wcard-date">2026-11-16</div>
               <h3 class="wcard-title">Malware Triage 101: How to Analyze a Suspicious File Without Running It</h3>
             </div>
-            <div class="badges">
-              <span class="badge">malware-analysis</span><span class="badge">static-analysis</span><span class="badge rev">reverse-engineering</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge mw">malware-analysis</span></div>
             <p class="wcard-preview">A step-by-step guide to triaging a suspicious file on Arch Linux with basic static analysis: hashing, strings, PE headers, packers, and CAPA,…</p>
-            <div class="code"><span class="dim">$</span> cat posts/malware-triage-101-static-analysis/index.md
-<span class="op">tags:</span> <span class="num">malware-analysis, static-analysis, reverse-engineering</span></div>
-            <div class="wcard-foot"><span>read · 5 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/mini-readelf-gluing-it-all-together/" data-tags="rev">
+          <a class="wcard" href="posts/mini-readelf-gluing-it-all-together/" data-tags="elf reverse-engineering kernel">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_02 · 2026-09-09</div>
+              <div class="wcard-date">2026-09-09</div>
               <h3 class="wcard-title">Mini-Readelf: Gluing It All Together</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">tooling</span>
-            </div>
+            <div class="badges"><span class="badge elf">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">kernel</span></div>
             <p class="wcard-preview">The capstone. Four parts of pieces, headers, sections, symbols, relocations, joined into one tool that reads any ELF. The only new mechanic is the…</p>
-            <div class="code"><span class="dim">$</span> cat posts/mini-readelf-gluing-it-all-together/index.md
-<span class="op">tags:</span> <span class="num">elf, reverse-engineering, tooling</span></div>
-            <div class="wcard-foot"><span>read · 8 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/relocations-how-pie-binaries-fix-their-addresses/" data-tags="rev">
+          <a class="wcard" href="posts/relocations-how-pie-binaries-fix-their-addresses/" data-tags="elf reverse-engineering kernel">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_03 · 2026-09-05</div>
+              <div class="wcard-date">2026-09-05</div>
               <h3 class="wcard-title">Relocations: How PIE Binaries Fix Their Addresses</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">systems-programming</span>
-            </div>
-            <p class="wcard-preview">A PIE binary can't write final addresses because ASLR moves it. The linker leaves placeholders and the loader patches them after mapping. That's a…</p>
-            <div class="code"><span class="dim">$</span> cat posts/relocations-how-pie-binaries-fix-their-addresses/index.md
-<span class="op">tags:</span> <span class="num">elf, reverse-engineering, systems-programming</span></div>
-            <div class="wcard-foot"><span>read · 6 min</span><span class="go">cat →</span></div>
+            <div class="badges"><span class="badge elf">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">kernel</span></div>
+            <p class="wcard-preview">A PIE binary can&#x27;t write final addresses because ASLR moves it. The linker leaves placeholders and the loader patches them after mapping. That&#x27;s a…</p>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/symbol-tables-what-function-names-actually-are/" data-tags="rev kernel">
+          <a class="wcard" href="posts/symbol-tables-what-function-names-actually-are/" data-tags="elf reverse-engineering kernel">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_04 · 2026-09-04</div>
+              <div class="wcard-date">2026-09-04</div>
               <h3 class="wcard-title">Symbol Tables: What Function Names Actually Are</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">systems-programming</span>
-            </div>
-            <p class="wcard-preview">Function names in a binary are just entries in a table. Two tables actually: .symtab and .dynsym. Here's what each is for, how the struct works,…</p>
-            <div class="code"><span class="dim">$</span> cat posts/symbol-tables-what-function-names-actually-are/index.md
-<span class="op">tags:</span> <span class="num">elf, reverse-engineering, systems-programming</span></div>
-            <div class="wcard-foot"><span>read · 7 min</span><span class="go">cat →</span></div>
+            <div class="badges"><span class="badge elf">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">kernel</span></div>
+            <p class="wcard-preview">Function names in a binary are just entries in a table. Two tables actually: .symtab and .dynsym. Here&#x27;s what each is for, how the struct works,…</p>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/building-a-custom-elf-loader-in-c/" data-tags="rev kernel">
+          <a class="wcard" href="posts/building-a-custom-elf-loader-in-c/" data-tags="elf reverse-engineering kernel">
+<div class="thumb" style="background-image:url('thumbs/building-a-custom-elf-loader-in-c.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_05 · 2026-09-03</div>
+              <div class="wcard-date">2026-09-03</div>
               <h3 class="wcard-title">Building a Custom ELF Loader from Scratch, in C</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">systems-programming</span>
-            </div>
-            <p class="wcard-preview">You type ./program and the kernel loads it. Here's how that works: we build a userspace ELF loader in ~300 lines of C that maps PT_LOAD segments,…</p>
-            <div class="code"><span class="dim">$</span> cat posts/building-a-custom-elf-loader-in-c/index.md
-<span class="op">tags:</span> <span class="num">elf, reverse-engineering, systems-programming</span></div>
-            <div class="wcard-foot"><span>read · 12 min</span><span class="go">cat →</span></div>
+            <div class="badges"><span class="badge elf">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">kernel</span></div>
+            <p class="wcard-preview">You type ./program and the kernel loads it. Here&#x27;s how that works: we build a userspace ELF loader in ~300 lines of C that maps PT_LOAD segments,…</p>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/parsing-elf-binaries-in-c/" data-tags="rev kernel">
+          <a class="wcard" href="posts/parsing-elf-binaries-in-c/" data-tags="elf reverse-engineering kernel">
+<div class="thumb" style="background-image:url('thumbs/parsing-elf-binaries-in-c.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_06 · 2026-09-01</div>
+              <div class="wcard-date">2026-09-01</div>
               <h3 class="wcard-title">Parsing ELF Binaries in C</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">systems-programming</span>
-            </div>
+            <div class="badges"><span class="badge elf">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">kernel</span></div>
             <p class="wcard-preview">The first step to actually understanding what runs on your machine: read an ELF file yourself. No libelf, no readelf, just mmap and pointer casts.…</p>
-            <div class="code"><span class="dim">$</span> cat posts/parsing-elf-binaries-in-c/index.md
-<span class="op">tags:</span> <span class="num">elf, reverse-engineering, systems-programming</span></div>
-            <div class="wcard-foot"><span>read · 8 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/easy-elf-reversing-kr/" data-tags="rev">
+          <a class="wcard" href="posts/easy-elf-reversing-kr/" data-tags="elf reverse-engineering">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_07 · 2026-08-06</div>
+              <div class="wcard-date">2026-08-06</div>
               <h3 class="wcard-title">Easy Elf (reversing.kr)</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">elf</span><span class="badge rev">reverse-engineering</span>
-            </div>
+            <div class="badges"><span class="badge elf">elf</span><span class="badge rev">reverse-engineering</span></div>
             <p class="wcard-preview">Find the password that makes the binary print `Correct!`.</p>
-            <div class="code"><span class="dim">$</span> cat posts/easy-elf-reversing-kr/index.md
-<span class="op">tags:</span> <span class="num">elf, reverse-engineering</span></div>
-            <div class="wcard-foot"><span>read · 5 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/why-c-still-matters-in-reverse-engineering/" data-tags="rev">
+          <a class="wcard" href="posts/why-c-still-matters-in-reverse-engineering/" data-tags="reverse-engineering kernel">
+<div class="thumb" style="background-image:url('thumbs/why-c-still-matters-in-reverse-engineering.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_08 · 2026-06-30</div>
+              <div class="wcard-date">2026-06-30</div>
               <h3 class="wcard-title">Why C still matters for Reverse Engineering</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">reverse-engineering</span><span class="badge">systems-programming</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge">kernel</span></div>
             <p class="wcard-preview">C is still the GOAT of reverse engineering</p>
-            <div class="code"><span class="dim">$</span> cat posts/why-c-still-matters-in-reverse-engineering/index.md
-<span class="op">tags:</span> <span class="num">reverse-engineering, systems-programming</span></div>
-            <div class="wcard-foot"><span>read · 8 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/mastering-syscall-level-reversing-pt2/" data-tags="rev kernel">
+          <a class="wcard" href="posts/mastering-syscall-level-reversing-pt2/" data-tags="reverse-engineering kernel">
+<div class="thumb" style="background-image:url('thumbs/mastering-syscall-level-reversing-pt2.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_09 · 2026-06-26</div>
+              <div class="wcard-date">2026-06-26</div>
               <h3 class="wcard-title">Syscall-Level Reversing, Part 2: Unhooking and Direct Syscalls</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">reverse-engineering</span><span class="badge">os-internals</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge">kernel</span></div>
             <p class="wcard-preview">Edr and AV products hook ntdll to sit between a program and the kernel. Here is how that hooking works, how it gets spotted, and how direct…</p>
-            <div class="code"><span class="dim">$</span> cat posts/mastering-syscall-level-reversing-pt2/index.md
-<span class="op">tags:</span> <span class="num">reverse-engineering, os-internals</span></div>
-            <div class="wcard-foot"><span>read · 10 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/mastering-syscall-level-reversing/" data-tags="rev kernel">
+          <a class="wcard" href="posts/mastering-syscall-level-reversing/" data-tags="reverse-engineering kernel">
+<div class="thumb" style="background-image:url('thumbs/mastering-syscall-level-reversing.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_10 · 2026-06-15</div>
+              <div class="wcard-date">2026-06-15</div>
               <h3 class="wcard-title">Syscall-Level Reversing, Part 1: Why the Kernel Boundary Matters</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">reverse-engineering</span><span class="badge">os-internals</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge">kernel</span></div>
             <p class="wcard-preview">What actually happens when a program asks the kernel for something, how to recognise a syscall in a disassembly, and why malware unhooks this…</p>
-            <div class="code"><span class="dim">$</span> cat posts/mastering-syscall-level-reversing/index.md
-<span class="op">tags:</span> <span class="num">reverse-engineering, os-internals</span></div>
-            <div class="wcard-foot"><span>read · 8 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/introduction-to-web-services-and-apis-pt1/" data-tags="web">
+          <a class="wcard" href="posts/introduction-to-web-services-and-apis-pt1/" data-tags="ctf web">
+<div class="thumb" style="background-image:url('thumbs/introduction-to-web-services-and-apis-pt1.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_11 · 2026-06-01</div>
+              <div class="wcard-date">2026-06-01</div>
               <h3 class="wcard-title">Introduction to Web Services and APIs</h3>
             </div>
-            <div class="badges">
-              <span class="badge web">web-security</span><span class="badge">backend</span>
-            </div>
-            <p class="wcard-preview">Web Services vs APIs, what's the difference? In this post, I break down XML-RPC, JSON-RPC, SOAP, REST and more with real code examples</p>
-            <div class="code"><span class="dim">$</span> cat posts/introduction-to-web-services-and-apis-pt1/index.md
-<span class="op">tags:</span> <span class="num">web-security, backend</span></div>
-            <div class="wcard-foot"><span>read · 6 min</span><span class="go">cat →</span></div>
+            <div class="badges"><span class="badge">ctf</span><span class="badge web">web</span></div>
+            <p class="wcard-preview">Web Services vs APIs, what&#x27;s the difference? In this post, I break down XML-RPC, JSON-RPC, SOAP, REST and more with real code examples</p>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/building-welsh-motorhub-buyer-request-funnel/" data-tags="web">
+          <a class="wcard" href="posts/building-welsh-motorhub-buyer-request-funnel/" data-tags="web">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_12 · 2026-05-28</div>
-              <h3 class="wcard-title">Building Welsh Motorhub's Buyer Request Funnel</h3>
+              <div class="wcard-date">2026-05-28</div>
+              <h3 class="wcard-title">Building Welsh Motorhub&#x27;s Buyer Request Funnel</h3>
             </div>
-            <div class="badges">
-              <span class="badge">backend</span><span class="badge web">web-development</span>
-            </div>
+            <div class="badges"><span class="badge web">web</span></div>
             <p class="wcard-preview">How I built a request-driven car marketplace flow in Kenya: buyer privacy, dealer offer limits, WhatsApp routing, and admin controls.</p>
-            <div class="code"><span class="dim">$</span> cat posts/building-welsh-motorhub-buyer-request-funnel/index.md
-<span class="op">tags:</span> <span class="num">backend, web-development</span></div>
-            <div class="wcard-foot"><span>read · 3 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/cve-2026-31431-copy-fail/" data-tags="kernel">
+          <a class="wcard" href="posts/cve-2026-31431-copy-fail/" data-tags="kernel">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_13 · 2026-05-10</div>
+              <div class="wcard-date">2026-05-10</div>
               <h3 class="wcard-title">Copy Fail: CVE-2026-31431 (TryHackMe)</h3>
             </div>
-            <div class="badges">
-              <span class="badge">os-internals</span><span class="badge">vulnerability-research</span><span class="badge">tryhackme</span><span class="badge root">tryhackme</span>
-            </div>
-            <p class="wcard-preview">Exploit copy-fail, a kernel LPE that corrupts any file's page cache to gain root in seconds.</p>
-            <div class="code"><span class="dim">$</span> cat posts/cve-2026-31431-copy-fail/index.md
-<span class="op">tags:</span> <span class="num">os-internals, vulnerability-research, tryhackme</span></div>
-            <div class="wcard-foot"><span>read · 8 min</span><span class="go">cat →</span></div>
+            <div class="badges"><span class="badge">kernel</span></div>
+            <p class="wcard-preview">Exploit copy-fail, a kernel LPE that corrupts any file&#x27;s page cache to gain root in seconds.</p>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/rop-emporium-ret2win/" data-tags="pwn rev">
+          <a class="wcard" href="posts/rop-emporium-ret2win/" data-tags="reverse-engineering pwn">
+<div class="thumb" style="background-image:url('thumbs/rop-emporium-ret2win.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_14 · 2026-04-15</div>
+              <div class="wcard-date">2026-04-15</div>
               <h3 class="wcard-title">ret2win</h3>
             </div>
-            <div class="badges">
-              <span class="badge pwn">binary-exploitation</span><span class="badge">x86</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge pwn">pwn</span></div>
             <p class="wcard-preview">Overflowing ret2win from ROP Emporium: checksec first, cyclic() to find the 40-byte offset, then one gadget address into the win function.</p>
-            <div class="code"><span class="dim">$</span> cat posts/rop-emporium-ret2win/index.md
-<span class="op">tags:</span> <span class="num">binary-exploitation, x86</span></div>
-            <div class="wcard-foot"><span>read · 4 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/the-go-shebang-scripting-without-the-compile-run-friction/" data-tags="">
+          <a class="wcard" href="posts/the-go-shebang-scripting-without-the-compile-run-friction/" data-tags="kernel">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_15 · 2026-04-13</div>
+              <div class="wcard-date">2026-04-13</div>
               <h3 class="wcard-title">The Go Shebang: Scripting Without the Compile-Run Friction</h3>
             </div>
-            <div class="badges">
-              <span class="badge">systems-programming</span>
-            </div>
+            <div class="badges"><span class="badge">kernel</span></div>
             <p class="wcard-preview">In traditional Unix Scripting, the `#!` (shebang) tells the kernel which interpreter to use for the file. For Go, which is a compiled language,…</p>
-            <div class="code"><span class="dim">$</span> cat posts/the-go-shebang-scripting-without-the-compile-run-friction/index.md
-<span class="op">tags:</span> <span class="num">systems-programming</span></div>
-            <div class="wcard-foot"><span>read · 3 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/c-from-the-trenches-breaking-the-stack/" data-tags="pwn">
+          <a class="wcard" href="posts/c-from-the-trenches-breaking-the-stack/" data-tags="pwn kernel">
+<div class="thumb" style="background-image:url('thumbs/c-from-the-trenches-breaking-the-stack.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_16 · 2026-04-09</div>
+              <div class="wcard-date">2026-04-09</div>
               <h3 class="wcard-title">C from the trenches: breaking the stack</h3>
             </div>
-            <div class="badges">
-              <span class="badge pwn">binary-exploitation</span><span class="badge">tooling</span><span class="badge">systems-programming</span>
-            </div>
+            <div class="badges"><span class="badge pwn">pwn</span><span class="badge">kernel</span></div>
             <p class="wcard-preview">A deep dive into how C handles memory and how we can use buffer overflows to hijack program execution.</p>
-            <div class="code"><span class="dim">$</span> cat posts/c-from-the-trenches-breaking-the-stack/index.md
-<span class="op">tags:</span> <span class="num">binary-exploitation, tooling, systems-programming</span></div>
-            <div class="wcard-foot"><span>read · 4 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/building-my-first-multiboot-toy-kernel-x86-c-assembly/" data-tags="rev kernel">
+          <a class="wcard" href="posts/building-my-first-multiboot-toy-kernel-x86-c-assembly/" data-tags="reverse-engineering kernel">
+<div class="thumb" style="background-image:url('thumbs/building-my-first-multiboot-toy-kernel-x86-c-assembly.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_17 · 2026-02-24</div>
+              <div class="wcard-date">2026-02-24</div>
               <h3 class="wcard-title">Building My First Multiboot Toy Kernel (x86, C + Assembly)</h3>
             </div>
-            <div class="badges">
-              <span class="badge">systems-programming</span><span class="badge">assembly</span><span class="badge">x86</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge">kernel</span></div>
             <p class="wcard-preview">How I built a 32-bit freestanding toy kernel that boots through GRUB, enters C cleanly, and now handles CPU exceptions through GDT+IDT setup.</p>
-            <div class="code"><span class="dim">$</span> cat posts/building-my-first-multiboot-toy-kernel-x86-c-assembly/index.md
-<span class="op">tags:</span> <span class="num">systems-programming, assembly, x86</span></div>
-            <div class="wcard-foot"><span>read · 3 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/tryhackme-cloud-security-pitfalls-writeup/" data-tags="">
+          <a class="wcard" href="posts/tryhackme-cloud-security-pitfalls-writeup/" data-tags="reverse-engineering">
+<div class="thumb" style="background-image:url('thumbs/tryhackme-cloud-security-pitfalls-writeup.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_18 · 2026-01-30</div>
+              <div class="wcard-date">2026-01-30</div>
               <h3 class="wcard-title">Cloud security pitfalls: the misconfigurations that ship by default</h3>
             </div>
-            <div class="badges">
-              <span class="badge">cloud-security</span><span class="badge">detection-engineering</span><span class="badge">tryhackme</span><span class="badge root">tryhackme</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span></div>
             <p class="wcard-preview">A friendly, SOC-focused walkthrough of cloud migration risks, shared responsibility, logging challenges, and practical monitoring takeaways.</p>
-            <div class="code"><span class="dim">$</span> cat posts/tryhackme-cloud-security-pitfalls-writeup/index.md
-<span class="op">tags:</span> <span class="num">cloud-security, detection-engineering, tryhackme</span></div>
-            <div class="wcard-foot"><span>read · 5 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/tryhackme-first-shift-ctf-probably-just-fine/" data-tags="">
+          <a class="wcard" href="posts/tryhackme-first-shift-ctf-probably-just-fine/" data-tags="malware-analysis ctf">
+<div class="thumb" style="background-image:url('thumbs/tryhackme-first-shift-ctf-probably-just-fine.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_19 · 2026-01-27</div>
+              <div class="wcard-date">2026-01-27</div>
               <h3 class="wcard-title">Probably Just Fine (First Shift CTF)</h3>
             </div>
-            <div class="badges">
-              <span class="badge">malware-analysis</span><span class="badge">detection-engineering</span><span class="badge">recon</span><span class="badge root">tryhackme</span>
-            </div>
-            <p class="wcard-preview">A step-by-step SOC investigation through TryHackMe's First Shift CTF scenario, covering threat intel lookups, file hash analysis, and…</p>
-            <div class="code"><span class="dim">$</span> cat posts/tryhackme-first-shift-ctf-probably-just-fine/index.md
-<span class="op">tags:</span> <span class="num">malware-analysis, detection-engineering, recon</span></div>
-            <div class="wcard-foot"><span>read · 3 min</span><span class="go">cat →</span></div>
+            <div class="badges"><span class="badge mw">malware-analysis</span><span class="badge">ctf</span></div>
+            <p class="wcard-preview">A step-by-step SOC investigation through TryHackMe&#x27;s First Shift CTF scenario, covering threat intel lookups, file hash analysis, and…</p>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/binary-whisper-binary-analysis/" data-tags="rev crypto">
+          <a class="wcard" href="posts/binary-whisper-binary-analysis/" data-tags="reverse-engineering ctf">
+<div class="thumb" style="background-image:url('thumbs/binary-whisper-binary-analysis.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_20 · 2026-01-24</div>
+              <div class="wcard-date">2026-01-24</div>
               <h3 class="wcard-title">Binary Whisper: Beginner Binary Analysis Walkthrough</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">reverse-engineering</span><span class="badge">static-analysis</span><span class="badge">cryptography</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge">ctf</span></div>
             <p class="wcard-preview">A friendly, step-by-step writeup of the Binary Whisper challenge using basic static analysis and a tiny XOR decode script.</p>
-            <div class="code"><span class="dim">$</span> cat posts/binary-whisper-binary-analysis/index.md
-<span class="op">tags:</span> <span class="num">reverse-engineering, static-analysis, cryptography</span></div>
-            <div class="wcard-foot"><span>read · 3 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/tryhackme-x86-architecture-overview-writeup/" data-tags="rev kernel">
+          <a class="wcard" href="posts/tryhackme-x86-architecture-overview-writeup/" data-tags="reverse-engineering malware-analysis kernel">
+<div class="thumb" style="background-image:url('thumbs/tryhackme-x86-architecture-overview-writeup.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_21 · 2026-01-01</div>
+              <div class="wcard-date">2026-01-01</div>
               <h3 class="wcard-title">x86 architecture for malware analysis</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">reverse-engineering</span><span class="badge">malware-analysis</span><span class="badge">x86</span><span class="badge root">tryhackme</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge mw">malware-analysis</span><span class="badge">kernel</span></div>
             <p class="wcard-preview">x86 fundamentals for reverse engineering: registers and their ABI roles, the stack frame, memory layout, and how a buffer on the stack turns into…</p>
-            <div class="code"><span class="dim">$</span> cat posts/tryhackme-x86-architecture-overview-writeup/index.md
-<span class="op">tags:</span> <span class="num">reverse-engineering, malware-analysis, x86</span></div>
-            <div class="wcard-foot"><span>read · 8 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/tryhackme-obfuscation-principles-writeup/" data-tags="rev">
+          <a class="wcard" href="posts/tryhackme-obfuscation-principles-writeup/" data-tags="reverse-engineering malware-analysis">
+<div class="thumb" style="background-image:url('thumbs/tryhackme-obfuscation-principles-writeup.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_22 · 2025-12-31</div>
+              <div class="wcard-date">2025-12-31</div>
               <h3 class="wcard-title">Obfuscation principles: how malware hides from a scanner</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">reverse-engineering</span><span class="badge">malware-analysis</span><span class="badge">detection-engineering</span><span class="badge root">tryhackme</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge mw">malware-analysis</span></div>
             <p class="wcard-preview">Obfuscation techniques used to evade AV: string concatenation, encoding, dead code and control-flow flattening, plus the build-and-upload loop…</p>
-            <div class="code"><span class="dim">$</span> cat posts/tryhackme-obfuscation-principles-writeup/index.md
-<span class="op">tags:</span> <span class="num">reverse-engineering, malware-analysis, detection-engineering</span></div>
-            <div class="wcard-foot"><span>read · 11 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/tryhackme-cyber-kill-chain-writeup/" data-tags="">
+          <a class="wcard" href="posts/tryhackme-cyber-kill-chain-writeup/" data-tags="ctf">
+<div class="thumb" style="background-image:url('thumbs/tryhackme-cyber-kill-chain-writeup.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_23 · 2025-12-28</div>
+              <div class="wcard-date">2025-12-28</div>
               <h3 class="wcard-title">The Cyber Kill Chain, phase by phase</h3>
             </div>
-            <div class="badges">
-              <span class="badge">recon</span><span class="badge">detection-engineering</span><span class="badge">tryhackme</span><span class="badge root">tryhackme</span>
-            </div>
-            <p class="wcard-preview">TryHackMe's Cyber Kill Chain room: all seven phases, what each one leaves behind that you can actually detect, and the 2013 Target breach replayed…</p>
-            <div class="code"><span class="dim">$</span> cat posts/tryhackme-cyber-kill-chain-writeup/index.md
-<span class="op">tags:</span> <span class="num">recon, detection-engineering, tryhackme</span></div>
-            <div class="wcard-foot"><span>read · 11 min</span><span class="go">cat →</span></div>
+            <div class="badges"><span class="badge">ctf</span></div>
+            <p class="wcard-preview">TryHackMe&#x27;s Cyber Kill Chain room: all seven phases, what each one leaves behind that you can actually detect, and the 2013 Target breach replayed…</p>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/tryhackme-exploitation-with-curl-hoperation-eggsploit/" data-tags="web crypto">
+          <a class="wcard" href="posts/tryhackme-exploitation-with-curl-hoperation-eggsploit/" data-tags="ctf">
+<div class="thumb" style="background-image:url('thumbs/tryhackme-exploitation-with-curl-hoperation-eggsploit.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_24 · 2025-12-26</div>
+              <div class="wcard-date">2025-12-26</div>
               <h3 class="wcard-title">Web hacking with nothing but cURL</h3>
             </div>
-            <div class="badges">
-              <span class="badge">tooling</span><span class="badge web">web-security</span><span class="badge">password-security</span><span class="badge root">tryhackme</span>
-            </div>
-            <p class="wcard-preview">A hands-on walkthrough of TryHackMe's cURL exploitation room - learning HTTP requests, POST data, cookies, sessions, and brute force attacks from…</p>
-            <div class="code"><span class="dim">$</span> cat posts/tryhackme-exploitation-with-curl-hoperation-eggsploit/index.md
-<span class="op">tags:</span> <span class="num">tooling, web-security, password-security</span></div>
-            <div class="wcard-foot"><span>read · 4 min</span><span class="go">cat →</span></div>
+            <div class="badges"><span class="badge">ctf</span></div>
+            <p class="wcard-preview">A hands-on walkthrough of TryHackMe&#x27;s cURL exploitation room - learning HTTP requests, POST data, cookies, sessions, and brute force attacks from…</p>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/n8n-cve-2025-68613-expression-injection/" data-tags="web">
+          <a class="wcard" href="posts/n8n-cve-2025-68613-expression-injection/" data-tags="ctf">
+<div class="thumb" style="background-image:url('thumbs/n8n-cve-2025-68613-expression-injection.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_25 · 2025-12-25</div>
+              <div class="wcard-date">2025-12-25</div>
               <h3 class="wcard-title">n8n CVE-2025-68613: from workflow expression to remote code execution</h3>
             </div>
-            <div class="badges">
-              <span class="badge">vulnerability-research</span><span class="badge">automation</span><span class="badge web">web-security</span>
-            </div>
+            <div class="badges"><span class="badge">ctf</span></div>
             <p class="wcard-preview">CVE-2025-68613: how an n8n workflow node that evaluates an untrusted field becomes remote code execution, what the expression sandbox does not…</p>
-            <div class="code"><span class="dim">$</span> cat posts/n8n-cve-2025-68613-expression-injection/index.md
-<span class="op">tags:</span> <span class="num">vulnerability-research, automation, web-security</span></div>
-            <div class="wcard-foot"><span>read · 6 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/advent-of-ctf-2025-day-5-kramazon/" data-tags="web">
+          <a class="wcard" href="posts/advent-of-ctf-2025-day-5-kramazon/" data-tags="ctf">
+<div class="thumb" style="background-image:url('thumbs/advent-of-ctf-2025-day-5-kramazon.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_26 · 2025-12-22</div>
+              <div class="wcard-date">2025-12-22</div>
               <h3 class="wcard-title">Advent of CTF 2025: Day 5 - Kramazon</h3>
             </div>
-            <div class="badges">
-              <span class="badge web">web-security</span><span class="badge">ctf</span>
-            </div>
+            <div class="badges"><span class="badge">ctf</span></div>
             <p class="wcard-preview">Web exploitation challenge targeting a malicious e-commerce platform with cookie manipulation and privilege escalation vulnerabilities.</p>
-            <div class="code"><span class="dim">$</span> cat posts/advent-of-ctf-2025-day-5-kramazon/index.md
-<span class="op">tags:</span> <span class="num">web-security, ctf</span></div>
-            <div class="wcard-foot"><span>read · 4 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/advent-of-ctf-2025-day-1-mission-begins/" data-tags="crypto">
+          <a class="wcard" href="posts/advent-of-ctf-2025-day-1-mission-begins/" data-tags="ctf">
+<div class="thumb" style="background-image:url('thumbs/advent-of-ctf-2025-day-1-mission-begins.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_27 · 2025-12-21</div>
+              <div class="wcard-date">2025-12-21</div>
               <h3 class="wcard-title">Advent of CTF 2025: Day 1 - The Mission Begins</h3>
             </div>
-            <div class="badges">
-              <span class="badge">tooling</span><span class="badge">cryptography</span><span class="badge">ctf</span>
-            </div>
+            <div class="badges"><span class="badge">ctf</span></div>
             <p class="wcard-preview">A beginner-friendly cryptography challenge involving multi-step encoding conversion using CyberChef to decode binary data into the final flag.</p>
-            <div class="code"><span class="dim">$</span> cat posts/advent-of-ctf-2025-day-1-mission-begins/index.md
-<span class="op">tags:</span> <span class="num">tooling, cryptography, ctf</span></div>
-            <div class="wcard-foot"><span>read · 3 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/advent-of-ctf-2025-day-2-first-strike/" data-tags="">
+          <a class="wcard" href="posts/advent-of-ctf-2025-day-2-first-strike/" data-tags="ctf">
+<div class="thumb" style="background-image:url('thumbs/advent-of-ctf-2025-day-2-first-strike.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_28 · 2025-12-21</div>
+              <div class="wcard-date">2025-12-21</div>
               <h3 class="wcard-title">Advent of CTF 2025: Day 2 - The First Strike</h3>
             </div>
-            <div class="badges">
-              <span class="badge">forensics</span><span class="badge">recon</span><span class="badge">ctf</span>
-            </div>
+            <div class="badges"><span class="badge">ctf</span></div>
             <p class="wcard-preview">Network forensics challenge analyzing FTP traffic to identify compromised credentials during a Krampus Syndicate intrusion attempt.</p>
-            <div class="code"><span class="dim">$</span> cat posts/advent-of-ctf-2025-day-2-first-strike/index.md
-<span class="op">tags:</span> <span class="num">forensics, recon, ctf</span></div>
-            <div class="wcard-foot"><span>read · 3 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/advent-of-ctf-2025-day-3-syndicate-infrastructure/" data-tags="">
+          <a class="wcard" href="posts/advent-of-ctf-2025-day-3-syndicate-infrastructure/" data-tags="ctf">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_29 · 2025-12-21</div>
+              <div class="wcard-date">2025-12-21</div>
               <h3 class="wcard-title">Advent of CTF 2025: Day 3 - Syndicate Infrastructure</h3>
             </div>
-            <div class="badges">
-              <span class="badge">recon</span><span class="badge">ctf</span>
-            </div>
+            <div class="badges"><span class="badge">ctf</span></div>
             <p class="wcard-preview">Advanced DNS reconnaissance challenge involving SPF and DKIM record analysis to uncover hidden infrastructure used by the Krampus Syndicate.</p>
-            <div class="code"><span class="dim">$</span> cat posts/advent-of-ctf-2025-day-3-syndicate-infrastructure/index.md
-<span class="op">tags:</span> <span class="num">recon, ctf</span></div>
-            <div class="wcard-foot"><span>read · 4 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/advent-of-ctf-2025-day-4-elfs-wager/" data-tags="rev crypto">
+          <a class="wcard" href="posts/advent-of-ctf-2025-day-4-elfs-wager/" data-tags="reverse-engineering ctf">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_30 · 2025-12-21</div>
-              <h3 class="wcard-title">Advent of CTF 2025: Day 4 - The Elf's Wager</h3>
+              <div class="wcard-date">2025-12-21</div>
+              <h3 class="wcard-title">Advent of CTF 2025: Day 4 - The Elf&#x27;s Wager</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">reverse-engineering</span><span class="badge">static-analysis</span><span class="badge">tooling</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge">ctf</span></div>
             <p class="wcard-preview">Reverse engineering challenge involving static analysis of a stripped ELF binary with anti-debugging measures and XOR-based authentication.</p>
-            <div class="code"><span class="dim">$</span> cat posts/advent-of-ctf-2025-day-4-elfs-wager/index.md
-<span class="op">tags:</span> <span class="num">reverse-engineering, static-analysis, tooling</span></div>
-            <div class="wcard-foot"><span>read · 5 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/tryhackme-django-cve-2025-64459/" data-tags="web">
+          <a class="wcard" href="posts/tryhackme-django-cve-2025-64459/" data-tags="ctf">
+<div class="thumb" style="background-image:url('thumbs/tryhackme-django-cve-2025-64459.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_31 · 2025-12-21</div>
+              <div class="wcard-date">2025-12-21</div>
               <h3 class="wcard-title">Django CVE-2025-64459: ORM filter injection</h3>
             </div>
-            <div class="badges">
-              <span class="badge">vulnerability-research</span><span class="badge web">web-security</span><span class="badge">tryhackme</span><span class="badge root">tryhackme</span>
-            </div>
+            <div class="badges"><span class="badge">ctf</span></div>
             <p class="wcard-preview">A friendly walkthrough of Django CVE-2025-64459 - understanding and exploiting ORM query parameter injection vulnerabilities in web applications.</p>
-            <div class="code"><span class="dim">$</span> cat posts/tryhackme-django-cve-2025-64459/index.md
-<span class="op">tags:</span> <span class="num">vulnerability-research, web-security, tryhackme</span></div>
-            <div class="wcard-foot"><span>read · 4 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/nahamcon-winter-ctf-2025-crypto-writeups/" data-tags="crypto">
+          <a class="wcard" href="posts/nahamcon-winter-ctf-2025-crypto-writeups/" data-tags="ctf">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_32 · 2025-12-19</div>
+              <div class="wcard-date">2025-12-19</div>
               <h3 class="wcard-title">NahamCon Winter CTF 2025: Crypto Challenge Writeups</h3>
             </div>
-            <div class="badges">
-              <span class="badge">cryptography</span><span class="badge">ctf</span>
-            </div>
+            <div class="badges"><span class="badge">ctf</span></div>
             <p class="wcard-preview">Two classical-cipher challenges from NahamCon Winter CTF 2025, including the Linear Lines affine cipher and how a 26x26 key space falls to brute…</p>
-            <div class="code"><span class="dim">$</span> cat posts/nahamcon-winter-ctf-2025-crypto-writeups/index.md
-<span class="op">tags:</span> <span class="num">cryptography, ctf</span></div>
-            <div class="wcard-foot"><span>read · 4 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/nahamcon-winter-ctf-2025-mobile-writeups/" data-tags="rev">
+          <a class="wcard" href="posts/nahamcon-winter-ctf-2025-mobile-writeups/" data-tags="reverse-engineering ctf">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_33 · 2025-12-19</div>
+              <div class="wcard-date">2025-12-19</div>
               <h3 class="wcard-title">NahamCon Winter CTF 2025: Mobile Security Challenge Writeups</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">reverse-engineering</span><span class="badge">mobile-security</span><span class="badge">ctf</span>
-            </div>
+            <div class="badges"><span class="badge rev">reverse-engineering</span><span class="badge">ctf</span></div>
             <p class="wcard-preview">Detailed writeups for mobile security challenges from NahamCon Winter CTF 2025, covering Android APK reverse engineering, vulnerability analysis,…</p>
-            <div class="code"><span class="dim">$</span> cat posts/nahamcon-winter-ctf-2025-mobile-writeups/index.md
-<span class="op">tags:</span> <span class="num">reverse-engineering, mobile-security, ctf</span></div>
-            <div class="wcard-foot"><span>read · 6 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/rootme-elf-x86-0-protection/" data-tags="rev">
+          <a class="wcard" href="posts/rootme-elf-x86-0-protection/" data-tags="elf reverse-engineering">
+<div class="thumb thumb-alt"><span class="thumb-mark">l4in</span></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_34 · 2025-12-18</div>
+              <div class="wcard-date">2025-12-18</div>
               <h3 class="wcard-title">Static analysis of an ELF x86 binary (Root Me)</h3>
             </div>
-            <div class="badges">
-              <span class="badge rev">elf</span><span class="badge rev">reverse-engineering</span><span class="badge">static-analysis</span>
-            </div>
+            <div class="badges"><span class="badge elf">elf</span><span class="badge rev">reverse-engineering</span></div>
             <p class="wcard-preview">Systematic reverse engineering approach for unprotected ELF binaries using static analysis techniques and Ghidra decompilation</p>
-            <div class="code"><span class="dim">$</span> cat posts/rootme-elf-x86-0-protection/index.md
-<span class="op">tags:</span> <span class="num">elf, reverse-engineering, static-analysis</span></div>
-            <div class="wcard-foot"><span>read · 3 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/tryhackme-web-attack-forensics-drone-alone/" data-tags="web">
+          <a class="wcard" href="posts/tryhackme-web-attack-forensics-drone-alone/" data-tags="ctf">
+<div class="thumb" style="background-image:url('thumbs/tryhackme-web-attack-forensics-drone-alone.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_35 · 2025-12-16</div>
+              <div class="wcard-date">2025-12-16</div>
               <h3 class="wcard-title">Web attack forensics: reading the Drone Alone logs</h3>
             </div>
-            <div class="badges">
-              <span class="badge web">web-security</span><span class="badge">forensics</span><span class="badge">detection-engineering</span><span class="badge root">tryhackme</span>
-            </div>
+            <div class="badges"><span class="badge">ctf</span></div>
             <p class="wcard-preview">Blue team pass over the TryHackMe Web Attack Forensics room in Splunk: separating scan noise from a request that succeeded, and following a…</p>
-            <div class="code"><span class="dim">$</span> cat posts/tryhackme-web-attack-forensics-drone-alone/index.md
-<span class="op">tags:</span> <span class="num">web-security, forensics, detection-engineering</span></div>
-            <div class="wcard-foot"><span>read · 5 min</span><span class="go">cat →</span></div>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
-
-          <a class="wcard" href="/posts/tryhackme-passwords-cracking-christmas/" data-tags="crypto">
+          <a class="wcard" href="posts/tryhackme-passwords-cracking-christmas/" data-tags="ctf">
+<div class="thumb" style="background-image:url('thumbs/tryhackme-passwords-cracking-christmas.webp')"></div>
             <div class="wcard-head">
-              <div class="wcard-layer">LAYER_36 · 2025-12-15</div>
+              <div class="wcard-date">2025-12-15</div>
               <h3 class="wcard-title">Passwords: a cracking Christmas</h3>
             </div>
-            <div class="badges">
-              <span class="badge">cryptography</span><span class="badge">password-security</span><span class="badge">tryhackme</span><span class="badge root">tryhackme</span>
-            </div>
-            <p class="wcard-preview">TryHackMe's Passwords - A Cracking Christmas: weak passphrase against a fast hash, the same password reused across two containers, and the…</p>
-            <div class="code"><span class="dim">$</span> cat posts/tryhackme-passwords-cracking-christmas/index.md
-<span class="op">tags:</span> <span class="num">cryptography, password-security, tryhackme</span></div>
-            <div class="wcard-foot"><span>read · 5 min</span><span class="go">cat →</span></div>
+            <div class="badges"><span class="badge">ctf</span></div>
+            <p class="wcard-preview">TryHackMe&#x27;s Passwords - A Cracking Christmas: weak passphrase against a fast hash, the same password reused across two containers, and the…</p>
+            <div class="wcard-foot"><span class="go">Read →</span></div>
           </a>
         </div>
-        <div class="empty" id="wempty">// no writeups in this layer</div>
+        <div class="empty" id="wempty">no writeups match this tag</div>
       </section>
 
-      <section class="section" id="tools">
+      <section class="section" id="projects">
         <div class="sec-head">
-          <h2>LAYER_02 // REVERSE ENGINEERING &amp; TOOLS</h2>
+          <h2>Projects</h2>
           <span class="rule"></span>
-          <span class="count" id="tcount">—</span>
+          <span class="sub">things I maintain</span>
         </div>
 
-        <div class="grid-3" id="tgrid">
-          <div class="tool" data-tags="rev">
-            <div class="tool-name">[ <span>elf-explorer</span> <span class="br">]</span></div>
-            <div class="tool-desc">C/ELF header mapping &amp; section analyzer.</div>
-            <div class="tool-meta">REV · C · MIT</div>
-          </div>
-          <div class="tool" data-tags="pwn">
-            <div class="tool-name">[ <span>libc-heap-helper</span> <span class="br">]</span></div>
-            <div class="tool-desc">glibc heap exploitation scripts.</div>
-            <div class="tool-meta">PWN · PYTHON · MIT</div>
-          </div>
-          <div class="tool" data-tags="rev">
-            <div class="tool-name">[ <span>reverse-cheatsheet</span> <span class="br">]</span></div>
-            <div class="tool-desc">Assembly &amp; syscall reference.</div>
-            <div class="tool-meta">REV · ASM · CC0</div>
-          </div>
-        </div>
-        <div class="empty" id="tempty">// no tools in this layer</div>
+        <div class="projects">
+          <a class="proj" href="https://duncanproperties.co.ke" target="_blank" rel="noopener">
+            <div class="proj-top"><span class="proj-name">Duncan Properties</span><span class="proj-year">2026</span></div>
+            <p class="proj-desc">
+              Property listings site for a Kenyan realtor. WordPress theme work plus a
+              custom MU-plugin for filtered search, schema markup and sitemap generation.
+              Cut load time with query caching and image pipelines; moved the site to
+              first-page rankings for local property searches.
+            </p>
+            <div class="stack"><span>wordpress</span><span>php</span><span>mu-plugin</span><span>seo</span><span>core web vitals</span></div>
+            <span class="go">duncanproperties.co.ke →</span>
+          </a>
 
-        <div class="filters" role="group" aria-label="Filter writeups and tools">
-          <span class="label">Filters:</span>
-          <button class="fbtn" data-filter="all" aria-pressed="true">ALL</button>
-          <button class="fbtn" data-filter="pwn" aria-pressed="false">PWN</button>
-          <button class="fbtn" data-filter="rev" aria-pressed="false">REV</button>
-          <button class="fbtn" data-filter="web" aria-pressed="false">WEB</button>
-          <button class="fbtn" data-filter="kernel" aria-pressed="false">KERNEL</button>
-          <button class="fbtn" data-filter="crypto" aria-pressed="false">CRYPTO</button>
+          <a class="proj" href="https://github.com/1wakur4/elf-explorer" target="_blank" rel="noopener">
+            <div class="proj-top"><span class="proj-name">elf-explorer</span><span class="proj-year">2026</span></div>
+            <p class="proj-desc">
+              A C tool that parses ELF binaries directly: header fields, program headers,
+              section table, symbol tables and string tables. Built as a learning vehicle
+              for the ELF format and then extended to map relocations for PIE binaries.
+            </p>
+            <div class="stack"><span>c</span><span>elf</span><span>binutils</span><span>linux</span></div>
+            <span class="go">github.com/1wakur4 →</span>
+          </a>
+
+          <a class="proj" href="https://bidgari.com" target="_blank" rel="noopener">
+            <div class="proj-top"><span class="proj-name">Bidgari</span><span class="proj-year">2026</span></div>
+            <p class="proj-desc">
+              Automotive marketplace for dealers and buyers. Next.js frontend, Postgres
+              with Prisma, listing ingestion and image storage on R2. Handles buyer
+              request funnels and per-dealer inventory views.
+            </p>
+            <div class="stack"><span>next.js</span><span>typescript</span><span>postgres</span><span>prisma</span><span>r2</span></div>
+            <span class="go">bidgari.com →</span>
+          </a>
         </div>
       </section>
 
     </main>
   </div>
 
-  <div class="strip" aria-hidden="true">
-    <div class="img"></div>
-    <div class="cap">// THE WIRED IS ALWAYS LISTENING</div>
-  </div>
-
   <!-- footer -->
   <footer class="footer">
-    <div class="protocol">
-      <span><b>PROTOCOL:</b> COPLAND</span>
-      <span class="sep">//</span>
-      <span>IPV6</span>
-      <span class="sep">//</span>
-      <span>1wakur4.github.io</span>
-      <span class="sep">•</span>
-      <span>Serial Experiments Lain theme</span>
+    <div class="left">
+      <b>l4in</b><span class="sep">·</span><span>welsh muhuri</span>
+      <span class="sep">·</span><span>nairobi</span>
     </div>
-    <div class="toggles">
-      <button class="toggle" id="btnCrt" data-on="true">[ CRT: ON ]</button>
-      <button class="toggle" id="btnSound" data-on="false">[ SOUND: OFF ]</button>
-      <button class="toggle" id="btnTelemetry" data-on="true">[ TELEMETRY: ACTIVE ]</button>
+    <div class="left">
+      <a href="https://github.com/1wakur4" target="_blank" rel="noopener">github</a>
+      <span class="sep">·</span><a href="rss.xml">rss</a>
+      <span class="sep">·</span><span>2026</span>
     </div>
   </footer>
 
 </div>
 
 <script>
-(function () {
+(() => {
   "use strict";
 
-  var $  = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-
-  /* ============ CLOCK ============ */
-  var clock = $("#clock");
-  var t = 23 * 3600 + 53 * 60; // start 23:53:00
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function tick() {
-    t = (t + 1) % 86400;
-    var h = Math.floor(t / 3600), m = Math.floor((t % 3600) / 60), s = t % 60;
-    clock.textContent = "0x" + pad(h) + ":" + pad(m) + ":" + pad(s);
-  }
-  setInterval(tick, 1000);
-
-  /* ============ PING ============ */
-  var pingMs = $("#pingMs"), pingOk = $("#pingOk");
-  setInterval(function () {
-    var ms = 11 + Math.floor(Math.random() * 8);
-    pingMs.textContent = ms;
-    pingOk.textContent = "OK";
-  }, 4200);
+  var $  = (s, r) => (r || document).querySelector(s);
+  var $$ = (s, r) => Array.prototype.slice.call((r || document).querySelectorAll(s));
 
   /* ============ TERMINAL ============ */
-  var body = $("#termBody");
+  var body  = $("#termBody");
   var input = $("#termInput");
-  var history = [];
+  var history_ = [];
   var hIndex = -1;
+
+  var POSTS = $$("#wgrid .wcard").map((c) => ({
+      slug: (c.getAttribute("href") || "").replace(/^posts\//, "").replace(/\/$/, ""),
+      title: $(".wcard-title", c)?.textContent || "",
+      date: $(".wcard-date", c)?.textContent || "",
+      tags: (c.getAttribute("data-tags") || "").split(/\s+/).filter(Boolean)
+    }));
 
   function scrollDown() { body.scrollTop = body.scrollHeight; }
 
   function print(html, cls) {
     var d = document.createElement("div");
-    d.className = "line" + (cls ? " " + cls : "");
+    d.className = `line${cls ? ` ${cls}` : ""}`;
     d.innerHTML = html;
     body.appendChild(d);
     scrollDown();
@@ -1303,246 +928,117 @@ h1 .slash{color:var(--amber-dim)}
   function echo(cmd) {
     var d = document.createElement("div");
     d.className = "line";
-    d.innerHTML = '<span class="p">1wakur4@wired:~$</span> <span class="cmd"></span>';
+    d.innerHTML = '<span class="p">~$</span> <span class="cmd"></span>';
     d.querySelector(".cmd").textContent = cmd;
     body.appendChild(d);
   }
 
-  var FILES = {
-    "Layer_01_navi.md": {
-      head: "Layer_01 // Box: NAVI (Insane — Pwn & Kernel)",
-      lines: [
-        "RECON   : port 80 -> /dev/debug exposed",
-        "FOOTHOLD: heap overflow in parse_packet()",
-        "USER    : leak module base, bypass KASLR",
-        "PRIVESC : modprobe_path overwrite",
-        "ROOT    : uid=0(root) gid=0(root)",
-        "",
-        "Writeup: 18 min read · tags: pwn kernel heap htb"
-      ]
-    },
-    "Layer_02_copland.md": {
-      head: "Layer_02 // Box: COPLAND (Hard — Reverse Engineering)",
-      lines: [
-        "BINARY  : elf_explorer (ARM64, stripped)",
-        "STATIC  : objdump -d -> check_key()",
-        "CRYPTO  : XOR key recovered from .data",
-        "FLAG    : HTB{c0p1and_...}",
-        "",
-        "Writeup: 22 min read · tags: rev arm crypto"
-      ]
-    },
-    "Layer_03_phantoma.md": {
-      head: "Layer_03 // Box: PHANTOMA (Medium — Web Exploitation)",
-      lines: [
-        "RECON   : /.git/config exposed",
-        "SSRF    : internal metadata reachable",
-        "RCE     : SSTI -> {{7*7}} == 49",
-        "SHELL   : /admin 302 -> reverse shell",
-        "",
-        "Writeup: 12 min read · tags: web rce ssrf"
-      ]
-    }
-  };
-
   function cmdHelp() {
-    print('Commands: <span class="cy">ls</span>, <span class="cy">cat [post]</span>, <span class="cy">tags</span>, <span class="cy">root</span>, <span class="cy">whoami</span>, <span class="cy">tools</span>, <span class="cy">clear</span>', "out");
+    print("commands: <span class='amber'>ls</span> <span class='amber'>cat &lt;slug&gt;</span> <span class='amber'>tags</span> <span class='amber'>whoami</span> <span class='amber'>clear</span>", "out");
   }
+
   function cmdLs() {
-    print("- <span class='amber'>Layer_01_navi.md</span>      [pwn/heap]", "out");
-    print("- <span class='amber'>Layer_02_copland.md</span>   [rev/arm]", "out");
-    print("- <span class='amber'>Layer_03_phantoma.md</span>   [web/rce]", "out");
+    POSTS.forEach((p) => {
+      print(`- <span class='amber'>${p.slug}</span>  <span class='dim'>${p.date}</span>`, "out");
+    });
   }
+
   function cmdCat(arg) {
-    if (!arg) { print("usage: cat [post]   e.g. cat Layer_01_navi.md", "dim"); return; }
-    var name = arg.replace(/^writeups\//, "");
-    var f = FILES[name];
-    if (!f) {
-      var lower = Object.keys(FILES).filter(function (k) {
-        return k.toLowerCase() === name.toLowerCase();
-      })[0];
-      f = lower ? FILES[lower] : null;
-    }
-    if (!f) { print("cat: " + arg + ": no such writeup (try `ls`)", "rust"); return; }
-    print("<span class='amber'>" + f.head + "</span>");
-    f.lines.forEach(function (l) { print(l, l ? "out" : ""); });
+    if (!arg) { print("usage: cat &lt;slug&gt;  (try `ls`)", "dim"); return; }
+    var name = arg.replace(/^posts\//, "").replace(/\/$/, "");
+    var hit = POSTS.filter((p) => p.slug === name || p.slug.indexOf(name) === 0)[0];
+    if (!hit) { print(`cat: ${name}: no such writeup`, "rust"); return; }
+    print(`<span class='amber'>${hit.title}</span>`);
+    print(`date: ${hit.date}`, "out");
+    print(`tags: ${hit.tags.join(", ")}`, "out");
+    print(`<a href='posts/${hit.slug}/' style='color:var(--cyan-dim)'>posts/${hit.slug}/</a>`, "out");
   }
+
   function cmdTags() {
-    print("k0mrads // tag index", "out");
-    print("pwn(12) rev(9) web(7) kernel(5) crypto(4)", "out");
+    var counts = {};
+    POSTS.forEach((p) => {
+      p.tags.forEach((t) => { counts[t] = (counts[t] || 0) + 1; });
+    });
+    var keys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    print(keys.map((k) => `<span class='amber'>${k}</span> (${counts[k]})`).join("  "), "out");
   }
+
   function cmdWhoami() {
-    print("username : 1wakur4", "out");
-    print("team     : k0mrads", "out");
-    print("rank     : Pro Hacker · 54 boxes rooted", "out");
-    print("shell    : sandboxed PTY · no network egress", "dim");
-  }
-  function cmdTools() {
-    print("[elf-explorer]        C/ELF header mapper", "out");
-    print("[libc-heap-helper]    glibc heap scripts", "out");
-    print("[reverse-cheatsheet]  asm + syscall reference", "out");
-  }
-  function cmdRoot() {
-    print("we are all connected...", "cy");
-    print("uid=0(root) gid=0(root) groups=0(root)", "amber");
-    print("// this is a mockup shell — nothing here touches a real host", "dim");
+    print("welsh muhuri · l4in", "out");
+    print("reverse engineering, malware analysis, systems programming", "out");
+    print("team k0mrads · nairobi", "dim");
   }
 
   function run(raw) {
     var cmd = raw.trim();
     if (!cmd) return;
-    history.push(cmd); hIndex = history.length;
+    history_.push(cmd); hIndex = history_.length;
     var parts = cmd.split(/\s+/);
     var c = parts[0].toLowerCase();
-
     if (c === "help" || c === "?") cmdHelp();
     else if (c === "ls" || c === "dir") cmdLs();
-    else if (c === "cat" || c === "less" || c === "more") cmdCat(parts.slice(1).join(" "));
+    else if (c === "cat" || c === "less") cmdCat(parts.slice(1).join(" "));
     else if (c === "tags") cmdTags();
     else if (c === "whoami") cmdWhoami();
-    else if (c === "tools") cmdTools();
-    else if (c === "root" || c === "sudo") cmdRoot();
-    else if (c === "clear" || c === "cls") { body.innerHTML = ""; }
-    else print(c + ": command not found — try `help`", "rust");
+    else if (c === "clear" || c === "cls") body.innerHTML = "";
+    else print(`${c}: command not found. try \`help\``, "rust");
   }
 
-  input.addEventListener("keydown", function (e) {
+  input.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
       echo(input.value);
       run(input.value);
       input.value = "";
       e.preventDefault();
     } else if (e.key === "ArrowUp") {
-      if (hIndex > 0) { hIndex--; input.value = history[hIndex]; }
+      if (hIndex > 0) { hIndex--; input.value = history_[hIndex]; }
       e.preventDefault();
     } else if (e.key === "ArrowDown") {
-      if (hIndex < history.length - 1) { hIndex++; input.value = history[hIndex]; }
-      else { hIndex = history.length; input.value = ""; }
+      if (hIndex < history_.length - 1) { hIndex++; input.value = history_[hIndex]; }
+      else { hIndex = history_.length; input.value = ""; }
       e.preventDefault();
     }
   });
 
-  // clicking anywhere in the terminal focuses the input
-  $("#terminal").addEventListener("click", function (e) {
+  $("#terminal").addEventListener("click", (e) => {
     if (e.target.tagName !== "A") input.focus();
   });
-  scrollDown();
 
   /* ============ FILTERS ============ */
-  var fbtns = $$(".fbtn");
+  var fbtns  = $$(".fbtn");
   var wcards = $$("#wgrid .wcard");
-  var tcards = $$("#tgrid .tool");
-  var wempty = $("#wempty"), tempty = $("#tempty");
-  var wcount = $("#wcount"), tcount = $("#tcount");
+  var wempty = $("#wempty");
+  var wcount = $("#wcount");
 
   function applyFilter(f) {
-    function pass(el) {
-      if (f === "all") return true;
-      var tags = (el.getAttribute("data-tags") || "").split(/\s+/);
-      return tags.indexOf(f) !== -1;
-    }
-    var wShown = 0, tShown = 0;
-    wcards.forEach(function (c) {
-      var ok = pass(c);
+    var shown = 0;
+    wcards.forEach((c) => {
+      var tags = (c.getAttribute("data-tags") || "").split(/\s+/);
+      var ok = f === "all" || tags.indexOf(f) !== -1;
       c.classList.toggle("is-hidden", !ok);
-      if (ok) wShown++;
+      if (ok) shown++;
     });
-    tcards.forEach(function (c) {
-      var ok = pass(c);
-      c.classList.toggle("is-hidden", !ok);
-      if (ok) tShown++;
-    });
-    wempty.classList.toggle("show", wShown === 0);
-    tempty.classList.toggle("show", tShown === 0);
-    wcount.textContent = wShown + (wShown === 1 ? " ENTRY" : " ENTRIES");
-    tcount.textContent = tShown + (tShown === 1 ? " TOOL" : " TOOLS");
+    wempty.classList.toggle("show", shown === 0);
+    wcount.textContent = shown + (shown === 1 ? " entry" : " entries");
   }
 
-  // initialise counts from the real markup
-  applyFilter("all");
-
-  fbtns.forEach(function (b) {
-    b.addEventListener("click", function () {
-      fbtns.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+  fbtns.forEach((b) => {
+    b.addEventListener("click", () => {
+      fbtns.forEach((x) => { x.setAttribute("aria-pressed", "false"); });
       b.setAttribute("aria-pressed", "true");
       applyFilter(b.getAttribute("data-filter"));
     });
   });
 
   /* ============ CRT TOGGLE ============ */
-  var btnCrt = $("#btnCrt"), statusCrt = $("#statusCrt");
-  btnCrt.addEventListener("click", function () {
+  var btnCrt = $("#btnCrt");
+  btnCrt.addEventListener("click", () => {
     var on = btnCrt.getAttribute("data-on") === "true";
     var next = !on;
     btnCrt.setAttribute("data-on", String(next));
-    btnCrt.textContent = "[ CRT: " + (next ? "ON" : "OFF") + " ]";
-    statusCrt.textContent = next ? "[ON]" : "[OFF]";
-    statusCrt.classList.toggle("ok", next);
+    btnCrt.textContent = `crt: ${next ? "on" : "off"}`;
     document.body.classList.toggle("crt-off", !next);
   });
-
-  /* ============ TELEMETRY TOGGLE ============ */
-  var btnTel = $("#btnTelemetry");
-  btnTel.addEventListener("click", function () {
-    var on = btnTel.getAttribute("data-on") === "true";
-    var next = !on;
-    btnTel.setAttribute("data-on", String(next));
-    btnTel.textContent = "[ TELEMETRY: " + (next ? "ACTIVE" : "IDLE") + " ]";
-  });
-
-  /* ============ AUDIO HUM (WebAudio, no asset) ============ */
-  var btnSound = $("#btnSound"), statusHum = $("#statusHum");
-  var ctx = null, humGain = null, humOn = false;
-
-  function buildHum() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    ctx = new AC();
-    humGain = ctx.createGain();
-    humGain.gain.value = 0;
-    humGain.connect(ctx.destination);
-
-    var osc1 = ctx.createOscillator(); // mains-ish 60Hz
-    osc1.type = "sine";
-    osc1.frequency.value = 60;
-
-    var osc2 = ctx.createOscillator(); // faint harmonic
-    osc2.type = "sine";
-    osc2.frequency.value = 120;
-
-    var g2 = ctx.createGain();
-    g2.gain.value = 0.25;
-
-    osc1.connect(humGain);
-    osc2.connect(g2).connect(humGain);
-    osc1.start();
-    osc2.start();
-    return true;
-  }
-
-  btnSound.addEventListener("click", function () {
-    if (!humOn && !ctx && !buildHum()) {
-      btnSound.textContent = "[ SOUND: N/A ]";
-      return;
-    }
-    humOn = !humOn;
-    if (ctx.state === "suspended") ctx.resume();
-    // short ramp avoids a click
-    var now = ctx.currentTime;
-    humGain.gain.cancelScheduledValues(now);
-    humGain.gain.setValueAtTime(humGain.gain.value, now);
-    humGain.gain.linearRampToValueAtTime(humOn ? 0.02 : 0, now + 0.25);
-
-    btnSound.setAttribute("data-on", String(humOn));
-    btnSound.textContent = "[ SOUND: " + (humOn ? "ON" : "OFF") + " ]";
-    statusHum.textContent = humOn ? "[ON]" : "[OFF]";
-  });
-
-  /* keep footer SOUND + status AUDIO_HUM in sync on load */
-  function syncHumLabel() {
-    statusHum.textContent = "[OFF]";
-  }
-  syncHumLabel();
 })();
 </script>
 </body>
