@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>l4in: Welsh Muhuri, reverse engineering &amp; malware analysis</title>
-<meta name="description" content="Welsh Muhuri (l4in): reverse engineering, malware analysis and systems programming. Writeups on ELF internals, syscalls, CTFs and low-level C.">
+<title>l4in: Welsh Muhuri, independent security work</title>
+<meta name="description" content="Welsh Muhuri (l4in): independent security researcher and engineer in Nairobi. Crypto-asset forensics, malware analysis, reverse engineering, web2 and web3 vulnerability research.">
 <link rel="icon" href="favicon.ico">
 <style>
 /* ---------- self-hosted type ---------- */
@@ -142,6 +142,36 @@ h1 .mark{color:var(--amber)}
   position:absolute;right:16px;bottom:14px;z-index:2;
   font-size:9.5px;letter-spacing:.18em;color:var(--faint);
 }
+
+/* ---------- work ---------- */
+.work{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel-2)}
+.work-inner{padding:26px var(--pad) 30px}
+.work-lede{font-size:12.5px;color:var(--muted);max-width:78ch;margin:0 0 20px;line-height:1.7}
+.work-lede b{color:var(--amber);font-weight:400}
+.work-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.witem{border:1px solid var(--line);background:var(--panel);padding:11px 12px}
+.witem h3{margin:0 0 5px;font-size:10.5px;letter-spacing:.1em;color:var(--cyan-dim);font-weight:400}
+.witem p{margin:0;font-size:11px;line-height:1.6;color:var(--faint)}
+.work-proof{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin-top:18px;padding-top:14px;border-top:1px solid var(--line-soft);
+  font-size:10.5px;color:var(--muted);
+}
+.work-proof .pf-label{font-size:9.5px;letter-spacing:.14em;color:var(--faint)}
+.work-proof a{color:var(--muted);transition:color .15s}
+.work-proof a em{color:var(--faint);font-style:normal}
+.work-proof a:hover,.work-proof a:hover em{color:var(--amber)}
+.work-proof .pf-sep{color:var(--line)}
+.work-proof .pf-more{color:var(--amber-dim)}
+.work-cta{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.wbtn{
+  border:1px solid var(--line);padding:8px 15px;
+  font-size:10.5px;letter-spacing:.1em;color:var(--muted);background:#0f141a;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.wbtn:hover{border-color:var(--amber);color:var(--amber);background:rgba(229,169,60,.05)}
+.wbtn.ghost{border-style:dashed;color:var(--faint)}
+.wbtn.ghost:hover{color:var(--amber);border-style:solid}
 
 /* ---------- layout ---------- */
 .layout{display:grid;grid-template-columns:352px minmax(0,1fr);align-items:start}
@@ -323,6 +353,7 @@ h1 .mark{color:var(--amber)}
 @media (max-width:1200px){
   .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:1080px){
   .layout{grid-template-columns:300px minmax(0,1fr)}
@@ -344,6 +375,10 @@ h1 .mark{color:var(--amber)}
 @media (max-width:720px){
   .sec-head .rule{display:none}
   .projects{grid-template-columns:1fr}
+  .work-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .work-grid{grid-template-columns:1fr}
 }
 @media (max-width:640px){
   body{padding:0;font-size:12.5px}
@@ -370,6 +405,7 @@ h1 .mark{color:var(--amber)}
   <nav class="nav">
     <div class="brand">l4in<span>.</span></div>
     <div class="navlinks">
+      <a href="#work">work</a>
       <a href="#writeups">writeups</a>
       <a href="#projects">projects</a>
       <a href="https://github.com/1wakur4" target="_blank" rel="noopener">github</a>
@@ -385,13 +421,14 @@ h1 .mark{color:var(--amber)}
     <div class="hero-copy">
       <div class="kicker">WELSH MUHURI</div>
       <h1>l4in<span class="mark">.</span></h1>
-      <div class="role">reverse engineering · malware analysis · systems programming</div>
+      <div class="role">independent security work · reverse engineering · malware analysis</div>
       <p class="tagline">
-        Third-year computer science student in Nairobi. I write about ELF internals,
-        syscall-level reversing, kernel exploitation and CTF work with k0mrads.
-        Everything here is stuff I actually built or broke.
+        I do paid security work: crypto-asset forensics, malware analysis, web2 and web3
+        vulnerability research. Third-year CS student in Nairobi. Everything on this
+        site I built or broke myself.
       </p>
       <div class="links">
+        <a class="linkbtn" href="#work"><span class="k">$</span> hire me</a>
         <a class="linkbtn" href="https://github.com/1wakur4" target="_blank" rel="noopener"><span class="k">gh</span> github</a>
         <a class="linkbtn" href="https://linkedin.com/in/welsh-muhuri" target="_blank" rel="noopener"><span class="k">in</span> linkedin</a>
         <a class="linkbtn" href="https://x.com/muhuri_welsh" target="_blank" rel="noopener"><span class="k">x</span> twitter</a>
@@ -401,6 +438,71 @@ h1 .mark{color:var(--amber)}
       <div class="art"></div>
       <div class="wires"></div>
       <div class="artlabel">lain</div>
+    </div>
+  </section>
+
+  <!-- work -->
+  <section class="work" id="work">
+    <div class="work-inner">
+      <div class="sec-head">
+        <h2>Work</h2>
+        <span class="rule"></span>
+        <span class="sub">paid, scoped, written up</span>
+      </div>
+
+      <p class="work-lede">
+        <b>Crypto-asset forensics</b> comes first because it is the one thing here most
+        pentesters do not do: wallet drain tracing, on-chain fund flow analysis, mixer
+        and OTC attribution, key-hygiene reviews. If something moved out of your wallet
+        that should not have, I will tell you where it went and how it got there.
+      </p>
+
+      <div class="work-grid">
+        <div class="witem">
+          <h3>crypto forensics</h3>
+          <p>Wallet drains, fund flow tracing, mixer and OTC attribution, key hygiene.</p>
+        </div>
+        <div class="witem">
+          <h3>application security</h3>
+          <p>Web and API pentesting: auth logic, IDOR, SSRF, XSS, races, GraphQL.</p>
+        </div>
+        <div class="witem">
+          <h3>smart contracts</h3>
+          <p>Solidity and EVM review: access control, reentrancy, oracle, flash loans.</p>
+        </div>
+        <div class="witem">
+          <h3>malware analysis</h3>
+          <p>Unpacking, IOC and C2 extraction, threat intel writeups, sample triage.</p>
+        </div>
+        <div class="witem">
+          <h3>vulnerability research</h3>
+          <p>CVEs taken to the primitive, PoC development, fuzzing campaigns.</p>
+        </div>
+        <div class="witem">
+          <h3>code audit &amp; tooling</h3>
+          <p>Source review in Go, Python, C, Rust, TypeScript. Scanners and fuzzers.</p>
+        </div>
+        <div class="witem">
+          <h3>infrastructure</h3>
+          <p>Docker and Kubernetes review, AWS and GCP config, CI/CD hardening.</p>
+        </div>
+      </div>
+
+      <div class="work-proof">
+        <span class="pf-label">proof</span>
+        <a href="cve/2026/cve-2026-31431/">CVE-2026-31431 <em>kernel LPE, root</em></a>
+        <span class="pf-sep">·</span>
+        <a href="cve/2025/cve-2025-55182/">CVE-2025-55182 <em>React2Shell</em></a>
+        <span class="pf-sep">·</span>
+        <a href="cve/2025/cve-2025-68613/">CVE-2025-68613 <em>n8n expr injection</em></a>
+        <span class="pf-sep">·</span>
+        <a class="pf-more" href="cve/">cve log →</a>
+      </div>
+
+      <div class="work-cta">
+        <a class="wbtn" href="services/">work <span aria-hidden="true">→</span></a>
+        <a class="wbtn ghost" href="mailto:sec@welsh.co.ke">sec@welsh.co.ke</a>
+      </div>
     </div>
   </section>
 
@@ -934,7 +1036,7 @@ h1 .mark{color:var(--amber)}
   }
 
   function cmdHelp() {
-    print("commands: <span class='amber'>ls</span> <span class='amber'>cat &lt;slug&gt;</span> <span class='amber'>tags</span> <span class='amber'>whoami</span> <span class='amber'>clear</span>", "out");
+    print("commands: <span class='amber'>ls</span> <span class='amber'>cat &lt;slug&gt;</span> <span class='amber'>tags</span> <span class='amber'>work</span> <span class='amber'>whoami</span> <span class='amber'>clear</span>", "out");
   }
 
   function cmdLs() {
@@ -963,6 +1065,13 @@ h1 .mark{color:var(--amber)}
     print(keys.map((k) => `<span class='amber'>${k}</span> (${counts[k]})`).join("  "), "out");
   }
 
+  function cmdWork() {
+    print("independent security work · open for engagements", "out");
+    print("crypto-asset forensics: drains, fund flow, mixer attribution, key hygiene", "out");
+    print("appsec · smart contracts · malware analysis · vuln research · code audit", "out");
+    print("<a href='services/' style='color:var(--cyan-dim)'>services/</a>  <span class='dim'>·</span>  <a href='mailto:sec@welsh.co.ke' style='color:var(--cyan-dim)'>sec@welsh.co.ke</a>", "out");
+  }
+
   function cmdWhoami() {
     print("welsh muhuri · l4in", "out");
     print("reverse engineering, malware analysis, systems programming", "out");
@@ -979,6 +1088,7 @@ h1 .mark{color:var(--amber)}
     else if (c === "ls" || c === "dir") cmdLs();
     else if (c === "cat" || c === "less") cmdCat(parts.slice(1).join(" "));
     else if (c === "tags") cmdTags();
+    else if (c === "work" || c === "services" || c === "hire") cmdWork();
     else if (c === "whoami") cmdWhoami();
     else if (c === "clear" || c === "cls") body.innerHTML = "";
     else print(`${c}: command not found. try \`help\``, "rust");
