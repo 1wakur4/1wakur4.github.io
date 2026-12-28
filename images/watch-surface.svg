@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="wt wd">
+  <title id="wt">Protocol and Wallet Watch alert timeline</title>
+  <desc id="wd">A config change at T plus zero triggers a rule match and alert within three minutes, first response at four minutes, well before the mint 32 minutes later.</desc>
+  <defs>
+    <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#151e2f" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="300" fill="#0d1320"/>
+  <rect width="1200" height="300" fill="url(#g)"/>
+  <text x="36" y="38" fill="#46d378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" letter-spacing="2">WHAT 24/7 WATCH LOOKS LIKE · EXAMPLE FROM THE POTS MONEY TRACE</text>
+  <text x="1164" y="38" text-anchor="end" fill="#ffd24a" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ALERT IN UNDER 5 MIN</text>
+
+  <line x1="72" y1="150" x2="1128" y2="150" stroke="#33435f" stroke-width="2"/>
+  <rect x="72" y="142" width="540" height="16" fill="#46d378" opacity="0.18"/>
+
+  <circle cx="120" cy="150" r="8" fill="#ffd24a"/>
+  <circle cx="420" cy="150" r="8" fill="#46d378"/>
+  <circle cx="612" cy="150" r="8" fill="#46d378"/>
+  <circle cx="1050" cy="150" r="8" fill="#ff7a7a"/>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace">
+    <text x="120" y="114" text-anchor="middle" fill="#ffd24a" font-size="13" font-weight="700">T + 00:00</text>
+    <text x="120" y="192" text-anchor="middle" fill="#f2f5fa" font-size="12">setTreasury() to new EOA</text>
+    <text x="120" y="212" text-anchor="middle" fill="#8b99b2" font-size="10">no dollar amount moved yet</text>
+
+    <text x="420" y="114" text-anchor="middle" fill="#46d378" font-size="13" font-weight="700">T + 00:03</text>
+    <text x="420" y="192" text-anchor="middle" fill="#f2f5fa" font-size="12">rule match, alert sent</text>
+    <text x="420" y="212" text-anchor="middle" fill="#8b99b2" font-size="10">payout destination changed</text>
+
+    <text x="612" y="114" text-anchor="middle" fill="#46d378" font-size="13" font-weight="700">T + 00:04</text>
+    <text x="612" y="192" text-anchor="middle" fill="#f2f5fa" font-size="12">first response included</text>
+    <text x="612" y="212" text-anchor="middle" fill="#8b99b2" font-size="10">you get the signer and tx hash</text>
+
+    <text x="1050" y="114" text-anchor="middle" fill="#ff7a7a" font-size="13" font-weight="700">T + 32:41</text>
+    <text x="1050" y="192" text-anchor="middle" fill="#f2f5fa" font-size="12">1B IBS minted, $5.71M out</text>
+    <text x="1050" y="212" text-anchor="middle" fill="#8b99b2" font-size="10">a pause is NOT claimed here</text>
+  </g>
+
+  <text x="36" y="270" fill="#67758e" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">EARLIEST VISIBLE SIGNAL WAS A CONFIG CHANGE, NOT A TRANSFER · QUARTERLY RE-CHECK INCLUDED</text>
+</svg>

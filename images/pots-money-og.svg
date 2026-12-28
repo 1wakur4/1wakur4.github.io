@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#0a0e17"/>
+  <rect x="40" y="40" width="1120" height="550" rx="6" fill="#0e1421" stroke="#2c3a54" stroke-width="1.5"/>
+  <text x="76" y="98" fill="#46d378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" letter-spacing="2">ON-CHAIN FORENSICS / CASE STUDY</text>
+  <text x="1124" y="98" text-anchor="end" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">29 NOV 2026 · BNB CHAIN</text>
+  <text x="76" y="176" fill="#f2f4f8" font-family="Space Grotesk, sans-serif" font-size="46" font-weight="700">32 Minutes of Warning</text>
+  <text x="76" y="228" fill="#c2cad9" font-family="Space Grotesk, sans-serif" font-size="26">Tracing the $5.72M POTS Money IBS Drain</text>
+  <line x1="76" y1="262" x2="1124" y2="262" stroke="#26324a"/>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace">
+    <text x="76" y="320" fill="#ffd24a" font-size="34" font-weight="700">$5.72M</text>
+    <text x="76" y="346" fill="#8e9ab2" font-size="12">USDT out of the pool</text>
+    <text x="380" y="320" fill="#46d378" font-size="34" font-weight="700">32m 41s</text>
+    <text x="380" y="346" fill="#8e9ab2" font-size="12">warning before the mint</text>
+    <text x="700" y="320" fill="#f2f4f8" font-size="34" font-weight="700">101B</text>
+    <text x="700" y="346" fill="#8e9ab2" font-size="12">IBS minted in 62 seconds</text>
+    <text x="960" y="320" fill="#f2f4f8" font-size="34" font-weight="700">5</text>
+    <text x="960" y="346" fill="#8e9ab2" font-size="12">split wallets, public trace</text>
+  </g>
+
+  <rect x="76" y="384" width="1048" height="112" rx="4" fill="#121a29" stroke="#2c3a54"/>
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">
+    <text x="102" y="420" fill="#46d378">04:14:42  setTreasury()</text>
+    <text x="350" y="420" fill="#8e9ab2">→</text>
+    <text x="382" y="420" fill="#ffd24a">0x93f2...472c</text>
+    <text x="620" y="420" fill="#8e9ab2">→</text>
+    <text x="650" y="420" fill="#f2f4f8">04:47:23  1B IBS / 5.71M USDT</text>
+    <text x="102" y="460" fill="#8e9ab2">One EOA held governance and the minter role. The earliest signal was a config change with no dollar amount attached.</text>
+  </g>
+  <text x="76" y="548" fill="#6b7891" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">1wakur4.github.io · on-chain forensics and 24/7 protocol watch from $500/mo</text>
+</svg>

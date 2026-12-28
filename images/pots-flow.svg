@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="t d">
+  <title id="t">On-chain flow of the POTS Money IBS drain</title>
+  <desc id="d">One executor key redirected the payout address 32 minutes 41 seconds before minting 101 billion IBS and sweeping 5.72 million USDT across five wallets.</desc>
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#151e2f" stroke-width="1"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#46d378"/>
+    </marker>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ffd24a"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="675" fill="#0a0e17"/>
+  <rect width="1200" height="675" fill="url(#grid)"/>
+
+  <!-- top bar -->
+  <line x1="0" y1="56" x2="1200" y2="56" stroke="#26324a" stroke-width="1"/>
+  <text x="36" y="35" fill="#46d378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" letter-spacing="2">ON-CHAIN TRACE / BNB SMART CHAIN / 29 NOV 2026</text>
+  <text x="1164" y="35" text-anchor="end" fill="#ffd24a" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700">$5.72M USDT</text>
+
+  <!-- column headers -->
+  <text x="36" y="94" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="2">01 / CONFIG CHANGE</text>
+  <text x="424" y="94" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="2">02 / THE MINT</text>
+  <text x="836" y="94" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="2">03 / THE SPLIT</text>
+
+  <!-- column 1: executor -->
+  <rect x="36" y="110" width="340" height="92" rx="4" fill="#121a29" stroke="#46d378" stroke-width="1.5"/>
+  <text x="54" y="136" fill="#46d378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1">SIGNER · SINGLE EOA</text>
+  <text x="54" y="162" fill="#f2f4f8" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="700">RBS Executor</text>
+  <text x="54" y="186" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">0xED8b...41b · governance + minter role</text>
+
+  <line x1="206" y1="202" x2="206" y2="238" stroke="#46d378" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="218" y="225" fill="#46d378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">setTreasury()</text>
+
+  <!-- old treasury (struck) -->
+  <rect x="36" y="246" width="152" height="78" rx="4" fill="#0d121d" stroke="#26324a" stroke-width="1"/>
+  <text x="50" y="268" fill="#6b7891" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">OLD PAYOUT</text>
+  <text x="50" y="288" fill="#6b7891" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Safety Treasury</text>
+  <text x="50" y="307" fill="#6b7891" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">0x5BB0...8Ce</text>
+  <line x1="48" y1="284" x2="172" y2="284" stroke="#6b7891" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- new payout -->
+  <rect x="202" y="246" width="174" height="78" rx="4" fill="#1b1a14" stroke="#ffd24a" stroke-width="1.5"/>
+  <text x="216" y="268" fill="#ffd24a" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">04:14:42 UTC</text>
+  <text x="216" y="288" fill="#f2f4f8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">0x93f2...472c</text>
+  <text x="216" y="307" fill="#c2cad9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">1-unit test · 8 sweeps</text>
+
+  <!-- 32 minute window -->
+  <line x1="289" y1="324" x2="289" y2="404" stroke="#ffd24a" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <rect x="196" y="350" width="186" height="40" rx="4" fill="#0a0e17" stroke="#ffd24a" stroke-width="1"/>
+  <text x="289" y="375" text-anchor="middle" fill="#ffd24a" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">32m 41s WARNING</text>
+  <text x="289" y="425" text-anchor="middle" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">config change, no dollar amount</text>
+
+  <!-- connector 1 to 2 -->
+  <line x1="376" y1="285" x2="418" y2="285" stroke="#ffd24a" stroke-width="1.5" marker-end="url(#arrow-gold)"/>
+
+  <!-- column 2: pool -->
+  <rect x="424" y="110" width="368" height="284" rx="4" fill="#121a29" stroke="#2c3a54" stroke-width="1.5"/>
+  <text x="444" y="138" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1">IBS / USDT · PANCAKESWAP V2</text>
+  <text x="444" y="167" fill="#f2f4f8" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="700">Two mints, 62 seconds apart</text>
+  <line x1="444" y1="184" x2="772" y2="184" stroke="#26324a"/>
+
+  <text x="444" y="212" fill="#46d378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">04:47:23 · BLOCK 136,361,025</text>
+  <text x="444" y="240" fill="#f2f4f8" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">1,000,000,000 IBS</text>
+  <text x="772" y="240" text-anchor="end" fill="#ffd24a" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700">5,710,306.09 USDT</text>
+
+  <line x1="444" y1="258" x2="772" y2="258" stroke="#26324a"/>
+
+  <text x="444" y="286" fill="#46d378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">04:48:25 · 62s LATER</text>
+  <text x="444" y="314" fill="#f2f4f8" font-family="Space Grotesk, sans-serif" font-size="17" font-weight="700">100,000,000,000 IBS</text>
+  <text x="772" y="314" text-anchor="end" fill="#ffd24a" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700">14,212.91 USDT</text>
+
+  <rect x="444" y="336" width="328" height="40" rx="3" fill="#0a0e17" stroke="#26324a"/>
+  <text x="458" y="361" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">min output: 1 · no per-call cap · ~76 USDT left</text>
+
+  <text x="608" y="428" text-anchor="middle" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">5,710,431 USDT swept 11s after first mint</text>
+
+  <!-- connector 2 to 3 -->
+  <line x1="792" y1="285" x2="830" y2="285" stroke="#ffd24a" stroke-width="1.5" marker-end="url(#arrow-gold)"/>
+
+  <!-- column 3: split -->
+  <rect x="836" y="110" width="328" height="70" rx="4" fill="#121a29" stroke="#2c3a54" stroke-width="1.5"/>
+  <text x="854" y="136" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">12 TRANSFERS · 5,726,655 USDT</text>
+  <text x="854" y="162" fill="#f2f4f8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">0x25d2...ced2</text>
+
+  <line x1="1000" y1="180" x2="1000" y2="204" stroke="#46d378" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="836" y="210" width="328" height="184" rx="4" fill="#121a29" stroke="#2c3a54" stroke-width="1.5"/>
+  <text x="854" y="234" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">12:28 to 20:26 UTC · FIVE SPLIT WALLETS</text>
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">
+    <text x="854" y="262" fill="#c2cad9">0x7189...8f2f</text><text x="1146" y="262" text-anchor="end" fill="#f2f4f8">600,000</text>
+    <text x="854" y="290" fill="#c2cad9">0x9e17...2487</text><text x="1146" y="290" text-anchor="end" fill="#f2f4f8">800,000</text>
+    <text x="854" y="318" fill="#ffd24a">0x5e19...1e94</text><text x="1146" y="318" text-anchor="end" fill="#ffd24a">1,610,001</text>
+    <text x="854" y="346" fill="#c2cad9">0x0b97...b165</text><text x="1146" y="346" text-anchor="end" fill="#f2f4f8">1,100,000</text>
+    <text x="854" y="374" fill="#c2cad9">0x9d7b...1e50</text><text x="1146" y="374" text-anchor="end" fill="#f2f4f8">1,616,280.39</text>
+  </g>
+  <text x="854" y="392" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9.5">0x5e19 is labeled POTS Money: Deployer on BscScan</text>
+
+  <!-- bottom timeline strip -->
+  <line x1="0" y1="472" x2="1200" y2="472" stroke="#26324a"/>
+  <text x="36" y="504" fill="#46d378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.5">THE WINDOW THAT MATTERS</text>
+  <line x1="36" y1="552" x2="1164" y2="552" stroke="#2c3a54" stroke-width="2"/>
+  <circle cx="120" cy="552" r="6" fill="#ffd24a"/>
+  <circle cx="520" cy="552" r="6" fill="#ff7a7a"/>
+  <circle cx="700" cy="552" r="6" fill="#ff7a7a"/>
+  <circle cx="940" cy="552" r="6" fill="#8e9ab2"/>
+  <text x="120" y="534" text-anchor="middle" fill="#ffd24a" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">04:14:42</text>
+  <text x="120" y="580" text-anchor="middle" fill="#c2cad9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">payout redirected</text>
+  <text x="520" y="534" text-anchor="middle" fill="#ff7a7a" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">04:47:23</text>
+  <text x="520" y="580" text-anchor="middle" fill="#c2cad9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">1B IBS minted</text>
+  <text x="700" y="534" text-anchor="middle" fill="#ff7a7a" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">04:48:25</text>
+  <text x="700" y="580" text-anchor="middle" fill="#c2cad9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">100B IBS minted</text>
+  <text x="940" y="534" text-anchor="middle" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">04:59</text>
+  <text x="940" y="580" text-anchor="middle" fill="#8e9ab2" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">public alert, too late</text>
+  <rect x="200" y="545" width="240" height="14" fill="#ffd24a" opacity="0.12"/>
+  <text x="320" y="556" text-anchor="middle" fill="#ffd24a" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">32m 41s OF VISIBLE WARNING</text>
+
+  <line x1="0" y1="622" x2="1200" y2="622" stroke="#26324a"/>
+  <text x="36" y="650" fill="#6b7891" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">PUBLIC RECORD ONLY · NO CEX OR MIXER HOP CLAIMED · NO PAUSE CLAIMED</text>
+  <text x="1164" y="650" text-anchor="end" fill="#46d378" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">1wakur4.github.io/posts/pots-money-ibs-drain-trace/</text>
+</svg>
