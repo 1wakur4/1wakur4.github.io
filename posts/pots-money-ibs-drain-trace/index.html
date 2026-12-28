@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><title>32 Minutes of Warning: Tracing the $5.72M POTS Money IBS Drain · l4in</title><meta name="description" content="A public on-chain trace of the November 29, 2026 POTS Money drain: one executor key, a payout redirect 32 minutes early, 101 billion IBS minted, and 5.72M USDT swept across five wallets."><meta name="author" content="Welsh Muhuri"><link rel="canonical" href="https://1wakur4.github.io/posts/pots-money-ibs-drain-trace/"><link rel="alternate" type="application/rss+xml" title="l4in · Welsh Muhuri" href="https://1wakur4.github.io/rss.xml"><meta name="theme-color" content="#2c2c5c"><meta property="og:type" content="website"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="l4in · Welsh Muhuri"><meta property="og:title" content="32 Minutes of Warning: Tracing the $5.72M POTS Money IBS Drain · l4in"><meta property="og:description" content="A public on-chain trace of the November 29, 2026 POTS Money drain: one executor key, a payout redirect 32 minutes early, 101 billion IBS minted, and 5.72M USDT swept across five wallets."><meta property="og:url" content="https://1wakur4.github.io/posts/pots-money-ibs-drain-trace/"><meta property="og:image" content="https://1wakur4.github.io/lain/wires.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="32 Minutes of Warning: Tracing the $5.72M POTS Money IBS Drain · l4in"><meta name="twitter:description" content="A public on-chain trace of the November 29, 2026 POTS Money drain: one executor key, a payout redirect 32 minutes early, 101 billion IBS minted, and 5.72M USDT swept across five wallets."><meta name="twitter:image" content="https://1wakur4.github.io/lain/wires.jpg"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="apple-touch-icon" href="/icons/apple-touch-icon.png"><link rel="stylesheet" href="/_astro/Shell.BlEcf4Tf.css"><style>.article[data-astro-cid-ruv7hgo6] .meta[data-astro-cid-ruv7hgo6] .kind[data-astro-cid-ruv7hgo6]{color:var(--amber);letter-spacing:.04em;margin-top:8px;display:block}.toc[data-astro-cid-ruv7hgo6]{border:1px dashed var(--line);background:var(--card-3);border-radius:8px;margin:22px 0;padding:14px 18px}.toctitle[data-astro-cid-ruv7hgo6]{font-family:var(--font-mono);letter-spacing:.3em;text-transform:lowercase;color:var(--dim);margin-bottom:8px;font-size:10px}.toc[data-astro-cid-ruv7hgo6] ul[data-astro-cid-ruv7hgo6]{list-style:none}.toc[data-astro-cid-ruv7hgo6] li[data-astro-cid-ruv7hgo6]{padding:3px 0}.toc[data-astro-cid-ruv7hgo6] li[data-astro-cid-ruv7hgo6].sub{padding-left:16px}.toc[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]{color:var(--text-2);font-size:13px}.toc[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]:hover{color:var(--red)}.series[data-astro-cid-ruv7hgo6]{border:1px dashed var(--line);background:var(--card-3);border-radius:8px;margin-bottom:18px;padding:13px 17px}.serieshead[data-astro-cid-ruv7hgo6]{font-family:var(--font-mono);letter-spacing:.28em;text-transform:lowercase;color:var(--amber);justify-content:space-between;gap:12px;font-size:10px;display:flex}.serieshead[data-astro-cid-ruv7hgo6] .count[data-astro-cid-ruv7hgo6]{color:var(--dim)}.series[data-astro-cid-ruv7hgo6] ol[data-astro-cid-ruv7hgo6]{gap:5px;margin-top:10px;list-style:none;display:grid}.series[data-astro-cid-ruv7hgo6] li[data-astro-cid-ruv7hgo6]{color:var(--text-2);font-size:13.5px}.series[data-astro-cid-ruv7hgo6] li[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]:hover{color:var(--red)}.series[data-astro-cid-ruv7hgo6] li[data-astro-cid-ruv7hgo6].now{color:var(--paper);font-weight:600}.series[data-astro-cid-ruv7hgo6] li[data-astro-cid-ruv7hgo6].now:after{content:" · here";font-family:var(--font-mono);color:var(--red);letter-spacing:.15em;font-size:10px}.signoff[data-astro-cid-ruv7hgo6]{border-top:1px solid var(--line);gap:14px;margin-top:38px;padding-top:20px;display:grid}.who[data-astro-cid-ruv7hgo6]{align-items:center;gap:14px;display:flex}.who[data-astro-cid-ruv7hgo6] img[data-astro-cid-ruv7hgo6]{object-fit:cover;border:1px solid var(--line);filter:saturate(.85)brightness(.92);width:64px;height:48px}.who[data-astro-cid-ruv7hgo6] b[data-astro-cid-ruv7hgo6]{font-family:var(--font-display);color:var(--paper);font-size:15px;display:block}.who[data-astro-cid-ruv7hgo6] span[data-astro-cid-ruv7hgo6]{font-family:var(--font-mono);letter-spacing:.1em;color:var(--dim);font-size:10.5px}.fix[data-astro-cid-ruv7hgo6]{color:var(--text-2);font-size:13.5px}.fix[data-astro-cid-ruv7hgo6] a[data-astro-cid-ruv7hgo6]{color:var(--red);text-underline-offset:3px;text-decoration:underline;text-decoration-color:var(--red-soft)}.related[data-astro-cid-ruv7hgo6]{margin-top:30px}.related[data-astro-cid-ruv7hgo6] h2[data-astro-cid-ruv7hgo6]{font-family:var(--font-mono);letter-spacing:.28em;text-transform:lowercase;color:var(--dim);margin-bottom:6px;font-size:11px}.related[data-astro-cid-ruv7hgo6] .note[data-astro-cid-ruv7hgo6]{align-items:flex-start}.related[data-astro-cid-ruv7hgo6] .body[data-astro-cid-ruv7hgo6]{flex:1}.related[data-astro-cid-ruv7hgo6] .t[data-astro-cid-ruv7hgo6]{display:block}.related[data-astro-cid-ruv7hgo6] .d[data-astro-cid-ruv7hgo6]{color:var(--dim);margin-top:2px;font-size:12.5px;display:block}@media (width<=560px){.article[data-astro-cid-ruv7hgo6]{padding:16px 0 10px}.toc[data-astro-cid-ruv7hgo6]{padding:12px 14px}.prose[data-astro-cid-ruv7hgo6]{font-size:15px}}
+</style></head><body><div class="screen"><a class="skip" href="#main">skip to content</a><header><div class="wrap"><div class="toprow"><div><a href="/" class="logo">l<i>4</i>in<span class="cur" aria-hidden="true"></span></a><div class="sub"><span id="hello"></span>welsh muhuri · present day… present time… <span id="clock">--:--:--</span></div></div><nav class="stickynav" aria-label="Main"><a class="snote" href="/posts/" aria-current="page">notes</a><a class="snote" href="/notes/">shelf</a><a class="snote" href="/cve/">cves</a><a class="snote" href="/services/">work</a><a class="snote" href="/contact/">contact</a><a class="snote" href="/about/">me</a><a class="snote" href="/search/">find</a></nav></div></div></header><main id="main"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"32 Minutes of Warning: Tracing the $5.72M POTS Money IBS Drain","description":"A public on-chain trace of the November 29, 2026 POTS Money drain: one executor key, a payout redirect 32 minutes early, 101 billion IBS minted, and 5.72M USDT swept across five wallets.","datePublished":"2026-12-28T00:00:00.000Z","dateModified":"2026-12-28T00:00:00.000Z","author":{"@type":"Person","name":"Welsh Muhuri","alternateName":"l4in"},"publisher":{"@type":"Organization","name":"l4in · Welsh Muhuri"},"mainEntityOfPage":"https://1wakur4.github.io/posts/pots-money-ibs-drain-trace/","image":"https://1wakur4.github.io/lain/wires.jpg"}</script><div class="wrap" data-astro-cid-ruv7hgo6><article class="article" data-astro-cid-ruv7hgo6><header class="card tape" data-astro-cid-ruv7hgo6><div class="meta" data-astro-cid-ruv7hgo6><time datetime="2026-12-28T00:00:00.000Z" data-astro-cid-ruv7hgo6>2026.12.28</time><span data-astro-cid-ruv7hgo6>· 6 min read</span></div><h1 data-astro-cid-ruv7hgo6>32 Minutes of Warning: Tracing the $5.72M POTS Money IBS Drain</h1><p class="desc" data-astro-cid-ruv7hgo6>A public on-chain trace of the November 29, 2026 POTS Money drain: one executor key, a payout redirect 32 minutes early, 101 billion IBS minted, and 5.72M USDT swept across five wallets.</p><div class="tags" data-astro-cid-ruv7hgo6><a class="tag" href="/tags/on-chain-forensics/" data-astro-cid-ruv7hgo6>#on-chain-forensics</a><a class="tag" href="/tags/defi/" data-astro-cid-ruv7hgo6>#defi</a><a class="tag" href="/tags/bnb-chain/" data-astro-cid-ruv7hgo6>#bnb-chain</a><a class="tag" href="/tags/key-hygiene/" data-astro-cid-ruv7hgo6>#key-hygiene</a><a class="tag" href="/tags/incident-analysis/" data-astro-cid-ruv7hgo6>#incident-analysis</a></div></header><nav class="toc" aria-label="Contents" data-astro-cid-ruv7hgo6><div class="toctitle" data-astro-cid-ruv7hgo6>contents</div><ul data-astro-cid-ruv7hgo6><li class data-astro-cid-ruv7hgo6><a href="#the-actors" data-astro-cid-ruv7hgo6>The actors</a></li><li class data-astro-cid-ruv7hgo6><a href="#the-timeline" data-astro-cid-ruv7hgo6>The timeline</a></li><li class data-astro-cid-ruv7hgo6><a href="#following-the-usdt" data-astro-cid-ruv7hgo6>Following the USDT</a></li><li class data-astro-cid-ruv7hgo6><a href="#where-the-audit-was-and-where-it-was-not" data-astro-cid-ruv7hgo6>Where the audit was, and where it was not</a></li><li class data-astro-cid-ruv7hgo6><a href="#the-32-minute-window" data-astro-cid-ruv7hgo6>The 32-minute window</a></li><li class data-astro-cid-ruv7hgo6><a href="#what-a-trace-cannot-tell-you" data-astro-cid-ruv7hgo6>What a trace cannot tell you</a></li><li class data-astro-cid-ruv7hgo6><a href="#sources" data-astro-cid-ruv7hgo6>Sources</a></li></ul></nav><div class="prose" data-pagefind-body data-astro-cid-ruv7hgo6><p>At 04:14:42 UTC on November 29, 2026, one key changed a single payout address in a BNB Chain contract. That address was not the multisig POTS Money’s documentation called its Safety Treasury. Thirty-two minutes and 41 seconds later, the same key minted 1 billion IBS and sold it into the IBS/USDT PancakeSwap pool for 5,710,306.09 USDT. Sixty-two seconds after that, it minted 100 billion more and took almost everything left.</p>
+<p>This is a trace of the public record. Every hash and address below is on BNB Smart Chain, and the readings are cross-checked against the analyses credited at the end. Where the chain cannot decide something, such as who held the key or whether the contract could have been paused in time, this post leaves it open.</p>
+<h2 id="the-actors"><a class="not-prose" href="#the-actors">The actors</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Role</th><th>Address</th></tr></thead><tbody><tr><td>RBS Executor (single EOA, listed in POTS’s contract directory)</td><td><code>0xED8b85788E15305c59De904fCAAC0F2c9c4Bd41b</code></td></tr><tr><td>RBS Stabilizer (upgradeable proxy, unverified implementation)</td><td><code>0xCBA922f6aff0EC8CB0703D44249456Ef779A394C</code></td></tr><tr><td>Safety Treasury (original <code>usdtTreasury</code>, 25-of-50 multisig reserve per docs)</td><td><code>0x5BB0d5Cb2276a054d933B14D023A2063CF8F28Ce</code></td></tr><tr><td>Redirected payout EOA</td><td><code>0x93f207f935a33df675a020846d6feaa50e56472c</code></td></tr><tr><td>IBS token</td><td><code>0x255e746aBb8D9Acac00d6d023e5E63E3b8DFA7cd</code></td></tr><tr><td>IBS/USDT PancakeSwap V2 pair</td><td><code>0x2a4B99A9c4544D35e8D266111c50B67fEA01d53d</code></td></tr><tr><td>Proceeds wallet (named by PeckShield)</td><td><code>0x25d21cf1d1036379a9e1ac6fcc0b9464c5ccced2</code></td></tr></tbody></table>
+<p>POTS Money sold IBS as an algorithmic token with a $1 minimum floor, kept in range by a Range Bounded Stability module: mint into the pool above 1.10x backing, buy back below 0.95x. The contract directory named the RBS Executor as a market cap management executor. It was an externally owned account, one private key, with no contract code behind it. SigIntZero’s read of the stabilizer’s event logs and state shows the same key was also its governance.</p>
+<h2 id="the-timeline"><a class="not-prose" href="#the-timeline">The timeline</a></h2>
+<p>All times UTC on November 29, 2026.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Time</th><th>Action</th><th>Transaction</th></tr></thead><tbody><tr><td>04:14:42</td><td>Executor calls <code>setTreasury</code>; <code>usdtTreasury</code> moves from the Safety Treasury to <code>0x93f2...472c</code></td><td><a href="https://bscscan.com/tx/0x2616307a0c5cdb8f57306bf462817fc31ab7ccf1d1d392ab0f36a34887a17eeb" rel="noreferrer noopener" target="_blank"><code>0x2616307a...7a17eeb</code></a></td></tr><tr><td>04:14:52</td><td><code>transferToTreasury(1)</code> sends one raw unit of USDT down the new route</td><td><a href="https://bscscan.com/tx/0xd24175ae718e14f3f47668e46e5a0821725c935e21eb98c76258731e9858c3fa" rel="noreferrer noopener" target="_blank"><code>0xd24175ae...58731e9858c3fa</code></a></td></tr><tr><td>04:15 to 04:46</td><td>Routine RBS trading continues; eight small sweeps send about 2,011 USDT to <code>0x93f2</code></td><td><a href="https://bscscan.com/tx/0x8f776f14bdb9988b74ad437cc4e76e0ada6b2a7c81f19ed03c457bfdd9ba39e2" rel="noreferrer noopener" target="_blank">first sweep, 1,292.19 USDT</a></td></tr><tr><td>04:47:23</td><td>Block 136,361,025: 1,000,000,000 IBS minted and sold for 5,710,306.09 USDT</td><td><a href="https://bscscan.com/tx/0xb4afba99752a799184c642046d9a9ef950c27f5204790f477901b83550136cd6" rel="noreferrer noopener" target="_blank"><code>0xb4afba99...136cd6</code></a></td></tr><tr><td>04:47:34</td><td>5,710,431 USDT swept to the new payout address</td><td><a href="https://bscscan.com/tx/0xfa14e80bbdd33a41faea301b9d523bf28073cc9233294095849a94a512214795" rel="noreferrer noopener" target="_blank"><code>0xfa14e80b...12214795</code></a></td></tr><tr><td>04:48:25</td><td>100,000,000,000 IBS minted and sold for 14,212.91 USDT; about 76 USDT left in the pool</td><td><a href="https://bscscan.com/tx/0x3eadea3c208be69b2b9d5b7fe99354ed09f85e6d0f9de3203054868ab02d5caa" rel="noreferrer noopener" target="_blank"><code>0x3eadea3c...ab02d5caa</code></a></td></tr><tr><td>04:48:27</td><td>Final sweep brings <code>0x93f2</code>’s total to 5,726,655 USDT</td><td><a href="https://bscscan.com/tx/0xdc08e881470d50c737f7f57598a52e00ca8624bc871f7a257923ddee4da9d328" rel="noreferrer noopener" target="_blank"><code>0xdc08e881...7a257923ddee4da9d328</code></a></td></tr><tr><td>04:59</td><td>Blockaid posts the ongoing-exploit alert, 11 minutes after the last mint</td><td><a href="https://x.com/blockaid_/status/2126903947679904206" rel="noreferrer noopener" target="_blank">Blockaid alert</a></td></tr><tr><td>07:14</td><td>PeckShield puts the loss at $5.7M and names the proceeds wallet</td><td><a href="https://x.com/PeckShieldAlert/status/2126937785773039745" rel="noreferrer noopener" target="_blank">PeckShieldAlert</a></td></tr></tbody></table>
+<p>The first swap took 99.9% of the pool’s USDT in one transaction. SigIntZero’s decoding of the mint calls shows a caller-chosen amount and a minimum output of 1. No per-call cap stopped either mint. On the supply read taken 25 blocks before the first mint, total supply was about 4.19 million IBS, so the first mint was roughly 239x total supply. Reports quoting about 871,020 in circulation put that first mint near 1,148x the quoted float. Either way, a finite pool against an unbounded mint role ends the same way.</p>
+<p>Between the two mints, other traders made 56 buy swaps into the crashed pool and 13 small sells. Their net USDT inflow partly funded the second swap: of the 14,212.91 USDT taken at 04:48:25, SigIntZero estimates about half came from dip-buyers.</p>
+<h2 id="following-the-usdt"><a class="not-prose" href="#following-the-usdt">Following the USDT</a></h2>
+<p><code>0x93f2</code> forwarded its full balance to <code>0x25d21cf1...ccced2</code> in 12 transfers. Between 12:28 and 20:26 UTC, that proceeds wallet split the funds across five addresses (amounts as published by Rekt from SigIntZero’s transfer-log review):</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Split destination</th><th>USDT</th></tr></thead><tbody><tr><td><code>0x718952ba516e58113eebfdc4cb53db7b135a8f2f</code></td><td>600,000</td></tr><tr><td><code>0x9e17df3496018a6ff0dfb10e2a0585c0b2a82487</code></td><td>800,000</td></tr><tr><td><code>0x5e1913f150ac343a6fe04aa87c1e487a29a91e94</code> (BscScan label: Pots Money: Deployer)</td><td>1,610,001</td></tr><tr><td><code>0x0b970c75ce87a01e427e0d70a91a504327a3b165</code></td><td>1,100,000</td></tr><tr><td><code>0x9d7bf4ffcbd51b19854db80f71330ee65d9f1e50</code></td><td>1,616,280.39</td></tr></tbody></table>
+<p>One detail sits inside that split. The address BscScan labels as POTS Money’s deployer sent an on-chain message to the new payout address (<a href="https://bscscan.com/tx/0xb214fc9660dfabb2f1dbea483a25c660c1e2b97619b957a4e578a8cc249bef17" rel="noreferrer noopener" target="_blank"><code>0xb214fc96...249bef17</code></a>) claiming to speak for the team, asking for 90% (5,153,989.50 USDT) back to the Safety Treasury within 48 hours and offering the other 10% (572,665.50 USDT) as a bounty. Only 1,100 USDT went back, in two transfers (<a href="https://bscscan.com/tx/0xcc8b8b9524e441bed9ed717ebd91dab4668c902bf6b6fef4837d8d40b873de09" rel="noreferrer noopener" target="_blank">100 USDT</a>, <a href="https://bscscan.com/tx/0xb926b77337550d14a3f2dfefb1cfdbe0612ff5bd93d72ceef004c194c3b28bc2" rel="noreferrer noopener" target="_blank">1,000 USDT</a>). Anyone holding that deployer key could have written the message, and no verified POTS channel confirmed it.</p>
+<p>The public trace stops at those five addresses. I found no verified CEX deposit, mixer or OTC hop for the main 5.72M, and I am not claiming one. Attribution ends where the on-chain evidence ends.</p>
+<h2 id="where-the-audit-was-and-where-it-was-not"><a class="not-prose" href="#where-the-audit-was-and-where-it-was-not">Where the audit was, and where it was not</a></h2>
+<p>ScaleBit’s March 23, 2026 report flagged the risk under finding TSY-7: one governance address controlled the minter role, the <code>minter</code> and <code>rbs</code> grants allowed unlimited token minting, and critical parameter changes had no timelock. ScaleBit recommended a multisig and a timelock. The team answered that both would arrive “once the protocol reaches stability” and pointed to two partial mitigations: burning a large share of the IBS/USDT LP tokens (<a href="https://bscscan.com/tx/0x11476de0d9dede594ccb01331c040243201d2a091821849ec248fca68cfee84c" rel="noreferrer noopener" target="_blank"><code>0x11476de0...ee84c</code></a>) and renouncing ownership of the IBS token contract (<a href="https://bscscan.com/tx/0xca7e688a2f966d39cb8274a100d7a5035e8bc99204daaa43d8de300cd668f75f" rel="noreferrer noopener" target="_blank"><code>0xca7e688a...668f75f</code></a>). TSY-7 was marked Partially Fixed.</p>
+<p>Neither mitigation reached the path that was used. Burning LP tokens does not stop someone minting a token and swapping against the remaining pool. Renouncing <code>owner()</code> on IBS did not revoke the minter role held by the stabilizer. And the stabilizer itself was not among the four files listed in the audit scope. On November 30, SigIntZero found the stabilizer still holding the minter role, the executor key still its governance, <code>usdtTreasury</code> still pointing at <code>0x93f2</code>, and <code>paused()</code> returning false.</p>
+<h2 id="the-32-minute-window"><a class="not-prose" href="#the-32-minute-window">The 32-minute window</a></h2>
+<p>The dollar loss happened in 62 seconds, but the configuration change that made it possible sat in plain sight for 32 minutes and 41 seconds before the first mint. Four signals were visible on-chain, in order:</p>
+<ol>
+<li>A privileged payout address moved off the documented multisig reserve to an EOA, signed by the executor key.</li>
+<li>Ten seconds later, a one-unit transfer tested the new route.</li>
+<li>Eight routine sweeps, about 2,011 USDT total, landed at the unfamiliar address instead of the Safety Treasury.</li>
+<li>A single mint of roughly 239x total supply arrived with a minimum output of 1.</li>
+</ol>
+<p>Rules on admin state catch signals 1 and 2 before any pool balance moves. Rules on supply growth and pool reserves catch signal 4. A watch that alerts in under 5 minutes fires on <code>setTreasury</code> at 04:14:42, with half an hour on the clock.</p>
+<p>That is what the evidence shows. It does not show that anyone could have stopped the first swap. The stabilizer’s implementation is unverified, so which role can call <code>pause()</code> is unknown, and the executor key was also the stabilizer’s governance. The only other visible lever, the EIP-1967 proxy admin (<code>0x48cf...f264</code>, owned by a separate EOA), has not been shown to act inside 33 minutes. Alerting is demonstrated here; a successful pause is not.</p>
+<h2 id="what-a-trace-cannot-tell-you"><a class="not-prose" href="#what-a-trace-cannot-tell-you">What a trace cannot tell you</a></h2>
+<p>On-chain data establishes which key signed, what state it changed, how much left the pool, and where the USDT went next. It cannot establish whether the executor key was stolen or used by someone who already held it, and it cannot authenticate an on-chain message as coming from a team. Those questions need off-chain evidence. The useful part of this case for anyone running a protocol is the part that needed no insider access at all: the earliest warning was a configuration change with no dollar amount attached, 32 minutes before the money moved.</p>
+<h2 id="sources"><a class="not-prose" href="#sources">Sources</a></h2>
+<ul>
+<li><a href="https://sigintzero.com/blog/pots-money-5-72m-rbs-executor-mint-drain" rel="noreferrer noopener" target="_blank">SigIntZero: POTS Money $5.72M IBS Drain</a>, event-log decoding, transaction hashes and transfer-log totals</li>
+<li><a href="https://rekt.news/pots-money-rekt/" rel="noreferrer noopener" target="_blank">Rekt: POTS Money</a>, timeline, addresses and split destinations</li>
+<li><a href="https://observatorioblockchain.com/defi/pots-money-clave-emision-vacio-pool-bnb-chain/" rel="noreferrer noopener" target="_blank">Observatorio Blockchain: POTS Money, una clave con permiso de emisión vació un pool DeFi</a>, independent confirmation of the two-mint sequence</li>
+<li><a href="https://scalebit.xyz/reports/IBS-POTS-CONTRACT-AUDIT-Report-5-1-2026.pdf" rel="noreferrer noopener" target="_blank">ScaleBit: IBS-POTS Contract Audit Report (March 23, 2026)</a>, finding TSY-7</li>
+<li><a href="https://potsdefi.com/resources/contracts/" rel="noreferrer noopener" target="_blank">POTS Money contract directory and security pages</a></li>
+<li><a href="https://x.com/blockaid_/status/2126903947679904206" rel="noreferrer noopener" target="_blank">Blockaid alert</a>, <a href="https://x.com/PeckShieldAlert/status/2126937785773039745" rel="noreferrer noopener" target="_blank">PeckShieldAlert</a>, <a href="https://x.com/BitOK_org/status/2127413225121890792" rel="noreferrer noopener" target="_blank">BitOK timeline</a></li>
+</ul></div><footer class="signoff" data-astro-cid-ruv7hgo6><div class="who" data-astro-cid-ruv7hgo6><img src="/lain/taro.jpg" alt="" width="64" height="45" loading="lazy" data-astro-cid-ruv7hgo6><div data-astro-cid-ruv7hgo6><b data-astro-cid-ruv7hgo6>Welsh Muhuri</b><span data-astro-cid-ruv7hgo6>third year cs in nairobi · reverse engineering and malware analysis</span></div></div><p class="fix" data-astro-cid-ruv7hgo6>Spotted a mistake, or a better way to do this?<a href="mailto:sec@welsh.co.ke?subject=correction: pots-money-ibs-drain-trace" data-astro-cid-ruv7hgo6>tell me</a>. Corrections get credited at the top of the post.</p></footer><nav class="postnav" data-astro-cid-ruv7hgo6><a class="note" href="/posts/htb-hercules-ldap-to-forest/" data-astro-cid-ruv7hgo6><span data-astro-cid-ruv7hgo6>older →</span><span class="t" data-astro-cid-ruv7hgo6>Hercules (HTB): LDAP blind injection to forest takeover</span></a></nav></article></div></main><footer><div class="wrap"><span>© 2026 welsh muhuri · l4in · written in nairobi, built with astro</span><span class="footlinks"><a href="/rss.xml">rss</a><a href="https://github.com/1wakur4" rel="me noopener" target="_blank">github</a><a href="/contact/">sec@welsh.co.ke</a></span></div></footer></div><div id="wire-modal" aria-hidden="true" data-astro-cid-v7mwg25w><div class="box" data-astro-cid-v7mwg25w><p class="jp" data-astro-cid-v7mwg25w>genzai, setsuzoku sarete imasu</p><p class="big" data-astro-cid-v7mwg25w>you found the wire.</p><p class="small" data-astro-cid-v7mwg25w>protocol 7 accepted. if you got here by typing arrows, you will enjoy<a href="/cve/" data-astro-cid-v7mwg25w>the cve log</a> more.</p><button id="wire-close" type="button" data-astro-cid-v7mwg25w>close [esc]</button></div></div><script type="module">var e=[`ArrowUp`,`ArrowUp`,`ArrowDown`,`ArrowDown`,`ArrowLeft`,`ArrowRight`,`ArrowLeft`,`ArrowRight`,`b`,`a`],t=0,n=document.getElementById(`wire-modal`),r=()=>n?.classList.add(`show`),i=()=>n?.classList.remove(`show`);addEventListener(`keydown`,n=>{let a=n.key.length===1?n.key.toLowerCase():n.key;t=a===e[t]?t+1:+(a===e[0]),t===e.length&&(t=0,r()),n.key===`Escape`&&i()}),document.getElementById(`wire-close`)?.addEventListener(`click`,i);</script><script>
+console.log(
+	`
+ ██╗      █████╗ ██╗███╗   ██╗
+ ██║     ██╔══██╗██║████╗  ██║
+ ██║     ███████║██║██╔██╗ ██║
+ ██║     ██╔══██║██║██║╚██╗██║
+ ███████╗██║  ██║██║██║ ╚████║
+ ╚══════╝╚═╝  ╚═╝╚═╝╚═╝  ╚═══╝
+
+ l4in · welsh muhuri · systems & security engineering
+ low-level: C / assembly / ELF internals · https://1wakur4.github.io
+
+ tools   ghidra · ida · x64dbg · radare2 · qemu
+ work    binary triage · web2 + web3 security · vuln research
+ contact sec@welsh.co.ke · /contact/
+
+ easter egg: ↑ ↑ ↓ ↓ ← → ← → b a
+ tip: run identify("your name") to make this site remember you.
+`,
+	"color:#e8e6f5;font-family:monospace"
+);
+</script><script>
+/* the site remembers who reads it. localStorage only: no server, no analytics. */
+window.identify = (name) => {
+  if (typeof name !== "string" || !name.trim()) return console.log('%cusage: identify("your name")', "color:#e8898d");
+  localStorage.setItem("visitor:name", name.trim().slice(0, 40));
+  console.log("%cidentity saved. the header will say hello next visit.", "color:#7fc8a9");
+};
+window.forget = () => {
+  localStorage.removeItem("visitor:name");
+  console.log("%cforgetting you now.", "color:#8a86a8");
+};
+</script><script>
+			const c = document.getElementById('clock');
+			if (c) setInterval(() => {
+				const d = new Date();
+				c.textContent = [d.getHours(), d.getMinutes(), d.getSeconds()].map(n => String(n).padStart(2, '0')).join(':');
+			}, 1000);
+			// greet returning visitors who introduced themselves in the console
+			try {
+				const who = localStorage.getItem('visitor:name');
+				const h = document.getElementById('hello');
+				if (who && h) h.textContent = 'hello ' + who + ' · ';
+			} catch (e) {}
+			const mq = document.getElementById('mq'); if (mq) mq.innerHTML += mq.innerHTML;
+			// "/" jumps to search, the way a terminal expects a prompt
+			addEventListener('keydown', e => {
+				if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) {
+					e.preventDefault();
+					location.href = '/search/';
+				}
+			});
+		</script></body></html>
