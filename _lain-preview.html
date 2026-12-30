@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>lain theme · options · l4in</title>
+<style>
+	@font-face { font-family: "Space Grotesk"; font-weight: 300 700; font-style: normal; font-display: swap; src: url("/fonts/space-grotesk-latin.woff2") format("woff2"); }
+	@font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("/fonts/inter-latin.woff2") format("woff2"); }
+	@font-face { font-family: "JetBrains Mono"; font-weight: 400 800; font-style: normal; font-display: swap; src: url("/fonts/jetbrains-mono-latin.woff2") format("woff2"); }
+
+	/* palette sampled from public/lain/wires.jpg */
+	:root {
+		--void: #101129;
+		--deep: #0a0a1c;
+		--indigo: #221668;
+		--violet: #332a8c;
+		--slate: #4f5f97;
+		--mint: #e3f4e6;
+		--signal: #8fb8ff;
+		--wire: #6f7fd6;
+		--hot: #ff4d6d;
+		--font-display: "Space Grotesk", Verdana, sans-serif;
+		--font-body: "Inter", Verdana, sans-serif;
+		--font-mono: "JetBrains Mono", Consolas, monospace;
+	}
+	* { box-sizing: border-box; }
+	body {
+		margin: 0; padding: 0 0 4rem;
+		background: var(--void);
+		background-image:
+			radial-gradient(1200px 700px at 50% -10%, #2a1f7a 0%, transparent 62%),
+			linear-gradient(180deg, var(--indigo) 0, var(--void) 30em);
+		background-repeat: no-repeat;
+		font-family: var(--font-body);
+		font-size: 15px; line-height: 1.6; color: #c8c9e8;
+	}
+	/* scanline overlay */
+	body::before {
+		content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 99;
+		background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 3px);
+		opacity: .5;
+	}
+	.wrap { max-width: 80em; margin: 0 auto; padding: 0 .9em; position: relative; z-index: 1; }
+	.pagehead { padding: 1.6em .2em 1em; }
+	.pagehead h1 { font-family: var(--font-display); font-size: 1.6em; color: var(--mint); margin: 0; letter-spacing: -.02em; }
+	.pagehead .lede { color: #b6b8dd; max-width: 70ch; margin-top: .4em; }
+	.kicker { font-family: var(--font-mono); font-size: .78em; letter-spacing: .16em; text-transform: uppercase; color: var(--signal); }
+
+	/* --- lain window --- */
+	.win { margin-bottom: 1em; border: 1px solid #2f3a7a; background: rgba(10,10,28,.72); }
+	.win-bar {
+		display: flex; align-items: center; gap: .6em;
+		background: linear-gradient(180deg, #1a1750 0%, #100f30 100%);
+		border-bottom: 1px solid #2f3a7a;
+		padding: .35em .7em;
+		font-family: var(--font-mono); font-size: .78em;
+	}
+	.win-bar .dots { display: flex; gap: 5px; }
+	.win-bar .dots i { width: 8px; height: 8px; border-radius: 50%; display: block; background: #3a3a7a; }
+	.win-bar .dots i:first-child { background: var(--hot); }
+	.win-bar .dots i:nth-child(2) { background: var(--mint); }
+	.win-bar .dots i:nth-child(3) { background: var(--signal); }
+	.win-bar .title { color: var(--mint); letter-spacing: .04em; }
+	.win-bar .meta { margin-left: auto; color: var(--slate); }
+	.win-body { padding: .8em .8em; }
+	.win-body p { margin: .3em 0; }
+
+	/* --- header demo --- */
+	.hdr { display: flex; align-items: center; gap: .8em; border: 1px solid #2f3a7a; background: rgba(10,10,28,.8); padding: .4em .8em; margin-bottom: .6em; }
+	.hdr .dots { display: flex; gap: 5px; }
+	.hdr .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; background: #3a3a7a; }
+	.hdr .dots i:first-child { background: var(--hot); }
+	.hdr .dots i:nth-child(2) { background: var(--mint); }
+	.hdr .dots i:nth-child(3) { background: var(--signal); }
+	.hdr .logo { font-family: var(--font-display); font-weight: 700; font-size: 19px; color: var(--mint); text-decoration: none; letter-spacing: -.02em; }
+	.hdr .logo i { color: var(--signal); font-style: normal; }
+	.hdr .tagline { flex: 1 1 auto; min-width: 0; font-family: var(--font-mono); font-size: 10px; letter-spacing: .09em; color: var(--slate); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.hdr nav { display: flex; gap: 1px; flex: none; }
+	.hdr nav a { font-family: var(--font-body); font-size: 12px; color: var(--signal); text-decoration: none; padding: 4px 7px; }
+	.hdr nav a[aria-current="page"] { color: var(--void); background: var(--mint); }
+
+	/* --- swatches --- */
+	.swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: .6em; }
+	.sw { border: 1px solid #2f3a7a; }
+	.sw .chip { height: 46px; }
+	.sw .lbl { font-family: var(--font-mono); font-size: 10px; color: #b6b8dd; padding: .3em .4em; }
+	.sw .lbl b { display: block; color: var(--mint); font-weight: 600; }
+
+	/* --- idea cards --- */
+	.idea { display: grid; grid-template-columns: 46px 1fr; gap: .7em; padding: .5em 0; border-bottom: 1px dotted #2f3a7a; }
+	.idea:last-child { border-bottom: 0; }
+	.idea .n { font-family: var(--font-mono); font-size: .8em; color: var(--signal); }
+	.idea h3 { margin: 0 0 .15em; font-family: var(--font-display); font-size: 1em; color: var(--mint); }
+	.idea p { margin: 0; color: #b6b8dd; }
+
+	/* --- typography demo --- */
+	.type-row { display: flex; align-items: baseline; gap: .8em; padding: .3em 0; border-bottom: 1px dotted #2f3a7a; }
+	.type-row .role { font-family: var(--font-mono); font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); flex: 0 0 8em; }
+	.type-row .disp { font-family: var(--font-display); color: var(--mint); }
+	.type-row .body { font-family: var(--font-body); color: #c8c9e8; }
+	.type-row .mono { font-family: var(--font-mono); color: var(--signal); }
+
+	.art { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .7em; }
+	.art figure { margin: 0; border: 1px solid #2f3a7a; background: var(--deep); }
+	.art img { width: 100%; height: 120px; object-fit: cover; display: block; opacity: .9; }
+	.art figcaption { font-family: var(--font-mono); font-size: 10px; color: var(--slate); padding: .35em .5em; }
+
+	footer { color: var(--slate); font-family: var(--font-mono); font-size: 10.5px; text-align: center; border-top: 1px solid #2f3a7a; margin-top: 1.5em; padding: .7em 0; }
+</style>
+</head>
+<body>
+<main class="wrap">
+	<div class="pagehead">
+		<p class="kicker">lain iwakura theme · proposal</p>
+		<h1>serial experiments l4in</h1>
+		<p class="lede">
+			A skin built from the art already sitting in <code>public/lain/</code> (currently unused).
+			Palette sampled straight from <code>wires.jpg</code>. Same layout, same panels, same
+			window chrome: only colour, texture and type move.
+		</p>
+	</div>
+
+	<!-- header demo -->
+	<nav class="hdr" aria-label="demo">
+		<div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+		<a href="#" class="logo">l<i>4</i>in</a>
+		<div class="tagline">welsh muhuri · security research · nairobi</div>
+		<nav aria-label="Main">
+			<a href="#" aria-current="page">notes</a><a href="#">series</a><a href="#">shelf</a><a href="#">cves</a><a href="#">work</a><a href="#">about</a><a href="#">contact</a><a href="#">find</a>
+		</nav>
+	</nav>
+
+	<article class="win">
+		<div class="win-bar">
+			<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+			<span class="title">notes · 2026.09.01 · 5 min</span>
+			<span class="meta">archive →</span>
+		</div>
+		<div class="win-body">
+			<h2 style="font-family:var(--font-display);color:var(--mint);margin:.2em 0 .3em;font-size:1.1em">Parsing ELF Binaries in C</h2>
+			<p>The first step to actually understanding what runs on your machine: read an ELF file
+			yourself. No libelf, no readelf, just mmap and pointer casts.</p>
+		</div>
+	</article>
+
+	<!-- palette -->
+	<section class="win">
+		<div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">palette · sampled from wires.jpg</span></div>
+		<div class="win-body">
+			<div class="swatches">
+				<div class="sw"><div class="chip" style="background:#101129"></div><div class="lbl"><b>void</b>#101129</div></div>
+				<div class="sw"><div class="chip" style="background:#221668"></div><div class="lbl"><b>indigo</b>#221668</div></div>
+				<div class="sw"><div class="chip" style="background:#332a8c"></div><div class="lbl"><b>violet</b>#332a8c</div></div>
+				<div class="sw"><div class="chip" style="background:#4f5f97"></div><div class="lbl"><b>slate</b>#4f5f97</div></div>
+				<div class="sw"><div class="chip" style="background:#8fb8ff"></div><div class="lbl"><b>signal</b>#8fb8ff</div></div>
+				<div class="sw"><div class="chip" style="background:#e3f4e6"></div><div class="lbl"><b>mint</b>#e3f4e6</div></div>
+				<div class="sw"><div class="chip" style="background:#ff4d6d"></div><div class="lbl"><b>hot</b>#ff4d6d</div></div>
+			</div>
+		</div>
+	</section>
+
+	<!-- what changes -->
+	<section class="win">
+		<div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">how it would work</span></div>
+		<div class="win-body">
+			<div class="idea"><span class="n">01</span><div><h3>Palette swap only</h3><p>Change the <code>:root</code> tokens in coldwind.css. Nothing structural: the panel grid, the window chrome, the type scale all stay. #3e3e75 field becomes #101129, #16162c bars become #0a0a1c, #46d378 green becomes #8fb8ff signal.</p></div></div>
+			<div class="idea"><span class="n">02</span><div><h3>Scanlines + static</h3><p>One fixed overlay (already proven in this preview). 3px repeating gradient at ~3.5% opacity. It reads as CRT and costs one DOM node.</p></div></div>
+			<div class="idea"><span class="n">03</span><div><h3>Type goes mono-first</h3><p>Headings in Space Grotesk (already self-hosted), body stays Inter, labels in JetBrains Mono. The site already loads all three; no new font payload.</p></div></div>
+			<div class="idea"><span class="n">04</span><div><h3>The art you already have</h3><p><code>public/lain/</code> has 12 files, nothing references them. They become the OG image, the 404, the about page plate, and an empty-state illustration. Below.</p></div></div>
+		</div>
+	</section>
+
+	<!-- typography -->
+	<section class="win">
+		<div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">typography</span></div>
+		<div class="win-body">
+			<div class="type-row"><span class="role">display</span><span class="disp" style="font-size:1.5em;font-weight:700">Parsing ELF Binaries</span></div>
+			<div class="type-row"><span class="role">body</span><span class="body">The first step to actually understanding what runs on your machine.</span></div>
+			<div class="type-row"><span class="role">mono</span><span class="mono">0x7f454c46 / e_ident / mmap(NULL, size, PROT_READ)</span></div>
+		</div>
+	</section>
+
+	<!-- art -->
+	<section class="win">
+		<div class="win-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="title">the art · public/lain/</span></div>
+		<div class="win-body">
+			<div class="art">
+				<figure><img src="/lain/lain1.webp" alt="Lain, warm dark palette"><figcaption>lain1.webp · 1800×1013</figcaption></figure>
+				<figure><img src="/lain/wires.jpg" alt="Wires, indigo"><figcaption>wires.jpg · 640×454</figcaption></figure>
+				<figure><img src="/lain/lain-bw.webp" alt="Lain, greyscale"><figcaption>lain-bw.webp · 1600×900</figcaption></figure>
+				<figure><img src="/lain/crow.jpg" alt="Crow"><figcaption>crow.jpg · 640×454</figcaption></figure>
+				<figure><img src="/lain/taro.jpg" alt="Taro"><figcaption>taro.jpg · 640×454</figcaption></figure>
+				<figure><img src="/lain/feet.jpg" alt="Feet"><figcaption>feet.jpg · 640×454</figcaption></figure>
+			</div>
+		</div>
+	</section>
+
+	<footer>◆ &nbsp;proposal only · nothing wired into the site yet &nbsp;·&nbsp; pick a direction and I build it</footer>
+</main>
+</body>
+</html>
